@@ -214,3 +214,28 @@ STEP 9a: YOLOv8 data check, notebook, and smoke test completed
   - Results CSV and weights saved, pipeline verified end-to-end
 - Files created: src/yolo_data_check.py, src/create_yolo_notebook.py, notebooks/07_yolov8_detection.ipynb, reports/yolo_data_report.json, reports/figures/yolo_label_check.png, reports/figures/yolo_class_distribution.png
 - yolov8n.pt downloaded (6.2 MB) — ignored by .gitignore
+
+STEP 9b: YOLO data facts, gitignore, resume support completed
+- Printed compact table from reports/yolo_data_report.json:
+  Train: 2728 images, 2728 labels; Valid: 448 images, 448 labels; Test: 224 images, 224 labels
+  All splits: 0 unmatched, 0 malformed, 0 out-of-range boxes
+  Train: 66 empty labels, class 0 (Bird)=2566 objs/1414 imgs, class 1 (drone)=1357/1248, mean boxes=1.44, max=22, <1%=18.17%, <5%=36.76%, >=5%=63.24%, 2662/2728 shared with classification
+  Valid: 6 empty labels, class 0=414/217, class 1=249/225, mean=1.48, max=27, <1%=19.61%, <5%=36.80%, >=5%=63.20%, 442/448 shared
+  Test: 9 empty labels, class 0=177/121, class 1=96/94, mean=1.22, max=10, <1%=9.52%, <5%=28.94%, >=5%=71.06%, 215/224 shared
+  Class mapping verified: {0: 'Bird', 1: 'drone'} — VERIFIED ORDER (id 0 = Bird, id 1 = drone)
+  Two datasets share 2662+442+215=3319 file stems out of 2728+448+224=3400 detection images (97.6%) — same images, detection has 81 extra images
+- Viewed reports/figures/yolo_label_check.png: 6 panels show boxes correctly on objects, class names match data.yaml (Bird/drone)
+- Printed exact Colab notebook cells:
+  (d) pip install: ultralytics==8.4.220 (laptop version 8.4.220 — MATCHES)
+  (e) zip search: recursive glob in /content/drive/MyDrive/**/*object_detection*.zip, extract to /content/data, count verification against expected {train:2728, valid:448, test:224}
+  (f) data.yaml write: path from detected folder, names=['Bird','drone'] — VERIFIED ORDER
+  (g) train call: project="/content/drive/MyDrive/aerial_outputs/yolo_runs", resume from last.pt if exists else fresh from yolov8n.pt
+- .gitignore updated: kept *.pt rule ignoring runs/ and stray *.pt, added "!models/best_detector.pt" exception AFTER *.pt rule
+  Verified: git check-ignore -v models/best_detector.pt → NOT ignored (.gitignore:26:!models/best_detector.pt)
+  Verified: git check-ignore -v yolov8n.pt → ignored (.gitignore:22:*.pt)
+- Notebook hardened (regenerated via src/create_yolo_notebook.py):
+  Train cell uses project="/content/drive/MyDrive/aerial_outputs/yolo_runs" so Colab disconnect doesn't lose run
+  Resume logic: if /content/drive/MyDrive/aerial_outputs/yolo_runs/yolov8n_bird_drone/weights/last.pt exists, YOLO(last.pt).train(resume=True) with print, else fresh
+  Final copy cell reads results from Drive folder
+  Validation: nbformat.validate PASSED, all 11 code cells compile() OK — "cell N OK" for each
+- Files updated: .gitignore, notebooks/07_yolov8_detection.ipynb (11 cells), src/create_yolo_notebook.py

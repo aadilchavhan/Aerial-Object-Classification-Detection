@@ -22,6 +22,9 @@ logs/
 *.pt
 # *.pth
 
+# Track best_detector.pt for deployment (under 90 MB)
+!models/best_detector.pt
+
 # Compatibility-fixed models (generated locally, not committed)
 models/*_compat.keras
 

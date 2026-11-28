@@ -146,3 +146,35 @@ All 9 leaked images are drone class.
   - Results CSV and weights saved, pipeline verified end-to-end
 - **Files created**: src/yolo_data_check.py, src/create_yolo_notebook.py, notebooks/07_yolov8_detection.ipynb, reports/yolo_data_report.json, reports/figures/yolo_label_check.png, reports/figures/yolo_class_distribution.png
 - **yolov8n.pt downloaded** (6.2 MB) — ignored by .gitignore
+
+## STEP 9b: YOLO Data Facts, Gitignore, Resume Support
+
+- **Data report facts** (from reports/yolo_data_report.json):
+  - Train: 2728 images, 2728 labels, 66 empty label files, 0 malformed, 0 out-of-range
+  - Valid: 448 images, 448 labels, 6 empty, 0 malformed, 0 out-of-range
+  - Test: 224 images, 224 labels, 9 empty, 0 malformed, 0 out-of-range
+  - Class mapping: {0: 'Bird', 1: 'drone'} — VERIFIED ORDER
+  - Objects per class: Train Bird=2566/1414 imgs, drone=1357/1248; Valid Bird=414/217, drone=249/225; Test Bird=177/121, drone=96/94
+  - Boxes/image: Train mean=1.44 max=22; Valid mean=1.48 max=27; Test mean=1.22 max=10
+  - Box area: Train <1%=18.17% <5%=36.76% >=5%=63.24%; Valid <1%=19.61% <5%=36.80% >=5%=63.20%; Test <1%=9.52% <5%=28.94% >=5%=71.06%
+  - Cross-dataset overlap: Train 2662/2728, Valid 442/448, Test 215/224 (97.6% same images, detection has 81 extra)
+
+- **Visual verification**: reports/figures/yolo_label_check.png shows 6 panels with boxes correctly on objects, class names match data.yaml (Bird/drone)
+
+- **Colab notebook cells confirmed**:
+  - (d) pip install ultralytics==8.4.220 (laptop: 8.4.220 — MATCHES)
+  - (e) Zip search: recursive glob in /content/drive/MyDrive/**/*object_detection*.zip, extract to /content/data, count verification
+  - (f) data.yaml write: names=['Bird','drone'] — VERIFIED ORDER (id 0=Bird, id 1=drone)
+  - (g) Train call: project="/content/drive/MyDrive/aerial_outputs/yolo_runs", resume from last.pt if exists
+
+- **.gitignore updated**: Added "!models/best_detector.pt" exception AFTER "*.pt" rule
+  - Verified: models/best_detector.pt → NOT ignored (.gitignore:26)
+  - Verified: yolov8n.pt → ignored (.gitignore:22)
+
+- **Notebook hardened**: Regenerated via src/create_yolo_notebook.py
+  - Train cell uses project="/content/drive/MyDrive/aerial_outputs/yolo_runs" for persistence
+  - Resume logic checks for last.pt and uses YOLO(last.pt).train(resume=True)
+  - Final copy cell reads from Drive folder
+  - Validation: nbformat.validate PASSED, all 11 code cells compile() OK
+
+- **Files updated**: .gitignore, notebooks/07_yolov8_detection.ipynb (11 cells), src/create_yolo_notebook.py
