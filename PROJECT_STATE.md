@@ -178,3 +178,12 @@ All 9 leaked images are drone class.
   - Validation: nbformat.validate PASSED, all 11 code cells compile() OK
 
 - **Files updated**: .gitignore, notebooks/07_yolov8_detection.ipynb (11 cells), src/create_yolo_notebook.py
+
+## STEP 8c: Scope note and uncertainty band completed
+
+- **app/streamlit_app.py**: Added visible scope note under title warning the model only knows bird/drone classes (other flying objects forced into one of two). Modified prediction display to handle three states: drone → st.success, bird → st.info, uncertain → st.warning with state_detail.
+- **src/predict.py**: Added UNCERTAIN_LOW=0.20 and UNCERTAIN_HIGH=0.80 imports from config; added get_prediction_state(prob) -> str returning "bird"/"drone"/"uncertain"; predict_image() now includes "state" and "state_detail" keys. Fixed band [0.20, 0.80], not tuned on any data; threshold remains 0.5.
+- **src/test_step8c.py**: Tests get_prediction_state for p = 0.05,0.19,0.20,0.50,0.80,0.81,0.97; tests 4 sample images keep labels (bird/drone, no uncertain); tests streamlit_app imports without crashing.
+- **src/uncertainty_analysis.py**: New script computing band stats for VALID (442), TEST (215), and clean_test (206) sets; saves JSON to reports/uncertainty_band.json.
+- **reports/uncertainty_band.json**: Band [0.20, 0.80]; VALID: 15/442 in band (3.4%), acc_in_band 0.9333, acc_out_band 0.9906; TEST: 6/215 in band (2.8%), acc_in_band 0.6667, acc_out_band 0.9952; clean_test: 5/206 in band (2.4%), acc_in_band 0.8000, acc_out_band 0.9950.
+- **All tests passed** on first run.

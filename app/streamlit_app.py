@@ -57,6 +57,13 @@ def main():
     st.title("🐦 Bird vs Drone Classifier")
     st.caption("MobileNetV2 model trained on aerial imagery")
 
+    # Scope note
+    st.warning(
+        "⚠️ **Scope note:** This model only knows two classes (bird and drone). "
+        "Other flying objects such as aeroplanes, kites or helicopters will still be "
+        "forced into one of the two classes."
+    )
+
     # Sidebar: Mode selector
     st.sidebar.header("Mode")
     mode = st.sidebar.radio(
@@ -159,16 +166,22 @@ def main():
                     prob = result["drone_probability"]
                     confidence = result["confidence"]
                     threshold = result["threshold"]
+                    state = result.get("state", "bird")
+                    state_detail = result.get("state_detail", "")
 
-                    # Color coding
-                    if label == "drone":
+                    # Color coding based on state
+                    if state == "drone":
                         st.success(f"### 🎯 **DRONE** (probability: {prob:.4f})")
-                    else:
+                    elif state == "bird":
                         st.info(f"### 🐦 **BIRD** (drone probability: {prob:.4f})")
+                    else:  # uncertain
+                        st.warning(f"### ❓ **UNCERTAIN** (drone probability: {prob:.4f})")
+                        st.write(f"**{state_detail}**")
 
                     st.write(f"**Confidence:** {confidence:.4f}")
                     st.write(f"**Threshold:** {threshold}")
                     st.write(f"**Raw drone probability:** {prob:.6f}")
+                    st.write(f"**State:** {state}")
 
                     # Progress bar for probability
                     st.progress(min(max(prob, 0.0), 1.0), text=f"Drone probability: {prob:.1%}")

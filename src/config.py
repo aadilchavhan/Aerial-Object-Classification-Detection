@@ -40,6 +40,10 @@ YOLO_BATCH = 16
 YOLO_PATIENCE = 15
 YOLO_SEED = 42
 
+# Uncertainty band settings (fixed, not tuned on data)
+UNCERTAIN_LOW = 0.20
+UNCERTAIN_HIGH = 0.80
+
 # Ensure directories exist
 for dir_path in [MODELS_DIR, REPORTS_DIR, FIGURES_DIR, LOGS_DIR, APP_DIR, NOTEBOOKS_DIR]:
     dir_path.mkdir(parents=True, exist_ok=True)

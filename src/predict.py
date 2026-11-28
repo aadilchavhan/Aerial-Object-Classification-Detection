@@ -13,6 +13,32 @@ from tensorflow.keras.models import load_model
 import numpy as np
 from PIL import Image
 
+# Import uncertainty band constants
+from config import UNCERTAIN_LOW, UNCERTAIN_HIGH
+
+
+def get_prediction_state(prob: float) -> str:
+    """
+    Determine the display state for a drone probability.
+
+    Args:
+        prob: Drone class probability (0.0 to 1.0)
+
+    Returns:
+        One of: "bird", "drone", "uncertain"
+        - "bird" if prob < UNCERTAIN_LOW (below 0.20)
+        - "drone" if prob > UNCERTAIN_HIGH (above 0.80)
+        - "uncertain" if UNCERTAIN_LOW <= prob <= UNCERTAIN_HIGH (between 0.20 and 0.80)
+
+    The band is FIXED and not tuned on any data.
+    """
+    if prob < UNCERTAIN_LOW:
+        return "bird"
+    elif prob > UNCERTAIN_HIGH:
+        return "drone"
+    else:
+        return "uncertain"
+
 
 @lru_cache(maxsize=1)
 def load_best_model():
@@ -92,6 +118,8 @@ def predict_image(source):
             - drone_probability: float probability of drone class
             - confidence: probability of the predicted class
             - threshold: 0.5
+            - state: "bird" | "drone" | "uncertain" (based on uncertainty band)
+            - state_detail: human-readable description of the state
     """
     info = load_model_info()
     class_names = info.get("class_names", ["bird", "drone"])
@@ -105,19 +133,36 @@ def predict_image(source):
     # Predict - model outputs probability of drone class (sigmoid)
     prob = float(model.predict(img_tensor, verbose=0)[0][0])
 
-    # Determine label and confidence
-    if prob >= threshold:
-        label = class_names[1]  # "drone"
-        confidence = prob
-    else:
+    # Determine state using uncertainty band
+    state = get_prediction_state(prob)
+
+    # Determine label and confidence based on state
+    if state == "bird":
         label = class_names[0]  # "bird"
         confidence = 1.0 - prob
+        state_detail = "Bird (high confidence)"
+    elif state == "drone":
+        label = class_names[1]  # "drone"
+        confidence = prob
+        state_detail = "Drone (high confidence)"
+    else:  # uncertain
+        # Still use 0.5 threshold for the actual label, but mark as uncertain
+        if prob >= threshold:
+            label = class_names[1]  # "drone"
+            confidence = prob
+            state_detail = f"Uncertain (low confidence) — leans drone (p={prob:.4f})"
+        else:
+            label = class_names[0]  # "bird"
+            confidence = 1.0 - prob
+            state_detail = f"Uncertain (low confidence) — leans bird (p={prob:.4f})"
 
     return {
         "label": label,
         "drone_probability": prob,
         "confidence": confidence,
-        "threshold": threshold
+        "threshold": threshold,
+        "state": state,
+        "state_detail": state_detail
     }
 
 
