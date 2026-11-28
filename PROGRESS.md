@@ -86,3 +86,8 @@ STEP 6: EfficientNetB0 code and Colab notebook completed
   (c) Save/load: max diff = 0.0 < 1e-5, model file size = 16.25 MB ✅
 - git check-ignore: models/efficientnetb0_best.keras and reports/efficientnetb0_history.json are NOT ignored (exit code 1) ✅
 - Notebook: 10 cells, nbformat validation PASSED ✅
+
+STEP 6b: Verification completed
+- Phase 1 trainable params: 1,281 (Dense(1280→1): 1280 weights + 1 bias) ✅ — head trains in phase 1, base frozen
+- ImageNet weights verified: cached file at ~/.keras/models/efficientnetb0_notop.h5 (15.93 MB, SHA256=0683edcf...). Stem_conv (3×3×3×32) mean=-0.0161, std=0.6107 vs random init mean=-0.0020, std=0.0835 — significantly different, confirming real ImageNet weights ✅. Code tries weights="imagenet" first, falls back to cached file only on 403.
+- Notebook re-validated: nbformat.validate PASSED, all 9 code cells compile() OK ✅
