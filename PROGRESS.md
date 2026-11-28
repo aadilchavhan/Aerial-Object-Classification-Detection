@@ -167,3 +167,22 @@ STEP 8a: Prediction module and Grad-CAM completed
   b. 4 test images: 2 bird (00188d7f... p=0.00045, 0028adf0... p=0.00017), 2 drone (foto01799... p=0.99995, foto01915... p=0.99960) ✅
   c. Grad-CAM sanity: heatmap (224,224) range [0, 0.994] not constant, gradcam_prob = predict_prob (diff = 0.0 < 1e-5) ✅
   d. Saved reports/figures/gradcam_examples.png: 4 correct (2 bird, 2 drone) + 3 MobileNetV2 test misclassifications (1 bird→drone, 2 drone→bird) each as original + overlay with labels/prob in title ✅
+
+STEP 8b: Streamlit Classification App completed
+- Created app/streamlit_app.py with:
+  - sys.path insertion for src imports
+  - @st.cache_resource for model loading
+  - Mode selector (Classification active, Detection disabled with hint)
+  - Model info from best_model_info.json (VALID/TEST metrics, file size, params, inference time)
+  - File uploader accepting JPG/PNG/BMP/TIFF with prediction display (label, drone probability, confidence, progress bar)
+  - Grad-CAM checkbox with side-by-side original + overlay using matplotlib jet colormap
+  - Sample images in app/sample_images/ (bird_1.jpg, bird_2.jpg, drone_1.jpg, drone_2.jpg) with one-click buttons
+  - Robustness: exceptions caught and shown via st.error, no hard crash
+- Created app/test_streamlit.py with:
+  - Import test for streamlit_app module
+  - Headless streamlit health check (5 second startup, /_stcore/health endpoint returns "ok")
+- All tests PASSED:
+  - streamlit_app imports successfully ✅
+  - Headless health check passes (status: ok) ✅
+- Predictions on sample images verified: bird_1.jpg (bird, p=0.00045), bird_2.jpg (bird, p=0.00017), drone_1.jpg (drone, p=0.99995), drone_2.jpg (drone, p=0.99960)
+- Grad-CAM verified: heatmap (224,224) range [0, 1], prob matches predict_prob

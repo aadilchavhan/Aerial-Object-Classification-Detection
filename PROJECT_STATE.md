@@ -19,6 +19,7 @@ The TEST set is used ONLY for reporting unbiased final numbers after the model h
 - STEP 7b: Model comparison and final model selection completed
 - STEP 7c: McNemar tests, clean subset metrics, deployment file size fix completed
 - STEP 8a: Prediction module and Grad-CAM completed
+- STEP 8b: Streamlit Classification App completed
 
 ## Validation Set Results (from STEP 7a/7b)
 
@@ -73,6 +74,15 @@ All 9 leaked images are drone class.
 - models/best_classifier.keras — Re-saved without optimizer (20.72 → 9.17 MB)
 - models/best_model_info.json — Deployment metadata (unchanged, already correct)
 
+## Files Updated in STEP 8b
+
+- app/streamlit_app.py — Streamlit classification app
+- app/test_streamlit.py — Streamlit app tests (import + headless health check)
+- app/sample_images/bird_1.jpg — Bird sample image
+- app/sample_images/bird_2.jpg — Bird sample image
+- app/sample_images/drone_1.jpg — Drone sample image
+- app/sample_images/drone_2.jpg — Drone sample image
+
 ## STEP 8a: Prediction Module & Grad-CAM
 
 - **src/predict.py**: Cached model loader, predict_image(source) accepts file/bytes/PIL, uses tf.io.decode_image + tf.image.resize (bilinear) to 224x224, raw 0-255 float32, NO external normalization (model has Rescaling 1/127.5, -1). Reads class_names, img_size, threshold from best_model_info.json. CLI: `python -m src.predict <path>`
@@ -82,3 +92,28 @@ All 9 leaked images are drone class.
   - 4 test images predicted: 2 bird (p≈0.00045, 0.00017), 2 drone (p≈0.99995, 0.99960)
   - Grad-CAM sanity: heatmap (224,224) range [0, 0.994] non-constant, gradcam_prob = predict_prob (diff = 0.0)
   - Saved reports/figures/gradcam_examples.png: 4 correct (2 bird, 2 drone) + 3 MobileNetV2 test misclassifications (1 bird→drone, 2 drone→bird)
+
+## STEP 8b: Streamlit Classification App
+
+- **app/streamlit_app.py**: Streamlit app with:
+  - sys.path insertion for src imports
+  - @st.cache_resource for model loading (loads once)
+  - Mode selector: Classification (active) / Detection (disabled with "coming soon" hint)
+  - Model info sidebar: reads from best_model_info.json (VALID/TEST metrics, file size, params, inference time)
+  - File uploader: accepts JPG, PNG, BMP, TIFF
+  - Prediction display: label, drone probability, confidence, threshold, progress bar
+  - Grad-CAM checkbox: side-by-side original + overlay with matplotlib jet colormap (α=0.4)
+  - Sample images: app/sample_images/ with 4 test images (bird_1.jpg, bird_2.jpg, drone_1.jpg, drone_2.jpg) and one-click buttons
+  - Robustness: all exceptions caught and displayed via st.error, no hard crash
+- **app/test_streamlit.py**: Tests:
+  - Import test for streamlit_app module
+  - Headless streamlit health check (5s startup, /_stcore/health returns "ok")
+- **All tests passed**:
+  - streamlit_app imports successfully ✅
+  - Headless health check passes ✅
+- **Sample image predictions verified**:
+  - bird_1.jpg → bird (p=0.00045)
+  - bird_2.jpg → bird (p=0.00017)
+  - drone_1.jpg → drone (p=0.99995)
+  - drone_2.jpg → drone (p=0.99960)
+- **Grad-CAM verified**: heatmap (224,224) range [0,1], prob matches predict_prob
