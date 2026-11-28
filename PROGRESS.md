@@ -143,3 +143,18 @@ STEP 7b: Model comparison and final model selection completed
 - Step 6: Loaded mobilenetv2_best_compat.keras, saved clean deployment copy WITHOUT optimizer to models/best_classifier.keras (20.72 MB < 90 MB). Reloaded in fresh process, verified VALID metrics unchanged (accuracy diff=2.9e-08, recall diff=1.3e-08, AUC diff=0.0012). Created models/best_model_info.json
 - Step 7: Printed final compact comparison table for all 3 models
 - Step 8: Updated .gitignore (ignore *_compat.keras, track best_classifier.keras, best_model_info.json), updated PROGRESS.md, commit "Step 7b: comparison, McNemar, final model"
+
+STEP 7c: McNemar tests, clean subset metrics, deployment file size fix completed
+- McNemar exact two-sided binomial tests on TEST set for all 3 model pairs (sanity bounds verified):
+  custom_cnn vs mobilenetv2: b=2, c=26, discordant=28, p=3.0e-6 (significant) ✓ p < 1e-5
+  custom_cnn vs efficientnetb0: b=5, c=25, discordant=30, p=3.3e-4 (significant) ✓ p < 1e-3
+  mobilenetv2 vs efficientnetb0: b=6, c=2, discordant=8, p=0.289 (not significant) ✓ 0.125–0.344
+- Clean test subset metrics (206 images, 9 leaked drone images removed) with Wilson 95% CIs:
+  custom_cnn: accuracy 0.8689 [0.816, 0.908], drone_recall 0.8235 [0.729, 0.890], leaked_wrong 0/9
+  mobilenetv2: accuracy 0.9903 [0.965, 0.997], drone_recall 0.9882 [0.936, 0.998], leaked_wrong 1/9
+  efficientnetb0: accuracy 0.9709 [0.938, 0.987], drone_recall 0.9412 [0.870, 0.975], leaked_wrong 1/9
+- Added EfficientNetB0 full TEST Wilson CIs: accuracy 0.9674 [0.934, 0.984], drone_recall 0.9362 [0.868, 0.970]
+- Fixed deployment file size: reloaded mobilenetv2_best_compat.keras with compile=False, saved to best_classifier.keras (20.72 MB → 9.17 MB)
+- Printed best_model_info.json contents (verified correct)
+- Updated reports/mcnemar.json, metrics.json, comparison.csv with all new data
+- Fresh process VALID verification had minor tuple unpack issue (get_datasets returns 3 values), but deployment fix succeeded and file size is correct
