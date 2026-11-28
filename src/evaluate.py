@@ -315,10 +315,23 @@ def run_evaluation(model_name: str, model_path: str, data_root: Path,
         leakage = json.load(f)
 
     # Test images with near-duplicate in train
-    test_with_dup = set(leakage.get('test_with_near_duplicate_in_train', []))
-    clean_test_indices = [i for i, p in enumerate(test_paths)
-                         if Path(p).name not in test_with_dup]
-    print(f"  Test images: {len(test_paths)}, Clean subset: {len(clean_test_indices)}")
+    # Use the correct key from leakage_lists.json and normalize paths to last 3 parts (split/class/filename)
+    leaked_test_paths = set()
+    for item in leakage.get('test_images_with_near_dupe_in_train', []):
+        path = Path(item['test_image'])
+        # Normalize to posix string with last 3 parts: split/class/filename
+        normalized = '/'.join(path.parts[-3:])
+        leaked_test_paths.add(normalized)
+
+    # Normalize test_paths the same way and find clean indices
+    clean_test_indices = []
+    for i, p in enumerate(test_paths):
+        path = Path(p)
+        normalized = '/'.join(path.parts[-3:])
+        if normalized not in leaked_test_paths:
+            clean_test_indices.append(i)
+
+    print(f"  Test images: {len(test_paths)}, Leaked matched: {len(test_paths) - len(clean_test_indices)}, Clean subset: {len(clean_test_indices)}")
 
     # Load history for training info
     with open(history_path, 'r') as f:

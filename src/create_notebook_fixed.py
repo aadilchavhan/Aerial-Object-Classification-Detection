@@ -520,6 +520,7 @@ import hashlib
 weights_url = "https://storage.googleapis.com/keras-applications/efficientnetb0_notop.h5"
 weights_path = "/content/efficientnetb0_notop.h5"
 expected_size_range = (15_000_000, 18_000_000)  # 15-18 MB
+expected_sha256 = "0683edcf6151811fb3ddd6f098ac48df644d74592c4919a5acdee1c37554add2"
 
 print(f"Downloading from {weights_url}...")
 urllib.request.urlretrieve(weights_url, weights_path)
@@ -535,6 +536,11 @@ if not (expected_size_range[0] <= file_size <= expected_size_range[1]):
 with open(weights_path, 'rb') as f:
     sha256 = hashlib.sha256(f.read()).hexdigest()
 print(f"SHA256: {sha256}")
+
+# Verify against expected hash
+if sha256 != expected_sha256:
+    raise RuntimeError(f"SHA256 mismatch! Expected {expected_sha256}, got {sha256}")
+print("✅ SHA256 verified")
 
 print(f"Weights saved to {weights_path}")""",
 

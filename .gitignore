@@ -22,6 +22,9 @@ logs/
 # *.pt
 # *.pth
 
+# Compatibility-fixed models (generated locally, not committed)
+models/*_compat.keras
+
 # Jupyter checkpoints
 .ipynb_checkpoints/
 

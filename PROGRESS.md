@@ -117,3 +117,16 @@ STEP 7a: Evaluation of existing models completed
 - Inference time: custom_cnn=181ms/image, mobilenetv2=~169ms/image (CPU)
 - Saved: predictions_*.csv, confusion_matrix_*_test.png, misclassified_*_test.png, roc_curves_test.png, comparison.csv, metrics.json
 - Results in reports/figures/ and reports/
+
+STEP 7a-fix: Clean subset and verification checks completed
+- Item 0: Fresh clone imports verified, EfficientNetB0 notebook has SHA256 assert in download cell (from STEP 6c)
+- Item 1: Fixed clean subset bug in evaluate.py — used wrong leakage key ('test_with_near_duplicate_in_train' vs actual 'test_images_with_near_dupe_in_train') and compared only filename instead of normalized path (last 3 parts). Now correctly identifies 9 leaked test images, clean subset = 206.
+- Item 2: VALID-set comparison of _compat models vs Colab history — perfect match (diff 0.0000 for all metrics):
+  custom_cnn: val_accuracy 0.8416, val_recall 0.8311 | mobilenetv2: val_accuracy 0.9887, val_recall 0.9867
+- Item 3: Added models/*_compat.keras to .gitignore, ran git rm --cached, confirmed originals (custom_cnn_best.keras, mobilenetv2_best.keras) remain tracked.
+- Item 4: TEST confusion matrix counts printed:
+  custom_cnn: TN=109, FP=12, FN=15, TP=79 (total 215)
+  mobilenetv2: TN=120, FP=1, FN=2, TP=92 (total 215)
+- Updated metrics.json and comparison.csv with clean subset metrics:
+  custom_cnn clean: acc=0.8689, drone_recall=0.8235
+  mobilenetv2 clean: acc=0.9903, drone_recall=0.9882
