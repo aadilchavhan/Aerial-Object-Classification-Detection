@@ -1,0 +1,22 @@
+{
+  "model_name": "mobilenetv2",
+  "selection_rule": "Highest drone recall on VALID set",
+  "valid_metrics": {
+    "accuracy": 0.9886877828054299,
+    "drone_recall": 0.9866666666666667,
+    "drone_f1": 0.9888641425389755,
+    "auc": 0.9946953405017921
+  },
+  "test_metrics": {
+    "accuracy": 0.986046511627907,
+    "drone_recall": 0.9787234042553191,
+    "drone_f1": 0.983957219251337,
+    "auc": 0.9992087216458589
+  },
+  "file_size_mb": 20.725275993347168,
+  "total_params": 2259265,
+  "inference_time_ms": 155.15677300001698,
+  "deployment_path": "models/best_classifier.keras",
+  "source_model": "models/mobilenetv2_best_compat.keras",
+  "saved_without_optimizer": true
+}

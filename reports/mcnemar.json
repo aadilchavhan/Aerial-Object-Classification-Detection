@@ -1,0 +1,41 @@
+{
+  "test": "mcnemar_exact_two_sided",
+  "pairs": [
+    {
+      "model1": "custom_cnn",
+      "model2": "mobilenetv2",
+      "common_images": 215,
+      "both_correct": 186,
+      "both_wrong": 1,
+      "model1_wrong_model2_right": 26,
+      "model1_right_model2_wrong": 2,
+      "total_discordant": 28,
+      "p_value": 3.032386302947998e-06,
+      "interpretation": "Statistically significant difference (p=0.000003). Reject null hypothesis: models have different error rates."
+    },
+    {
+      "model1": "custom_cnn",
+      "model2": "efficientnetb0",
+      "common_images": 215,
+      "both_correct": 183,
+      "both_wrong": 2,
+      "model1_wrong_model2_right": 25,
+      "model1_right_model2_wrong": 5,
+      "total_discordant": 30,
+      "p_value": 0.00032491423189640045,
+      "interpretation": "Statistically significant difference (p=0.000325). Reject null hypothesis: models have different error rates."
+    },
+    {
+      "model1": "mobilenetv2",
+      "model2": "efficientnetb0",
+      "common_images": 215,
+      "both_correct": 206,
+      "both_wrong": 1,
+      "model1_wrong_model2_right": 2,
+      "model1_right_model2_wrong": 6,
+      "total_discordant": 8,
+      "p_value": 0.2890625,
+      "interpretation": "No statistically significant difference (p=0.289062). Fail to reject null hypothesis: models have similar error rates."
+    }
+  ]
+}

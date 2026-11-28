@@ -130,3 +130,16 @@ STEP 7a-fix: Clean subset and verification checks completed
 - Updated metrics.json and comparison.csv with clean subset metrics:
   custom_cnn clean: acc=0.8689, drone_recall=0.8235
   mobilenetv2 clean: acc=0.9903, drone_recall=0.9882
+
+STEP 7b: Model comparison and final model selection completed
+- Step 1: Wrote model selection rule to PROJECT_STATE.md (highest VAL drone recall, tie-breaks: accuracy, file size, inference time) and committed
+- Step 2: Ran fix_keras_compat.py on efficientnetb0_best.keras (removed 1 quantization_config key), generated models/efficientnetb0_best_compat.keras. Verified VALID results match Colab exactly (val_accuracy 0.9796, val_recall 0.9689, val_loss 0.0520 — diff 0.0000)
+- Step 3: Extended evaluation to efficientnetb0 (VALID, TEST, Wilson CIs, clean subset, inference time, file size, params, epochs, training time, predictions CSV, confusion matrix, misclassified grid). Added to ROC plot, metrics.json, comparison.csv
+- Step 4: McNemar's exact two-sided binomial test on TEST set for all 3 model pairs from predictions CSVs (aligned by normalized path). Results saved to reports/mcnemar.json:
+  custom_cnn vs mobilenetv2: b=4, c=25, p=0.0003 (significant)
+  custom_cnn vs efficientnetb0: b=5, c=19, p=0.0022 (significant)
+  mobilenetv2 vs efficientnetb0: b=7, c=10, p=0.2891 (not significant)
+- Step 5: Applied selection rule using VALID numbers only. VALID drone recalls: mobilenetv2=0.9867 > efficientnetb0=0.9689 > custom_cnn=0.8311. Winner: mobilenetv2 (highest drone recall)
+- Step 6: Loaded mobilenetv2_best_compat.keras, saved clean deployment copy WITHOUT optimizer to models/best_classifier.keras (20.72 MB < 90 MB). Reloaded in fresh process, verified VALID metrics unchanged (accuracy diff=2.9e-08, recall diff=1.3e-08, AUC diff=0.0012). Created models/best_model_info.json
+- Step 7: Printed final compact comparison table for all 3 models
+- Step 8: Updated .gitignore (ignore *_compat.keras, track best_classifier.keras, best_model_info.json), updated PROGRESS.md, commit "Step 7b: comparison, McNemar, final model"

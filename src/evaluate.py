@@ -516,6 +516,7 @@ if __name__ == '__main__':
     models = [
         ('custom_cnn', 'models/custom_cnn_best.keras', 'reports/custom_cnn_history.json'),
         ('mobilenetv2', 'models/mobilenetv2_best.keras', 'reports/mobilenetv2_history.json'),
+        ('efficientnetb0', 'models/efficientnetb0_best.keras', 'reports/efficientnetb0_history.json'),
     ]
 
     all_results = []

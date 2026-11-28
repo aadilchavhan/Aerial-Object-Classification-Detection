@@ -25,6 +25,10 @@ logs/
 # Compatibility-fixed models (generated locally, not committed)
 models/*_compat.keras
 
+# Track deployment model and info (under 90 MB)
+!models/best_classifier.keras
+!models/best_model_info.json
+
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
