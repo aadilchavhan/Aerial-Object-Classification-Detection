@@ -8,9 +8,12 @@ from pathlib import Path
 # Project root directory
 PROJECT_ROOT = Path(__file__).parent.parent
 
+# Data root - configurable via AERIAL_DATA env var (for Colab vs local)
+DATA_ROOT = Path(os.environ.get("AERIAL_DATA", PROJECT_ROOT))
+
 # Data directories
-CLASSIFICATION_DATA_DIR = PROJECT_ROOT / "classification_dataset"
-DETECTION_DATA_DIR = PROJECT_ROOT / "object_detection_Dataset"
+CLASSIFICATION_DATA_DIR = DATA_ROOT / "classification_dataset"
+DETECTION_DATA_DIR = DATA_ROOT / "object_detection_Dataset"
 
 # Model and output directories
 MODELS_DIR = PROJECT_ROOT / "models"

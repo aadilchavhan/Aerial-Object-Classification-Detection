@@ -35,3 +35,16 @@ STEP 2b: Leakage lists saved
 - Near-duplicate pairs with different class labels: 5 (all train-valid, 0 train-test)
 - Files in reports/: data_report.json (31KB), leakage_lists.json (35KB)
 - Files in reports/figures/: class_distribution.png (39KB), sample_images.png (1.8MB), leakage_examples.png (1.4MB)
+
+STEP 3: Data pipeline and augmentation completed
+- Updated src/config.py: DATA_ROOT configurable via AERIAL_DATA env var
+- Created src/data_loader.py: tf.data datasets from image_dataset_from_directory, raw float32 0-255, cache/prefetch
+- Created src/augmentation.py: Sequential with flip, rotation (~20°), zoom (±20%), translation (±10%, acts as random crop), brightness (±20%), fill_mode="reflect"
+- Created src/check_pipeline.py and verified:
+  - Dataset sizes: train=2662, valid=442, test=215 ✓
+  - Batch dtype: float32, shape: (32,224,224,3), pixel range: [0, 255] ✓
+  - Labels: float32, binary (0=bird, 1=drone) ✓
+  - Valid/test identical across two passes (no augment, no shuffle) ✓
+  - Train augmented batches differ across passes ✓
+  - Class weights: bird=0.941, drone=1.067 (matches expected) ✓
+- Saved reports/figures/augmentation_examples.png (4 originals × 3 augmented each)
