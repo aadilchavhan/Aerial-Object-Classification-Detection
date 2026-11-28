@@ -203,3 +203,17 @@ All 9 leaked images are drone class.
 - **Re-executed all 3 notebooks** with `nbconvert --execute` from notebooks/ folder
 - **Verified**: 0 error cells, all code cells compile() OK, file sizes within 10 MB limit
 - **Files updated**: notebooks/01_data_exploration.ipynb, notebooks/02_preprocessing_augmentation.ipynb, notebooks/08_evaluation_comparison.ipynb, fix_notebooks.py
+
+## STEP 10a: YOLOv8 Verification and Evaluation Completed
+
+- **Files verified**: models/best_detector.pt (6.21 MB), reports/yolo_results.csv (50 epochs), reports/yolo_metrics_colab.json (Colab metrics)
+- **Loaded model**: ultralytics 8.4.220, names={0:'Bird',1:'drone'}, task=detect, params=3,138,246
+- **Training curves**: 50 epochs, best epoch 46 (mAP50-95=0.5177), final epoch mAP50-95=0.5126, total time 904 min
+- **VALID split (laptop CPU)**: precision=0.823, recall=0.779, mAP50=0.8125, mAP50-95=0.5180; Bird AP50=0.712, AP50-95=0.418; drone AP50=0.913, AP50-95=0.618; speed=140.8 ms/img
+- **TEST split (laptop CPU)**: precision=0.845, recall=0.804, mAP50=0.8241, mAP50-95=0.5319; Bird AP50=0.722, AP50-95=0.444; drone AP50=0.926, AP50-95=0.619; speed=143.0 ms/img
+- **Laptop vs Colab differences**: all < 0.000001 (identical within precision)
+- **Small-object recall (TEST, IoU>=0.5)**: Bird <1%=0.667, 1-5%=0.660, >=5%=0.802; drone <1%=1.000, 1-5%=0.667, >=5%=0.955; Overall <1%=0.692, 1-5%=0.660, >=5%=0.871
+- **Inference demo**: 12 annotated TEST images saved to reports/figures/yolo_predictions/; 8/9 background images had false detections at conf=0.25
+- **git check-ignore**: models/best_detector.pt is tracked (not ignored), size 6.21 MB
+- **Files created**: reports/yolo_metrics.json, reports/yolo_small_objects.json, reports/figures/yolo_curves.png, reports/figures/yolo_test_confusion_matrix.png, reports/figures/yolo_test_PR_curve.png, reports/figures/yolo_predictions/*
+- **Commit**: "Step 10a: YOLO verification and evaluation"

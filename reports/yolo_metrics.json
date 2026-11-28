@@ -1,0 +1,52 @@
+{
+  "valid": {
+    "overall": {
+      "precision": 0.8228425541772004,
+      "recall": 0.7787763322714114,
+      "mAP50": 0.8124906856578527,
+      "mAP50-95": 0.5180076786718464
+    },
+    "per_class": {
+      "Bird": {
+        "precision": 0.79,
+        "recall": 0.646,
+        "AP50": 0.712,
+        "AP50-95": 0.418,
+        "instances": 414
+      },
+      "drone": {
+        "precision": 0.855,
+        "recall": 0.912,
+        "AP50": 0.913,
+        "AP50-95": 0.618,
+        "instances": 249
+      }
+    },
+    "speed_ms_per_image": 140.79123660717738
+  },
+  "test": {
+    "overall": {
+      "precision": 0.8445681449988229,
+      "recall": 0.8043820004245363,
+      "mAP50": 0.8241141064150368,
+      "mAP50-95": 0.5318816581457059
+    },
+    "per_class": {
+      "Bird": {
+        "precision": 0.802,
+        "recall": 0.706,
+        "AP50": 0.722,
+        "AP50-95": 0.444,
+        "instances": 177
+      },
+      "drone": {
+        "precision": 0.887,
+        "recall": 0.903,
+        "AP50": 0.926,
+        "AP50-95": 0.619,
+        "instances": 96
+      }
+    },
+    "speed_ms_per_image": 142.9836441965173
+  }
+}
