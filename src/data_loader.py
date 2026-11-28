@@ -4,8 +4,7 @@ Images remain as RAW float32 pixels in 0-255 range (no normalization here).
 Each model will contain its own preprocessing layer.
 """
 import tensorflow as tf
-import config
-from config import (
+from src.config import (
     CLASSIFICATION_DATA_DIR, IMG_SIZE, BATCH_SIZE, SEED, CLASS_NAMES
 )
 

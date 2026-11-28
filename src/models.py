@@ -6,6 +6,8 @@ All layers are serializable built-in Keras layers (no Lambda).
 import tensorflow as tf
 import keras
 from src.config import IMG_SIZE, NUM_CLASSES
+import hashlib
+import os
 
 
 def build_custom_cnn(input_shape=(224, 224, 3), num_classes=1):
@@ -113,7 +115,7 @@ def build_mobilenetv2(input_shape=(224, 224, 3), num_classes=1):
     return model, base
 
 
-def build_efficientnetb0(input_shape=(224, 224, 3), num_classes=1):
+def build_efficientnetb0(input_shape=(224, 224, 3), num_classes=1, weights_path=None):
     """
     Build an EfficientNetB0 transfer learning model for bird vs drone classification.
 
@@ -129,26 +131,29 @@ def build_efficientnetb0(input_shape=(224, 224, 3), num_classes=1):
     Args:
         input_shape: Tuple (height, width, channels)
         num_classes: Number of output classes (1 for binary with sigmoid)
+        weights_path: Optional path to .h5 weights file. If given, loads weights from that file.
+                      If None, uses weights="imagenet" (downloads). Raises on any error.
 
     Returns:
         tuple: (full_model, base_model)
     """
-    import os
     inputs = tf.keras.Input(shape=input_shape, name="input_image")
 
     # Base model (pretrained on ImageNet) - expects raw 0-255 input
     # EfficientNetB0 has built-in preprocessing (Rescaling) inside the model
-    # Handle 403 Forbidden by using cached weights if available
-    cache_path = os.path.expanduser('~/.keras/models/efficientnetb0_notop.h5')
-    if os.path.exists(cache_path):
+    if weights_path:
+        # Load from explicit file path
+        if not os.path.exists(weights_path):
+            raise FileNotFoundError(f"EfficientNetB0 weights file not found: {weights_path}")
         base = tf.keras.applications.EfficientNetB0(
             include_top=False,
             weights=None,
             input_shape=input_shape,
             name="efficientnetb0_base"
         )
-        base.load_weights(cache_path)
+        base.load_weights(weights_path)
     else:
+        # Download from ImageNet - RAISE on any error (including 403)
         base = tf.keras.applications.EfficientNetB0(
             include_top=False,
             weights="imagenet",

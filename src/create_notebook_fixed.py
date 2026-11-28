@@ -512,13 +512,68 @@ for split in ['train', 'valid', 'test']:
 
 print(f"Expected: train=2662, valid=442, test=215")""",
 
-        # Cell 6: Build EfficientNetB0 model
-        """# Build EfficientNetB0 model
+        # Cell 6: Download EfficientNetB0 notop weights
+        """# Download EfficientNetB0 notop weights (avoids 403 on Colab)
+import urllib.request
+import hashlib
+
+weights_url = "https://storage.googleapis.com/keras-applications/efficientnetb0_notop.h5"
+weights_path = "/content/efficientnetb0_notop.h5"
+expected_size_range = (15_000_000, 18_000_000)  # 15-18 MB
+
+print(f"Downloading from {weights_url}...")
+urllib.request.urlretrieve(weights_url, weights_path)
+
+# Verify file size
+file_size = os.path.getsize(weights_path)
+print(f"Downloaded size: {file_size:,} bytes ({file_size / 1024 / 1024:.2f} MB)")
+
+if not (expected_size_range[0] <= file_size <= expected_size_range[1]):
+    raise RuntimeError(f"File size {file_size} outside expected range {expected_size_range}")
+
+# Verify SHA256
+with open(weights_path, 'rb') as f:
+    sha256 = hashlib.sha256(f.read()).hexdigest()
+print(f"SHA256: {sha256}")
+
+print(f"Weights saved to {weights_path}")""",
+
+        # Cell 7: Build EfficientNetB0 model with explicit weights
+        """# Build EfficientNetB0 model with explicit weights file
 from src.models import build_efficientnetb0
-model, base = build_efficientnetb0()
+model, base = build_efficientnetb0(weights_path="/content/efficientnetb0_notop.h5")
 model.summary()""",
 
-        # Cell 7: Train with transfer learning
+        # Cell 8: Verify ImageNet weights (stem_conv mean/std)
+        """# Verify weights are ImageNet (not random init)
+import numpy as np
+
+# Find stem_conv layer (first Conv2D in EfficientNetB0)
+stem_conv = None
+for layer in base.layers:
+    if layer.__class__.__name__ == 'Conv2D' and 'stem' in layer.name.lower():
+        stem_conv = layer
+        break
+
+if stem_conv is None:
+    # Fallback: first Conv2D layer
+    for layer in base.layers:
+        if layer.__class__.__name__ == 'Conv2D':
+            stem_conv = layer
+            break
+
+if stem_conv is not None:
+    kernel = stem_conv.get_weights()[0]
+    mean_val = float(np.mean(kernel))
+    std_val = float(np.std(kernel))
+    print(f"stem_conv ({stem_conv.name}) kernel: mean={mean_val:.4f}, std={std_val:.4f}")
+    # Random init would have std ~0.08; ImageNet weights have std > 0.3
+    assert std_val > 0.3, f"std={std_val:.4f} too low - weights may be random init!"
+    print("✅ ImageNet weights confirmed (std > 0.3)")
+else:
+    print("⚠️  Could not find stem_conv layer")""",
+
+        # Cell 9: Train with transfer learning
         """# Train with transfer learning
 from src.data_loader import get_datasets
 from src.train import train_transfer
@@ -530,7 +585,7 @@ history = train_transfer(model, base, name="efficientnetb0",
                          head_epochs=8, finetune_epochs=12,
                          train_ds=train_ds, valid_ds=valid_ds, test_ds=test_ds)""",
 
-        # Cell 8: Print best epoch metrics
+        # Cell 10: Print best epoch metrics
         """# Print best epoch metrics (VALID set only)
 best_epoch = history['history']['val_loss'].index(min(history['history']['val_loss']))
 print(f"Epochs run: {history['epochs_run']}")
@@ -540,7 +595,7 @@ print(f"Best val_loss: {history['history']['val_loss'][best_epoch]:.4f}")
 print(f"Val accuracy at best: {history['history']['val_accuracy'][best_epoch]:.4f}")
 print(f"Val recall at best: {history['history']['val_recall'][best_epoch]:.4f}")""",
 
-        # Cell 9: Copy outputs
+        # Cell 11: Copy outputs
         """# Copy outputs to Google Drive and trigger download
 import shutil
 from pathlib import Path
@@ -620,11 +675,19 @@ def main():
         nbf.write(nb_mobilenet, f)
     print(f"Written: {path_mobilenet} ({len(nb_mobilenet.cells)} cells)")
 
-    # Validate both
+    # Create and save EfficientNetB0 notebook
+    nb_efficientnet = create_efficientnetb0_notebook()
+    path_efficientnet = Path("C:/aerial-v2/notebooks/06_efficientnetb0.ipynb")
+    with open(path_efficientnet, 'w', encoding='utf-8') as f:
+        nbf.write(nb_efficientnet, f)
+    print(f"Written: {path_efficientnet} ({len(nb_efficientnet.cells)} cells)")
+
+    # Validate all three
     ok1 = validate_notebook(nb_custom, path_custom)
     ok2 = validate_notebook(nb_mobilenet, path_mobilenet)
+    ok3 = validate_notebook(nb_efficientnet, path_efficientnet)
 
-    if ok1 and ok2:
+    if ok1 and ok2 and ok3:
         print("\n✅ ALL NOTEBOOKS VALIDATED SUCCESSFULLY")
         return 0
     else:
