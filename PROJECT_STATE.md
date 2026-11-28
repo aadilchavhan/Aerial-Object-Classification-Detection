@@ -191,3 +191,15 @@ All 9 leaked images are drone class.
 - **src/uncertainty_analysis.py**: New script computing band stats for VALID (442), TEST (215), and clean_test (206) sets; saves JSON to reports/uncertainty_band.json.
 - **reports/uncertainty_band.json**: Band [0.20, 0.80]; VALID: 15/442 in band (3.4%), acc_in_band 0.9333, acc_out_band 0.9906; TEST: 6/215 in band (2.8%), acc_in_band 0.6667, acc_out_band 0.9952; clean_test: 5/206 in band (2.4%), acc_in_band 0.8000, acc_out_band 0.9950.
 - **All tests passed** on first run.
+## STEP 11b: Notebook audit fixes completed
+
+- Created **fix_notebooks.py** to programmatically audit and fix 3 notebooks (01_data_exploration.ipynb, 02_preprocessing_augmentation.ipynb, 08_evaluation_comparison.ipynb)
+- **Replaced ALL hardcoded "C:\aerial-v2" paths** with dynamic ROOT detection using `Path.cwd()`
+- **Fixed 5 factual errors** across notebooks using actual report data:
+  - **01_data_exploration.ipynb**: FACT 2a (YOLO test images: 224 not 215), FACT 2b (YOLO total: 3400 not 3319), FACT 2c (box bins non-cumulative summing to 100%), FACT 2e (81 detection extra not 49)
+  - **08_evaluation_comparison.ipynb**: FACT 2d valid-to-test generalization differences computed from actual metrics
+- **All numbers now come from loaded reports** via f-strings (data_report.json, yolo_data_report.json, leakage_lists.json, metrics.json, comparison.csv, mcnemar.json, uncertainty_band.json)
+- **Filled N/A values** in comparison tables from comparison.csv
+- **Re-executed all 3 notebooks** with `nbconvert --execute` from notebooks/ folder
+- **Verified**: 0 error cells, all code cells compile() OK, file sizes within 10 MB limit
+- **Files updated**: notebooks/01_data_exploration.ipynb, notebooks/02_preprocessing_augmentation.ipynb, notebooks/08_evaluation_comparison.ipynb, fix_notebooks.py

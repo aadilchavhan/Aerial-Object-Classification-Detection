@@ -253,3 +253,14 @@
 253	- Executed notebooks/02_preprocessing_augmentation.ipynb (1.20 MB, 20 total cells, 8 code cells)
 254	- Executed notebooks/08_evaluation_comparison.ipynb (0.08 MB, 29 total cells, 11 code cells)
 255	- Verified: no error outputs, each < 10 MB, all code cells pass compile(), execution finished successfully.
+
+STEP 11b: Notebook audit fixes completed
+- Created fix_notebooks.py to programmatically audit and fix 3 notebooks (01, 02, 08)
+- Replaced ALL hardcoded "C:\aerial-v2" paths with dynamic ROOT detection using Path.cwd()
+- Fixed 5 factual errors across notebooks using actual report data:
+  - 01: FACT 2a (YOLO test images: 224 not 215), FACT 2b (YOLO total: 3400 not 3319), FACT 2c (box bins non-cumulative summing to 100%), FACT 2e (81 detection extra not 49)
+  - 08: FACT 2d valid-to-test generalization differences computed from actual metrics
+- All numbers now come from loaded reports via f-strings (data_report.json, yolo_data_report.json, leakage_lists.json, metrics.json, comparison.csv, mcnemar.json, uncertainty_band.json)
+- Filled N/A values in comparison tables from comparison.csv
+- Re-executed all 3 notebooks with nbconvert --execute from notebooks/ folder
+- Verified: 0 error cells, all code cells compile() OK, file sizes within 10 MB limit
