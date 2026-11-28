@@ -39,6 +39,9 @@ YOLO_EPOCHS = 50
 YOLO_BATCH = 16
 YOLO_PATIENCE = 15
 YOLO_SEED = 42
+YOLO_CONF_DEFAULT = 0.35
+YOLO_CONF_MIN = 0.05
+YOLO_CONF_MAX = 0.90
 
 # Uncertainty band settings (fixed, not tuned on data)
 UNCERTAIN_LOW = 0.20

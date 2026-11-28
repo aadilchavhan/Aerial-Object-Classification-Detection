@@ -268,7 +268,7 @@ STEP 11b: Notebook audit fixes completed
 STEP 10a: YOLO verification and evaluation completed
 - Files verified: models/best_detector.pt (6.21 MB), reports/yolo_results.csv (50 epochs), reports/yolo_metrics_colab.json (Colab metrics)
 - Loaded model: ultralytics 8.4.220, names={0:'Bird',1:'drone'}, task=detect, params=3,138,246
-- Training curves: 50 epochs, best epoch 46 (mAP50-95=0.5177), final epoch mAP50-95=0.5126, total time 904 min
+- Training curves: 50 epochs, best epoch 46 (mAP50-95=0.5177), final epoch mAP50-95=0.5126, total time 35.4 min
 - VALID split (laptop CPU): precision=0.823, recall=0.779, mAP50=0.8125, mAP50-95=0.5180; Bird AP50=0.712, AP50-95=0.418; drone AP50=0.913, AP50-95=0.618; speed=140.8 ms/img
 - TEST split (laptop CPU): precision=0.845, recall=0.804, mAP50=0.8241, mAP50-95=0.5319; Bird AP50=0.722, AP50-95=0.444; drone AP50=0.926, AP50-95=0.619; speed=143.0 ms/img
 - Laptop vs Colab differences: all < 0.000001 (identical within precision)

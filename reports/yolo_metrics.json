@@ -47,6 +47,19 @@
         "instances": 96
       }
     },
-    "speed_ms_per_image": 142.9836441965173
-  }
+    "speed_ms_per_image": 142.9836441965173,
+    "detection_recall_at_conf_025": {
+      "Bird": {
+        "tp": 132,
+        "gt_total": 177,
+        "recall": 0.7457627118644068
+      },
+      "drone": {
+        "tp": 90,
+        "gt_total": 96,
+        "recall": 0.9375
+      }
+    }
+  },
+  "training_time_minutes": 35.35
 }
