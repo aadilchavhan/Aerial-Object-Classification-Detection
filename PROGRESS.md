@@ -277,3 +277,15 @@ STEP 10a: YOLO verification and evaluation completed
 - git check-ignore: models/best_detector.pt is tracked (not ignored), size 6.21 MB
 - Files created: reports/yolo_metrics.json, reports/yolo_small_objects.json, reports/figures/yolo_curves.png, reports/figures/yolo_test_confusion_matrix.png, reports/figures/yolo_test_PR_curve.png, reports/figures/yolo_predictions/*
 - Commit: "Step 10a: YOLO verification and evaluation"
+
+STEP 10a-fix2: Empty-label image analysis completed
+- (0a) VALID confidence table printed for conf [0.15, 0.25, 0.35, 0.50, 0.65]; best F1 at conf=0.15
+- (0b) TEST confidence table printed for conf 0.25 and 0.35 (unbiased, no selection)
+- (0c) Selection rule check: was NOT in PROJECT_STATE.md before computation
+- (1) 3400 vs 3319 verified: train empty=66, valid empty=6, test empty=9; intersection with stems not in classification matches exactly
+- (2) Detector on empty-label images at conf 0.50: train 44/66 with detection (median conf 0.763, max 0.874), valid 4/6, test 8/9
+- (3) Detection metrics: VALID all vs labeled-only mAP50 diff=+0.0000, TEST all vs labeled-only mAP50 diff=+0.0000
+- (4) Sensitivity: best F1 on VALID without empty images is conf=0.15 (same as with empty: conf=0.15); YOLO_CONF_DEFAULT unchanged at 0.35
+- (5) Manual review: 9 empty-label TEST images all contain visible drones; detector found 8/9 (conf 0.60-0.83), missed moto05337 (drone cut by edge, under text overlay). Saved as manual_review in yolo_label_noise.json
+- (6) Frame-sequence check: heuristic prefix/number parsing shows 0.0% VALID and 0.0% TEST have train neighbor within ±5; not proof of leakage
+- All results saved to reports/yolo_label_noise.json

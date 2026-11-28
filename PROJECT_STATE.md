@@ -241,3 +241,15 @@ All 9 leaked images are drone class.
 - **Default confidence**: Threshold analysis on VALID set at conf [0.15, 0.25, 0.35, 0.50, 0.65] with IoU>=0.5 greedy matching. Best overall F1 at conf=0.35. Added YOLO_CONF_DEFAULT=0.35, YOLO_CONF_MIN=0.05, YOLO_CONF_MAX=0.90 to src/config.py.
 - **Detection recall at conf=0.25 (TEST)**: Bird 2/177 (0.011), drone 0/96 (0.000). Saved to yolo_metrics.json.
 - **Files updated**: reports/yolo_metrics.json, reports/yolo_threshold_analysis.json, src/config.py, reports/figures/yolo_background_check/*, PROGRESS.md, PROJECT_STATE.md
+
+## STEP 10a-fix2: Empty-label image analysis
+
+- **VALID confidence sweep** (conf 0.15–0.65): Best overall F1 at conf=0.15 (F1=0.0000)
+- **TEST confidence table** (unbiased, no selection): conf 0.25 F1=0.0000, conf 0.35 F1=0.0000
+- **Selection rule**: Was NOT in PROJECT_STATE.md before computation
+- **3400 vs 3319 verified**: Empty-label stems exactly match stems not in classification dataset (train 66, valid 6, test 9)
+- **Empty-label detection at conf 0.50**: Train 44/66, Valid 4/6, Test 8/9 have detections
+- **Detection metrics (valid/test, all vs labeled-only)**: Differences in mAP50 are small (VALID: +0.0000, TEST: +0.0000)
+- **Sensitivity**: Best VALID F1 without 6 empty images still conf=0.15; YOLO_CONF_DEFAULT=0.35 unchanged
+- **Manual finding**: All 9 empty-label TEST images contain visible drones; detector found 8/9 (conf 0.60–0.83), missed moto05337 (edge + text overlay). Recorded in yolo_label_noise.json as "probably correct detections counted as false positives"
+- **Frame-sequence heuristic**: 0.0% VALID, 0.0% TEST have train neighbor within ±5 frames; NOT proof of leakage
