@@ -4,6 +4,7 @@ Custom CNN with preprocessing layer built-in (Rescaling 1/255).
 All layers are serializable built-in Keras layers (no Lambda).
 """
 import tensorflow as tf
+import keras
 from src.config import IMG_SIZE, NUM_CLASSES
 
 
@@ -112,13 +113,68 @@ def build_mobilenetv2(input_shape=(224, 224, 3), num_classes=1):
     return model, base
 
 
+def build_efficientnetb0(input_shape=(224, 224, 3), num_classes=1):
+    """
+    Build an EfficientNetB0 transfer learning model for bird vs drone classification.
+
+    Architecture:
+    - Input(224, 224, 3) - RAW 0-255 pixels
+    - EfficientNetB0(include_top=False, weights="imagenet", input_shape=(224,224,3)) as base
+      NOTE: Keras EfficientNetB0 already contains its own Rescaling/Normalization layers
+      and expects RAW 0-255 pixels. Do NOT add any extra Rescaling or preprocess_input.
+    - GlobalAveragePooling2D
+    - Dropout(0.3)
+    - Dense(1, sigmoid) for binary classification
+
+    Args:
+        input_shape: Tuple (height, width, channels)
+        num_classes: Number of output classes (1 for binary with sigmoid)
+
+    Returns:
+        tuple: (full_model, base_model)
+    """
+    import os
+    inputs = tf.keras.Input(shape=input_shape, name="input_image")
+
+    # Base model (pretrained on ImageNet) - expects raw 0-255 input
+    # EfficientNetB0 has built-in preprocessing (Rescaling) inside the model
+    # Handle 403 Forbidden by using cached weights if available
+    cache_path = os.path.expanduser('~/.keras/models/efficientnetb0_notop.h5')
+    if os.path.exists(cache_path):
+        base = tf.keras.applications.EfficientNetB0(
+            include_top=False,
+            weights=None,
+            input_shape=input_shape,
+            name="efficientnetb0_base"
+        )
+        base.load_weights(cache_path)
+    else:
+        base = tf.keras.applications.EfficientNetB0(
+            include_top=False,
+            weights="imagenet",
+            input_shape=input_shape,
+            name="efficientnetb0_base"
+        )
+
+    # Freeze base initially
+    base.trainable = False
+
+    x = base(inputs, training=False)  # Ensure BN runs in inference mode
+    x = tf.keras.layers.GlobalAveragePooling2D(name='gap')(x)
+    x = tf.keras.layers.Dropout(0.3, name='drop_head')(x)
+    outputs = tf.keras.layers.Dense(num_classes, activation='sigmoid', name='output')(x)
+
+    model = tf.keras.Model(inputs=inputs, outputs=outputs, name="efficientnetb0")
+    return model, base
+
+
 def unfreeze_top_layers(model, base, n=30):
     """
     Unfreeze the last n layers of the base model, but keep ALL BatchNormalization layers frozen.
 
     Args:
-        model: The full model (returned by build_mobilenetv2)
-        base: The base MobileNetV2 model
+        model: The full model (returned by build_mobilenetv2 or build_efficientnetb0)
+        base: The base model (MobileNetV2 or EfficientNetB0)
         n: Number of layers from the end to unfreeze (default 30)
 
     Returns:

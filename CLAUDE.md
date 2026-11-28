@@ -10,3 +10,4 @@
 8. Write all code yourself (docstrings, simple comments, beginner-friendly: I must explain it in a viva). Do not copy GitHub repos.
 9. Models must contain their own preprocessing using serializable layers (no Lambda). The app and predict.py feed raw 0-255 RGB resized to 224x224 and nothing else.
 10. Never tune on the test set. Use valid for selection. Never commit venv, datasets or files over 90 MB.
+11. Every generated notebook must pass compile() on all code cells before commit.

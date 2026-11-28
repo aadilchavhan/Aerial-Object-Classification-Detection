@@ -397,6 +397,185 @@ print("Done!")""",
     return make_notebook(cells, "MobileNetV2 Transfer Learning", "mobilenetv2")
 
 
+def create_efficientnetb0_notebook():
+    """Create the EfficientNetB0 notebook with proper escaping."""
+    cells = [
+        # Cell 1: GPU check
+        """# Check GPU availability
+import tensorflow as tf
+gpus = tf.config.list_physical_devices('GPU')
+if gpus:
+    print(f"GPU available: {gpus}")
+else:
+    print("⚠️  WARNING: No GPU detected! Training will be slow on CPU.")""",
+
+        # Cell 2: Mount Drive
+        """# Mount Google Drive
+from google.colab import drive
+drive.mount('/content/drive')""",
+
+        # Cell 3: Clone repo
+        """# Clone repository
+import os
+os.chdir('/content')
+!git clone https://github.com/aadilchavhan/Aerial-Object-Classification-Detection
+os.chdir('/content/Aerial-Object-Classification-Detection')
+print(f"Working in: {os.getcwd()}")""",
+
+        # Cell 4: Find and unzip dataset (same robust logic)
+        """# Find and unzip classification_dataset
+import glob
+import zipfile
+import shutil
+from pathlib import Path
+
+# Search recursively for classification_dataset zip
+zip_pattern = "/content/drive/MyDrive/**/*classification_dataset*.zip"
+zip_files = glob.glob(zip_pattern, recursive=True)
+
+if not zip_files:
+    print("ERROR: No classification_dataset zip found in Google Drive!")
+else:
+    zip_path = zip_files[0]
+    print(f"Found zip: {zip_path}")
+
+    # Unzip to /content/data
+    data_dir = Path("/content/data")
+    if data_dir.exists():
+        shutil.rmtree(data_dir)
+    data_dir.mkdir(parents=True)
+
+    with zipfile.ZipFile(zip_path, 'r') as zf:
+        zf.extractall(data_dir)
+
+    # Robustly find or create classification_dataset with train/valid/test
+    classif_dir = data_dir / "classification_dataset"
+    if not classif_dir.exists():
+        # Look for any folder containing train/valid/test
+        for item in data_dir.iterdir():
+            if item.is_dir():
+                has_splits = all((item / split).exists() for split in ['train', 'valid', 'test'])
+                if has_splits:
+                    classif_dir = item
+                    break
+        # If still not found, create it by moving/symlinking
+        if not classif_dir.exists():
+            classif_dir = data_dir / "classification_dataset"
+            classif_dir.mkdir(parents=True)
+            # Move any split folders found into it
+            for split in ['train', 'valid', 'test']:
+                # Search in data_dir and subdirs
+                for found in data_dir.rglob(split):
+                    if found.is_dir() and found != classif_dir / split:
+                        target = classif_dir / split
+                        if target.exists():
+                            shutil.rmtree(target)
+                        shutil.move(str(found), str(target))
+                        break
+
+    # Verify splits exist and print counts
+    for split in ['train', 'valid', 'test']:
+        split_path = classif_dir / split
+        if split_path.exists():
+            classes = list(split_path.iterdir())
+            print(f"  {split}: {[c.name for c in classes]}")
+            for cls in classes:
+                count = len(list(cls.glob('*')))
+                print(f"    {cls.name}: {count}")
+        else:
+            print(f"  {split}: MISSING!")
+
+    print(f"Dataset root: {data_dir}")
+    print(f"Classification dir: {classif_dir}")""",
+
+        # Cell 5: Set AERIAL_DATA and verify counts
+        """# Set AERIAL_DATA and verify image counts
+import os
+os.environ["AERIAL_DATA"] = "/content/data"
+print(f"AERIAL_DATA = {os.environ['AERIAL_DATA']}")
+
+import sys
+sys.path.insert(0, '/content/Aerial-Object-Classification-Detection')
+
+from src.config import CLASSIFICATION_DATA_DIR, CLASS_NAMES
+from pathlib import Path
+
+for split in ['train', 'valid', 'test']:
+    total = 0
+    split_dir = CLASSIFICATION_DATA_DIR / split
+    for cls in CLASS_NAMES:
+        cls_dir = split_dir / cls
+        count = len(list(cls_dir.glob('*'))) if cls_dir.exists() else 0
+        total += count
+        print(f"  {split}/{cls}: {count}")
+    print(f"  {split} total: {total}")
+
+print(f"Expected: train=2662, valid=442, test=215")""",
+
+        # Cell 6: Build EfficientNetB0 model
+        """# Build EfficientNetB0 model
+from src.models import build_efficientnetb0
+model, base = build_efficientnetb0()
+model.summary()""",
+
+        # Cell 7: Train with transfer learning
+        """# Train with transfer learning
+from src.data_loader import get_datasets
+from src.train import train_transfer
+
+train_ds, valid_ds, test_ds = get_datasets()
+print("Datasets ready")
+
+history = train_transfer(model, base, name="efficientnetb0",
+                         head_epochs=8, finetune_epochs=12,
+                         train_ds=train_ds, valid_ds=valid_ds, test_ds=test_ds)""",
+
+        # Cell 8: Print best epoch metrics
+        """# Print best epoch metrics (VALID set only)
+best_epoch = history['history']['val_loss'].index(min(history['history']['val_loss']))
+print(f"Epochs run: {history['epochs_run']}")
+print(f"Phase boundary: {history['phase_boundary_epoch']}")
+print(f"Best epoch: {best_epoch + 1}")
+print(f"Best val_loss: {history['history']['val_loss'][best_epoch]:.4f}")
+print(f"Val accuracy at best: {history['history']['val_accuracy'][best_epoch]:.4f}")
+print(f"Val recall at best: {history['history']['val_recall'][best_epoch]:.4f}")""",
+
+        # Cell 9: Copy outputs
+        """# Copy outputs to Google Drive and trigger download
+import shutil
+from pathlib import Path
+
+output_dir = Path("/content/drive/MyDrive/aerial_outputs")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+model_src = Path("/content/Aerial-Object-Classification-Detection/models/efficientnetb0_best.keras")
+hist_src = Path("/content/Aerial-Object-Classification-Detection/reports/efficientnetb0_history.json")
+
+if model_src.exists():
+    shutil.copy2(model_src, output_dir / "efficientnetb0_best.keras")
+    print(f"Copied model to {output_dir / 'efficientnetb0_best.keras'}")
+else:
+    print(f"Model not found at {model_src}")
+
+if hist_src.exists():
+    shutil.copy2(hist_src, output_dir / "efficientnetb0_history.json")
+    print(f"Copied history to {output_dir / 'efficientnetb0_history.json'}")
+else:
+    print(f"History not found at {hist_src}")
+
+# Trigger downloads
+from google.colab import files
+if model_src.exists():
+    files.download(str(model_src))
+if hist_src.exists():
+    files.download(str(hist_src))
+
+print("Done!")""",
+    ]
+
+    return make_notebook(cells, "EfficientNetB0 Transfer Learning", "efficientnetb0")
+
+
 def validate_notebook(nb, path):
     """Validate notebook with nbformat and syntax check."""
     print(f"\n=== Validating {path.name} ===")

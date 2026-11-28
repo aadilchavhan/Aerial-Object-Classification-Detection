@@ -75,3 +75,14 @@ STEP 5b: Fix notebook syntax completed
 - Added syntax check: compile() on every code cell (skipping ! and % lines). All 10 cells in both notebooks pass
 - Both notebooks: 10 cells, nbformat validation PASSED, syntax check PASSED
 - Updated generator script to src/create_notebook_fixed.py with proper escaping and validation
+
+STEP 6: EfficientNetB0 code and Colab notebook completed
+- Added build_efficientnetb0() to src/models.py: Input(224,224,3) -> EfficientNetB0(include_top=False, weights="imagenet") [expects raw 0-255, built-in preprocessing] -> GAP -> Dropout(0.3) -> Dense(1,sigmoid). Total params: 4,050,852. Handles 403 Forbidden weight download by loading from keras cache.
+- Reused unfreeze_top_layers() from MobileNetV2: unfreezes last 30 layers but keeps ALL BatchNormalization layers frozen.
+- Created notebooks/06_efficientnetb0.ipynb (10 cells, nbformat validated): Same structure as 05, with model name "efficientnetb0".
+- Smoke tests ALL PASSED:
+  (a) Random batch forward pass: output shape (32,1), range [0.329,0.806], finite, not saturated ✅
+  (b) Model structure: Phase 1 trainable=0, Phase 2 trainable=1,484,641 (23 layers unfrozen, all 49 BN frozen) ✅
+  (c) Save/load: max diff = 0.0 < 1e-5, model file size = 16.25 MB ✅
+- git check-ignore: models/efficientnetb0_best.keras and reports/efficientnetb0_history.json are NOT ignored (exit code 1) ✅
+- Notebook: 10 cells, nbformat validation PASSED ✅
