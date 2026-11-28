@@ -19,7 +19,7 @@ logs/
 # *.h5
 # *.keras
 # *.onnx
-# *.pt
+*.pt
 # *.pth
 
 # Compatibility-fixed models (generated locally, not committed)
