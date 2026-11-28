@@ -1,0 +1,34 @@
+"""
+Configuration file for Aerial Object Classification & Detection project.
+Contains project paths, image settings, and class definitions.
+"""
+import os
+from pathlib import Path
+
+# Project root directory
+PROJECT_ROOT = Path(__file__).parent.parent
+
+# Data directories
+CLASSIFICATION_DATA_DIR = PROJECT_ROOT / "classification_dataset"
+DETECTION_DATA_DIR = PROJECT_ROOT / "object_detection_Dataset"
+
+# Model and output directories
+MODELS_DIR = PROJECT_ROOT / "models"
+REPORTS_DIR = PROJECT_ROOT / "reports"
+FIGURES_DIR = REPORTS_DIR / "figures"
+LOGS_DIR = PROJECT_ROOT / "logs"
+APP_DIR = PROJECT_ROOT / "app"
+NOTEBOOKS_DIR = PROJECT_ROOT / "notebooks"
+
+# Image settings
+IMG_SIZE = (224, 224)
+BATCH_SIZE = 32
+SEED = 42
+
+# Class names: bird=0, drone=1
+CLASS_NAMES = ["bird", "drone"]
+NUM_CLASSES = len(CLASS_NAMES)
+
+# Ensure directories exist
+for dir_path in [MODELS_DIR, REPORTS_DIR, FIGURES_DIR, LOGS_DIR, APP_DIR, NOTEBOOKS_DIR]:
+    dir_path.mkdir(parents=True, exist_ok=True)

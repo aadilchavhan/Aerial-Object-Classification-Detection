@@ -1,0 +1,50 @@
+# Virtual environment
+venv/
+
+# Datasets
+classification_dataset/
+object_detection_Dataset/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+logs/
+*.log
+
+# Model files over 90 MB (use git LFS for large models)
+# *.h5
+# *.keras
+# *.onnx
+# *.pt
+# *.pth
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.local
+
+# Test coverage
+htmlcov/
+.coverage
+coverage.xml
+
+# Distribution
+dist/
+build/
+*.egg-info/
