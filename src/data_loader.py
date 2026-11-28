@@ -4,7 +4,8 @@ Images remain as RAW float32 pixels in 0-255 range (no normalization here).
 Each model will contain its own preprocessing layer.
 """
 import tensorflow as tf
-from src.config import (
+import config
+from config import (
     CLASSIFICATION_DATA_DIR, IMG_SIZE, BATCH_SIZE, SEED, CLASS_NAMES
 )
 
@@ -75,9 +76,6 @@ def get_dataset_sizes():
     Returns:
         dict: {'train': count, 'valid': count, 'test': count}
     """
-    import os
-    from pathlib import Path
-
     sizes = {}
     for split in ['train', 'valid', 'test']:
         count = 0

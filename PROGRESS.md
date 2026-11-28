@@ -91,3 +91,16 @@ STEP 6b: Verification completed
 - Phase 1 trainable params: 1,281 (Dense(1280→1): 1280 weights + 1 bias) ✅ — head trains in phase 1, base frozen
 - ImageNet weights verified: cached file at ~/.keras/models/efficientnetb0_notop.h5 (15.93 MB, SHA256=0683edcf...). Stem_conv (3×3×3×32) mean=-0.0161, std=0.6107 vs random init mean=-0.0020, std=0.0835 — significantly different, confirming real ImageNet weights ✅. Code tries weights="imagenet" first, falls back to cached file only on 403.
 - Notebook re-validated: nbformat.validate PASSED, all 9 code cells compile() OK ✅
+
+STEP 7a: Evaluation of existing models completed
+- Fixed Keras 3.13.2 -> 3.12.4 compatibility: created src/fix_keras_compat.py to remove 'quantization_config' keys from .keras files
+- Generated _compat.keras versions for custom_cnn_best.keras and mobilenetv2_best.keras
+- Fixed data_loader.py imports to use `from config import` for standalone execution
+- Fixed numpy randint dtype issue in evaluate.py
+- Evaluated both models on VALID and TEST sets with Wilson 95% CIs
+- custom_cnn: VALID acc=0.8416 [0.805,0.873], drone_recall=0.8311 [0.777,0.874], TEST acc=0.8744 [0.823,0.912], drone_recall=0.8404 [0.753,0.901], AUC=0.9409
+- mobilenetv2: VALID acc=0.9887 [0.974,0.995], drone_recall=0.9867 [0.962,0.995], TEST acc=0.9860 [0.960,0.995], drone_recall=0.9787 [0.926,0.994], AUC=0.9992
+- Clean test subset (no near-duplicates in train): custom_cnn acc=0.8744, mobilenetv2 acc=0.9860
+- Inference time: custom_cnn=84ms/image, mobilenetv2=169ms/image (CPU)
+- Saved: predictions_*.csv, confusion_matrix_*_test.png, misclassified_*_test.png, roc_curves_test.png, comparison.csv, metrics.json
+- Results in reports/figures/ and reports/
