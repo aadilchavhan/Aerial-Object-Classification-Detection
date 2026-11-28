@@ -68,3 +68,10 @@ STEP 5: MobileNetV2 code and notebook completed
   (c) Save/load: max diff = 0.0 < 1e-5, model file size = 9.18 MB ✅
 - git check-ignore: models/mobilenetv2_best.keras and reports/mobilenetv2_history.json are NOT ignored (exit code 1) ✅
 - Notebook: 10 cells, validation PASSED ✅
+
+STEP 5b: Fix notebook syntax completed
+- Fixed escaped "\n" in f-strings in both notebooks (was causing "SyntaxError: unterminated f-string literal" in Colab)
+- Added robust dataset cell: searches for train/valid/test splits recursively, creates classification_dataset folder if needed, moves/symlinks splits into place, prints per-class counts
+- Added syntax check: compile() on every code cell (skipping ! and % lines). All 10 cells in both notebooks pass
+- Both notebooks: 10 cells, nbformat validation PASSED, syntax check PASSED
+- Updated generator script to src/create_notebook_fixed.py with proper escaping and validation
