@@ -67,8 +67,91 @@ def build_custom_cnn(input_shape=(224, 224, 3), num_classes=1):
     return model
 
 
+def build_mobilenetv2(input_shape=(224, 224, 3), num_classes=1):
+    """
+    Build a MobileNetV2 transfer learning model for bird vs drone classification.
+
+    Architecture:
+    - Input(224, 224, 3)
+    - Rescaling(scale=1/127.5, offset=-1) INSIDE the model (equivalent to mobilenet_v2.preprocess_input)
+    - MobileNetV2(include_top=False, weights="imagenet", input_shape=(224,224,3)) as base
+    - GlobalAveragePooling2D
+    - Dropout(0.3)
+    - Dense(1, sigmoid) for binary classification
+
+    Args:
+        input_shape: Tuple (height, width, channels)
+        num_classes: Number of output classes (1 for binary with sigmoid)
+
+    Returns:
+        tuple: (full_model, base_model)
+    """
+    inputs = tf.keras.Input(shape=input_shape, name="input_image")
+
+    # Preprocessing INSIDE the model: raw 0-255 -> [-1, 1] (matches mobilenet_v2.preprocess_input)
+    # mobilenet_v2.preprocess_input: x = x / 127.5 - 1.0
+    x = tf.keras.layers.Rescaling(scale=1.0 / 127.5, offset=-1.0, name="mobilenet_preprocess")(inputs)
+
+    # Base model (pretrained on ImageNet)
+    base = tf.keras.applications.MobileNetV2(
+        include_top=False,
+        weights="imagenet",
+        input_shape=input_shape,
+        name="mobilenetv2_base"
+    )
+
+    # Freeze base initially
+    base.trainable = False
+
+    x = base(x, training=False)  # Ensure BN runs in inference mode
+    x = tf.keras.layers.GlobalAveragePooling2D(name='gap')(x)
+    x = tf.keras.layers.Dropout(0.3, name='drop_head')(x)
+    outputs = tf.keras.layers.Dense(num_classes, activation='sigmoid', name='output')(x)
+
+    model = tf.keras.Model(inputs=inputs, outputs=outputs, name="mobilenetv2")
+    return model, base
+
+
+def unfreeze_top_layers(model, base, n=30):
+    """
+    Unfreeze the last n layers of the base model, but keep ALL BatchNormalization layers frozen.
+
+    Args:
+        model: The full model (returned by build_mobilenetv2)
+        base: The base MobileNetV2 model
+        n: Number of layers from the end to unfreeze (default 30)
+
+    Returns:
+        int: Number of layers actually unfrozen
+    """
+    # First, make base trainable
+    base.trainable = True
+
+    # Freeze all layers, then unfreeze last n
+    for layer in base.layers:
+        layer.trainable = False
+
+    # Unfreeze last n layers (but NOT BatchNormalization layers)
+    unfrozen_count = 0
+    for layer in base.layers[-n:]:
+        if not isinstance(layer, tf.keras.layers.BatchNormalization):
+            layer.trainable = True
+            unfrozen_count += 1
+
+    return unfrozen_count
+
+
 if __name__ == '__main__':
     # Quick test
     model = build_custom_cnn()
     model.summary()
     print(f"\nTotal params: {model.count_params():,}")
+
+    print("\n\n=== MobileNetV2 ===")
+    model2, base2 = build_mobilenetv2()
+    model2.summary()
+    print(f"\nTotal params: {model2.count_params():,}")
+    print(f"Base trainable params (phase 1): {sum(p.numpy().size for p in base2.trainable_variables)}")
+    unfrozen = unfreeze_top_layers(model2, base2, n=30)
+    print(f"Unfrozen layers in phase 2: {unfrozen}")
+    print(f"Trainable params in phase 2: {sum(p.numpy().size for p in model2.trainable_variables):,}")

@@ -56,3 +56,15 @@ STEP 4: Custom CNN code and Colab notebook completed
 - Smoke test PASSED: model builds, one batch forward pass (output shape (32,1), range [0.495,0.498]), save/load identical predictions (max diff = 0.0 < 1e-5).
 - git check-ignore: models/custom_cnn_best.keras and reports/custom_cnn_history.json are NOT ignored (exit code 1 = not ignored).
 - Notebook: 10 cells, validation PASSED.
+
+STEP 5: MobileNetV2 code and notebook completed
+- Added build_mobilenetv2() to src/models.py: Input -> Rescaling(1/127.5, offset=-1) [matches mobilenet_v2.preprocess_input] -> MobileNetV2(include_top=False, weights="imagenet") -> GAP -> Dropout(0.3) -> Dense(1,sigmoid). Total params: 2,259,265.
+- Added unfreeze_top_layers() to src/models.py: unfreezes last n layers (default 30) but keeps ALL BatchNormalization layers frozen.
+- Added train_transfer() to src/train.py: Phase 1 (head only, base frozen, Adam 1e-3, head_epochs=8), Phase 2 (unfreeze top 30 except BN, Adam 1e-5, finetune_epochs=12), ModelCheckpoint with initial_value_threshold preserves best across both phases, merges histories, plots with phase boundary line.
+- Created notebooks/05_mobilenetv2.ipynb (10 cells, nbformat validated): Same structure as 04, with head_epochs=8, finetune_epochs=12, model name "mobilenetv2".
+- Smoke tests ALL PASSED:
+  (a) Preprocessing equivalence: model Rescaling vs mobilenet_v2.preprocess_input max diff = 1.19e-7 < 1e-5 ✅
+  (b) Model structure: Phase 1 trainable=1,281, Phase 2 trainable=1,512,001 (19 layers unfrozen), all BN frozen ✅
+  (c) Save/load: max diff = 0.0 < 1e-5, model file size = 9.18 MB ✅
+- git check-ignore: models/mobilenetv2_best.keras and reports/mobilenetv2_history.json are NOT ignored (exit code 1) ✅
+- Notebook: 10 cells, validation PASSED ✅
