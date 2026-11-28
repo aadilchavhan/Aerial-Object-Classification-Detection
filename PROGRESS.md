@@ -48,3 +48,11 @@ STEP 3: Data pipeline and augmentation completed
   - Train augmented batches differ across passes ✓
   - Class weights: bird=0.941, drone=1.067 (matches expected) ✓
 - Saved reports/figures/augmentation_examples.png (4 originals × 3 augmented each)
+
+STEP 4: Custom CNN code and Colab notebook completed
+- Created src/models.py: build_custom_cnn() with Input(224,224,3) -> Rescaling(1/255) inside model -> 4 Conv blocks (32,64,128,256) with BN, MaxPool, Dropout(0.25) -> GAP -> Dense(128) -> Dropout(0.5) -> Dense(1,sigmoid). Total params: 423,361. All serializable layers, no Lambda.
+- Created src/train.py: train_model() with Adam 1e-3, binary_crossentropy, metrics (acc, precision, recall, AUC), train-only augmentation via map, class_weight, EarlyStopping(patience 10), ModelCheckpoint(best), ReduceLROnPlateau(patience 4, factor 0.2). Saves history JSON and curves PNG. Sets keras seed.
+- Created notebooks/04_custom_cnn.ipynb (10 cells, nbformat validated): GPU check, Drive mount, git clone, dataset unzip/verify, AERIAL_DATA env, model summary, train 50 epochs, best epoch metrics (val only), copy outputs to Drive + files.download.
+- Smoke test PASSED: model builds, one batch forward pass (output shape (32,1), range [0.495,0.498]), save/load identical predictions (max diff = 0.0 < 1e-5).
+- git check-ignore: models/custom_cnn_best.keras and reports/custom_cnn_history.json are NOT ignored (exit code 1 = not ignored).
+- Notebook: 10 cells, validation PASSED.
