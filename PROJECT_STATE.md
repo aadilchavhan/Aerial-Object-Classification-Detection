@@ -20,6 +20,10 @@ The TEST set is used ONLY for reporting unbiased final numbers after the model h
 - STEP 7c: McNemar tests, clean subset metrics, deployment file size fix completed
 - STEP 8a: Prediction module and Grad-CAM completed
 - STEP 8b: Streamlit Classification App completed
+- STEP 9a: YOLOv8 data check, notebook, and smoke test completed
+- STEP 9b: YOLO data facts, gitignore, resume support completed
+- STEP 8c: Scope note and uncertainty band completed
+- STEP 11a: Executed notebooks 01, 02, 08 (data exploration, preprocessing/augmentation, evaluation/comparison)
 
 ## Validation Set Results (from STEP 7a/7b)
 
