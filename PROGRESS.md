@@ -27,3 +27,11 @@ STEP 2: Dataset check completed
 - All images 416x416, 3 channels
 - Plots saved: class_distribution.png, sample_images.png, leakage_examples.png
 - Report saved: reports/data_report.json
+
+STEP 2b: Leakage lists saved
+- Updated src/data_check.py to save reports/leakage_lists.json
+- Distinct test images affected: 9/215 = 4.2%
+- Distinct valid images affected: 32/442 = 7.2%
+- Near-duplicate pairs with different class labels: 5 (all train-valid, 0 train-test)
+- Files in reports/: data_report.json (31KB), leakage_lists.json (35KB)
+- Files in reports/figures/: class_distribution.png (39KB), sample_images.png (1.8MB), leakage_examples.png (1.4MB)

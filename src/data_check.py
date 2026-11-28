@@ -253,9 +253,61 @@ def main():
 
     # Percentage of test images with near-duplicate in train
     test_records = [r for r in records if r['split'] == 'test']
+    valid_records_list = [r for r in records if r['split'] == 'valid']
     test_with_near_dupe = set(p['test'] for p in near_dupes_tt)
+    valid_with_near_dupe = set(p['valid'] for p in near_dupes_tv)
     pct = (len(test_with_near_dupe) / len(test_records) * 100) if test_records else 0
+    valid_pct = (len(valid_with_near_dupe) / len(valid_records_list) * 100) if valid_records_list else 0
     print(f"  Test images with near-duplicate in train: {len(test_with_near_dupe)}/{len(test_records)} = {pct:.1f}%")
+    print(f"  Valid images with near-duplicate in train: {len(valid_with_near_dupe)}/{len(valid_records_list)} = {valid_pct:.1f}%")
+
+    # Class label mismatch in near-duplicate pairs
+    tv_mismatch = sum(1 for p in near_dupes_tv if p['train_class'] != p['valid_class'])
+    tt_mismatch = sum(1 for p in near_dupes_tt if p['train_class'] != p['test_class'])
+    total_mismatch = tv_mismatch + tt_mismatch
+    print(f"  Pairs with different class labels: {total_mismatch} (train-valid: {tv_mismatch}, train-test: {tt_mismatch})")
+
+    # Build leakage lists for JSON
+    test_leakage = []
+    for p in near_dupes_tt:
+        test_leakage.append({
+            'test_image': p['test'],
+            'train_match': p['train'],
+            'hamming_distance': p['distance'],
+            'class_match': p['train_class'] == p['test_class'],
+            'test_class': p['test_class'],
+            'train_class': p['train_class']
+        })
+
+    valid_leakage = []
+    for p in near_dupes_tv:
+        valid_leakage.append({
+            'valid_image': p['valid'],
+            'train_match': p['train'],
+            'hamming_distance': p['distance'],
+            'class_match': p['train_class'] == p['valid_class'],
+            'valid_class': p['valid_class'],
+            'train_class': p['train_class']
+        })
+
+    leakage_lists = {
+        'test_images_with_near_dupe_in_train': test_leakage,
+        'valid_images_with_near_dupe_in_train': valid_leakage,
+        'summary': {
+            'distinct_test_affected': len(test_with_near_dupe),
+            'distinct_test_percentage': round(pct, 2),
+            'distinct_valid_affected': len(valid_with_near_dupe),
+            'distinct_valid_percentage': round(valid_pct, 2),
+            'total_pairs_with_class_mismatch': total_mismatch,
+            'train_valid_mismatch': tv_mismatch,
+            'train_test_mismatch': tt_mismatch
+        }
+    }
+
+    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    with open(REPORTS_DIR / 'leakage_lists.json', 'w') as f:
+        json.dump(leakage_lists, f, indent=2)
+    print(f"Leakage lists saved to {REPORTS_DIR / 'leakage_lists.json'}")
 
     # Image size/channel distribution
     print(f"\n=== Image Size Distribution (top 10) ===")

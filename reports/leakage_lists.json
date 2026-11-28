@@ -1,0 +1,703 @@
+{
+  "test_images_with_near_dupe_in_train": [
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\foto01915_png.rf.7d7cd852392707f519d13e9cf051de3f.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto01886_png.rf.87ee6f5fcef2059ef736bd3cd256b11b.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\foto04873_png.rf.c9c8af005ce420c0d6878dcc4d3260e7.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto04844_png.rf.82836c3210f5d986f03a80bea389afc7.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\moto04641_png.rf.953be9c4119f0ad0392facf8d80de064.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto04670_png.rf.ab11bf095310d841981cefc9e7873f82.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\moto16096_png.rf.ec3e6ed54c4c630358af3e361ac63c12.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto16125_png.rf.7614da905a276df739df741c464237fc.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\pic_182_jpg.rf.f156d61afdebe588c024a7e3368422f1.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\pic_070_jpg.rf.6d00f13c3b48394f227df7bcc7d0b3b2.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\pic_443_jpg.rf.9ac4ad3587736f237ef72df16da5199c.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\pic_467_jpg.rf.4954a76794907f6fe7997915b07d5a82.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\pic_443_jpg.rf.9ac4ad3587736f237ef72df16da5199c.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\pic_467_jpg.rf.6998a8a75d348473ab0ec68c595db838.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto00059_png.rf.3e4a6fd6685f307d349333bb3e78fe5c.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00030_png.rf.dfc47334b0a6f05ffb64fbe8cdd8cb79.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto09716_png.rf.c8d1dc0a6328baa37563d192322690bb.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00262_png.rf.055398eaad7b65589f8ea9612806d948.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto00929_png.rf.4ca040208ee18f9fa6eedd11feb04813.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00291_png.rf.72eb949f6c9effafd17c0f479b0bd2d4.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto09716_png.rf.c8d1dc0a6328baa37563d192322690bb.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00291_png.rf.72eb949f6c9effafd17c0f479b0bd2d4.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto09716_png.rf.c8d1dc0a6328baa37563d192322690bb.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00494_png.rf.a68fea93fec14251c2d66f82fa4541da.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto00929_png.rf.4ca040208ee18f9fa6eedd11feb04813.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00784_png.rf.77c27fec3e7e32df7f8a7d46d8488c09.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto00929_png.rf.4ca040208ee18f9fa6eedd11feb04813.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00813_png.rf.1af23003436d73a8c7e18c55d8d3a8d3.jpg",
+      "hamming_distance": 2,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto00929_png.rf.4ca040208ee18f9fa6eedd11feb04813.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00842_png.rf.54ce0bc186d3db5da5fbad2e3e904d8f.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto00929_png.rf.4ca040208ee18f9fa6eedd11feb04813.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00871_png.rf.7dc0cf2c5c98952dc93be4e32d3c2045.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto00929_png.rf.4ca040208ee18f9fa6eedd11feb04813.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00900_png.rf.e3ca631f494740e4458979f9de79cc9f.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto09716_png.rf.c8d1dc0a6328baa37563d192322690bb.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00900_png.rf.e3ca631f494740e4458979f9de79cc9f.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto09716_png.rf.c8d1dc0a6328baa37563d192322690bb.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto01306_png.rf.8594f1722f69bc4f86688356ba3adce2.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto09716_png.rf.c8d1dc0a6328baa37563d192322690bb.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto01335_png.rf.93853cdba5ef68aaeb992d1ec2ec012b.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "test_image": "C:\\aerial-v2\\classification_dataset\\test\\drone\\yoto09716_png.rf.c8d1dc0a6328baa37563d192322690bb.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto10702_png.rf.603121594d252a5a5daafc14ea589541.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "test_class": "drone",
+      "train_class": "drone"
+    }
+  ],
+  "valid_images_with_near_dupe_in_train": [
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\bird\\0fe4ac16d9dbf085_jpg.rf.30729f41dd464fcf5bf4ebb62540e8e3.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\bird\\001440d016055ef5_jpg.rf.3068bb094307bf578f553fe146883207.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "bird",
+      "train_class": "bird"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\bird\\1a10e4d3ac55c95a_jpg.rf.7aa9718dc3320f69dba8714bcc747024.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\bird\\00da3e2881f9db42_jpg.rf.4bf0139109355fd82cdae4a37b714561.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "bird",
+      "train_class": "bird"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\bird\\13b7a54c9243efca_jpg.rf.a41cf2876ba91723dce1c32fb6cefd59.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\bird\\00da3e2881f9db42_jpg.rf.b15b85f68459b26147ebd34ce8c1b7fe.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "bird",
+      "train_class": "bird"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\bird\\0fe4ac16d9dbf085_jpg.rf.30729f41dd464fcf5bf4ebb62540e8e3.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\bird\\012ebe68c580ad35_jpg.rf.dc0d526b46089d19dbf010b41e6313e9.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "bird",
+      "train_class": "bird"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\pic_647_jpg.rf.a3db2162e1040a7ad4d3632effd8537a.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\bird\\057e89b37f517e4c_jpg.rf.7d11d7f3489850028300c894ec814570.jpg",
+      "hamming_distance": 5,
+      "class_match": false,
+      "valid_class": "drone",
+      "train_class": "bird"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\bird\\13b7a54c9243efca_jpg.rf.a41cf2876ba91723dce1c32fb6cefd59.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\bird\\0868c3837907aed5_jpg.rf.4270b506fddf6444564d73b720ccf1e8.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "bird",
+      "train_class": "bird"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto01393_png.rf.378e9ab83c83985e6f18c74943233414.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto01422_png.rf.cdcc47ac0f59c43454498f58641f7cdb.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto01567_png.rf.2aad7b3f104328bb42f3516c7b6f708a.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto01596_png.rf.233db254029e0c5889fa049367a19ae3.jpg",
+      "hamming_distance": 2,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto01567_png.rf.2aad7b3f104328bb42f3516c7b6f708a.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto01625_png.rf.fe9f92361e1fa8c3655f8c4f3f0c418f.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto01654_png.rf.2a6fb69abded10da0d47b9c0a9931b8e.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto01625_png.rf.fe9f92361e1fa8c3655f8c4f3f0c418f.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\pic_238_jpg.rf.26c828cbbad140db60c4fa849f604518.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto04960_png.rf.a1e4b973aec3f1bf78c32bb67e27ac4b.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto05598_png.rf.fc7be34f02c8068706687a34f5e81fed.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto05482_png.rf.86a1e97a6e53128b86141e3987519cd3.jpg",
+      "hamming_distance": 0,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto05627_png.rf.5d97a52561ca0cb4998ec1bd38c8bbe6.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto05482_png.rf.86a1e97a6e53128b86141e3987519cd3.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto05598_png.rf.fc7be34f02c8068706687a34f5e81fed.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto05540_png.rf.70c964ebfa0ff3191affff3816643d5a.jpg",
+      "hamming_distance": 2,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto05627_png.rf.5d97a52561ca0cb4998ec1bd38c8bbe6.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto05540_png.rf.70c964ebfa0ff3191affff3816643d5a.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto05598_png.rf.fc7be34f02c8068706687a34f5e81fed.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto05569_png.rf.3db95b8e493c42ada6c654f227b0e657.jpg",
+      "hamming_distance": 0,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto05627_png.rf.5d97a52561ca0cb4998ec1bd38c8bbe6.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto05569_png.rf.3db95b8e493c42ada6c654f227b0e657.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto05598_png.rf.fc7be34f02c8068706687a34f5e81fed.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto05656_png.rf.bb04c8c5455239e411a3d99b2dca7cb3.jpg",
+      "hamming_distance": 2,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto05627_png.rf.5d97a52561ca0cb4998ec1bd38c8bbe6.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto05656_png.rf.bb04c8c5455239e411a3d99b2dca7cb3.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto05598_png.rf.fc7be34f02c8068706687a34f5e81fed.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto05685_png.rf.a94e3e135f92d98affe72ac1f21c694e.jpg",
+      "hamming_distance": 2,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto05627_png.rf.5d97a52561ca0cb4998ec1bd38c8bbe6.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto05685_png.rf.a94e3e135f92d98affe72ac1f21c694e.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\bird\\13b7a54c9243efca_jpg.rf.a41cf2876ba91723dce1c32fb6cefd59.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto07483_png.rf.db0ed2dbfc42bdeb02352e007f28d9d4.jpg",
+      "hamming_distance": 5,
+      "class_match": false,
+      "valid_class": "bird",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\bird\\13b7a54c9243efca_jpg.rf.a41cf2876ba91723dce1c32fb6cefd59.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto14385_png.rf.2239944d9e05759592a9e8cda30b27f4.jpg",
+      "hamming_distance": 4,
+      "class_match": false,
+      "valid_class": "bird",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto14559_png.rf.bb104943dcb8a867dda897fda74ea92e.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto14617_png.rf.fd264e94caef1373e703262e54aa8606.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto14588_png.rf.94452e7598e86d46188af8526d89e4f5.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto14617_png.rf.fd264e94caef1373e703262e54aa8606.jpg",
+      "hamming_distance": 0,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto14559_png.rf.bb104943dcb8a867dda897fda74ea92e.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto14646_png.rf.36d2d41a38634f84d5a237e23255d70c.jpg",
+      "hamming_distance": 2,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\foto14588_png.rf.94452e7598e86d46188af8526d89e4f5.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\foto14646_png.rf.36d2d41a38634f84d5a237e23255d70c.jpg",
+      "hamming_distance": 2,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\moto01886_png.rf.1eb20051368442b10ccb48e897b1fcb5.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto01915_png.rf.f3143a029e0722551c20ea41905c614d.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\moto01886_png.rf.1eb20051368442b10ccb48e897b1fcb5.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto01944_png.rf.daff0628db38286e64aa05f4dfc6187a.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\moto02408_png.rf.5938f14d2a108ab4150160773f3de426.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto02379_png.rf.608369c4b2f4c5f93e1e924e3e69d491.jpg",
+      "hamming_distance": 1,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\moto02437_png.rf.a29595af6496c6a7572c8b0f8b892683.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto02466_png.rf.027b2417c794a09b04926efad9d19fe8.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\moto02582_png.rf.ef57ac022f8088a909606d45481a01ff.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto02495_png.rf.daa664dc9d6c12509293fea33e61ef41.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\moto02582_png.rf.ef57ac022f8088a909606d45481a01ff.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto02524_png.rf.5378caed2bcd5076ba283ee48a831086.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\moto02582_png.rf.ef57ac022f8088a909606d45481a01ff.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto02553_png.rf.109f9e9e915c7da17e4d7f8a62f4fd4b.jpg",
+      "hamming_distance": 2,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\moto03916_png.rf.cc90846de571e135334de99a3821370c.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto03887_png.rf.8f0dee4f182b07313eafe91324d7cea8.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\moto11659_png.rf.da3d80316c3fc6ecb1025ece7fa9cc21.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto11688_png.rf.dd2e1e42c00b619c8f14c3f3ffc4d4f4.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\moto11659_png.rf.da3d80316c3fc6ecb1025ece7fa9cc21.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\moto11717_png.rf.c71a591e44d35f43c7c4fe64619748a1.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\pic_435_jpg.rf.d903ec49a7d2f5ccf316a19dda268c7c.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\pic_062_jpg.rf.4e2e339a5dd98e3d9fd2839a00deb163.jpg",
+      "hamming_distance": 1,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\pic_435_jpg.rf.d903ec49a7d2f5ccf316a19dda268c7c.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\pic_062_jpg.rf.bf503c5a9d54348081d8cddfebcf8d7c.jpg",
+      "hamming_distance": 1,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\pic_546_jpg.rf.71c93bdd1c2d53c371f4ff9406aca9e2.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\pic_213_jpg.rf.0770c3d425cb2038a3cdef06ed1176df.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\bird\\13b7a54c9243efca_jpg.rf.a41cf2876ba91723dce1c32fb6cefd59.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\pic_467_jpg.rf.4954a76794907f6fe7997915b07d5a82.jpg",
+      "hamming_distance": 5,
+      "class_match": false,
+      "valid_class": "bird",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\bird\\13b7a54c9243efca_jpg.rf.a41cf2876ba91723dce1c32fb6cefd59.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\pic_467_jpg.rf.6998a8a75d348473ab0ec68c595db838.jpg",
+      "hamming_distance": 5,
+      "class_match": false,
+      "valid_class": "bird",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\pic_387_jpg.rf.ba7affbd2bfb47d8ef719979ea291f4c.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\pic_501_jpg.rf.9cbc4c7e478c87183dd405cf5186eb1f.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\pic_026_jpg.rf.5c1322a9f5eabaa16557704eadc9efce.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\pic_549_jpg.rf.ce5486ad5b40bf3e78e878b0f3652e89.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto00407_png.rf.17caba84cabf7a904d14c294b27eabb3.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00262_png.rf.055398eaad7b65589f8ea9612806d948.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto00407_png.rf.17caba84cabf7a904d14c294b27eabb3.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00291_png.rf.72eb949f6c9effafd17c0f479b0bd2d4.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto00407_png.rf.17caba84cabf7a904d14c294b27eabb3.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00320_png.rf.04ea707f86d16f1f5e5ba2a5eb99a359.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto00407_png.rf.17caba84cabf7a904d14c294b27eabb3.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00436_png.rf.cea1ea942ddcb1ebf565b87f47e80fa5.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto01248_png.rf.2a8733905cb096698f0d5c3a23ab90be.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00494_png.rf.a68fea93fec14251c2d66f82fa4541da.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto01219_png.rf.963d40206fea593f2478846618868188.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00784_png.rf.77c27fec3e7e32df7f8a7d46d8488c09.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto00407_png.rf.17caba84cabf7a904d14c294b27eabb3.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00871_png.rf.7dc0cf2c5c98952dc93be4e32d3c2045.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto10557_png.rf.2b86741aadc0504bebe5f0e06e1c7d1e.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00871_png.rf.7dc0cf2c5c98952dc93be4e32d3c2045.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto00987_png.rf.e3df6288239e8e6165b47fb0b6108590.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto00958_png.rf.7f6eebec56687ea5f7f4b0e200377997.jpg",
+      "hamming_distance": 2,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto00987_png.rf.e3df6288239e8e6165b47fb0b6108590.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto01016_png.rf.2849e5660b6d8d3cdaf6c002ec33633d.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto01248_png.rf.2a8733905cb096698f0d5c3a23ab90be.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto01335_png.rf.93853cdba5ef68aaeb992d1ec2ec012b.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto10557_png.rf.2b86741aadc0504bebe5f0e06e1c7d1e.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto01335_png.rf.93853cdba5ef68aaeb992d1ec2ec012b.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto02785_png.rf.b12155ba1ba7cb0d5874cb4e90dbb8bc.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto02669_png.rf.e006972971055dc125a43c1d519fe879.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto02785_png.rf.b12155ba1ba7cb0d5874cb4e90dbb8bc.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto02756_png.rf.045412f43937003c80e7c5e4a5f5089a.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto02843_png.rf.52bc938ca34778d42787c388a1aab788.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto02872_png.rf.fe15d3c9fa938a2b7ff6b3e1c62e121b.jpg",
+      "hamming_distance": 1,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto04931_png.rf.9434586b5b179c87adffa69af71c024e.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto04989_png.rf.9b0125c273627cab5ec7dd67033ced36.jpg",
+      "hamming_distance": 4,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto05134_png.rf.2eb94220635346700566cf9d7fb02a58.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto05018_png.rf.dc7c24436868f2e9171ffddcd58fd315.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto10412_png.rf.b2068cf7e97b6474919c0bd8a0dd420d.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto10441_png.rf.4a80298da5ebf5177c4b01c8b6ec652a.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto10412_png.rf.b2068cf7e97b6474919c0bd8a0dd420d.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto10499_png.rf.9da1fad63c4261ef15d329b61f0786d0.jpg",
+      "hamming_distance": 2,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto10557_png.rf.2b86741aadc0504bebe5f0e06e1c7d1e.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto10499_png.rf.9da1fad63c4261ef15d329b61f0786d0.jpg",
+      "hamming_distance": 3,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    },
+    {
+      "valid_image": "C:\\aerial-v2\\classification_dataset\\valid\\drone\\yoto00407_png.rf.17caba84cabf7a904d14c294b27eabb3.jpg",
+      "train_match": "C:\\aerial-v2\\classification_dataset\\train\\drone\\yoto10702_png.rf.603121594d252a5a5daafc14ea589541.jpg",
+      "hamming_distance": 5,
+      "class_match": true,
+      "valid_class": "drone",
+      "train_class": "drone"
+    }
+  ],
+  "summary": {
+    "distinct_test_affected": 9,
+    "distinct_test_percentage": 4.19,
+    "distinct_valid_affected": 32,
+    "distinct_valid_percentage": 7.24,
+    "total_pairs_with_class_mismatch": 5,
+    "train_valid_mismatch": 5,
+    "train_test_mismatch": 0
+  }
+}
