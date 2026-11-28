@@ -1,0 +1,29 @@
+STEP 1: Project setup completed
+- Created venv at C:\aerial-v2\venv using Python 3.10
+- Installed TensorFlow 2.21.0, Keras 3.12.4, numpy, pandas, matplotlib, seaborn, scikit-learn, pillow, opencv-python-headless, imagehash, streamlit, ultralytics, jupyter
+- Saved pinned requirements to requirements.txt
+- Created folders: src, notebooks, models, reports/figures, app, logs
+- Added .gitignore (venv/, datasets/, __pycache__/, logs/, *.log, note for model files >90MB)
+- Created src/config.py with paths, IMG_SIZE=(224,224), BATCH_SIZE=32, SEED=42, CLASS_NAMES=["bird","drone"]
+- Initialized git, set user.name="aadilchavhan", user.email="aadilchauhan42@gmail.com"
+- First commit "Project setup" (bee1c1c)
+- Python 3.10.0, TensorFlow 2.21.0, Keras 3.12.4, GPU visible: False
+- Folder tree (2 levels): app/, logs/, models/, notebooks/, reports/figures/, src/
+
+Git identity fix applied
+- git config user.name "aadilchavhan", user.email "aadilchauhan42@gmail.com"
+- Amended commit with correct author: 9cf0ab1
+- Verified: git log -1 --format="%an <%ae> | %s" → aadilchavhan <aadilchauhan42@gmail.com> | Project setup
+
+STEP 2: Dataset check completed
+- Verified datasets exist: classification_dataset (train/valid/test with bird/drone), object_detection_Dataset (train/valid/test)
+- Created src/data_check.py with full verification logic
+- Counts match expected exactly: train bird 1414/drone 1248, valid 217/225, test 121/94
+- Class weights (train): bird=0.94, drone=1.07
+- Corrupt files: 0
+- Exact duplicates (MD5): 0 groups
+- Near duplicates (dhash, Hamming <= 5): train-valid 65 pairs, train-test 21 pairs
+- Test images with near-duplicate in train: 9/215 = 4.2% (< 5% threshold, OK to proceed)
+- All images 416x416, 3 channels
+- Plots saved: class_distribution.png, sample_images.png, leakage_examples.png
+- Report saved: reports/data_report.json
