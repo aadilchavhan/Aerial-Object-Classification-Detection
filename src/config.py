@@ -32,6 +32,14 @@ SEED = 42
 CLASS_NAMES = ["bird", "drone"]
 NUM_CLASSES = len(CLASS_NAMES)
 
+# YOLOv8 Detection settings
+YOLO_MODEL = "yolov8n.pt"
+YOLO_IMGSZ = 640
+YOLO_EPOCHS = 50
+YOLO_BATCH = 16
+YOLO_PATIENCE = 15
+YOLO_SEED = 42
+
 # Ensure directories exist
 for dir_path in [MODELS_DIR, REPORTS_DIR, FIGURES_DIR, LOGS_DIR, APP_DIR, NOTEBOOKS_DIR]:
     dir_path.mkdir(parents=True, exist_ok=True)

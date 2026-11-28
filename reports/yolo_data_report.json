@@ -1,0 +1,116 @@
+{
+  "data_yaml_class_mapping": {
+    "0": "Bird",
+    "1": "drone"
+  },
+  "assignment_expected": {
+    "train": 2662,
+    "valid": 442,
+    "test": 215,
+    "total": 3319
+  },
+  "earlier_check": {
+    "train": 2728,
+    "valid": 448,
+    "test": 224,
+    "total": 3400
+  },
+  "actual_counts": {
+    "train": 2728,
+    "valid": 448,
+    "test": 224
+  },
+  "total_actual": 3400,
+  "split_details": {
+    "train": {
+      "num_images": 2728,
+      "num_labels": 2728,
+      "num_matched": 2728,
+      "images_without_labels": 0,
+      "labels_without_images": 0,
+      "empty_label_files": 66,
+      "malformed_lines": 0,
+      "out_of_range_boxes": 0,
+      "class_counts": {
+        "0": 2566,
+        "1": 1357
+      },
+      "images_per_class": {
+        "0": 1414,
+        "1": 1248
+      },
+      "boxes_per_image_mean": 1.438049853372434,
+      "boxes_per_image_max": 22,
+      "box_size_distribution": {
+        "<1%": 18.174866173846546,
+        "<5%": 36.75758348202906,
+        ">=5%": 63.242416517970945
+      },
+      "classification_overlap": {
+        "overlap": 2662,
+        "detection_total": 2728,
+        "classification_total": 2662
+      }
+    },
+    "valid": {
+      "num_images": 448,
+      "num_labels": 448,
+      "num_matched": 448,
+      "images_without_labels": 0,
+      "labels_without_images": 0,
+      "empty_label_files": 6,
+      "malformed_lines": 0,
+      "out_of_range_boxes": 0,
+      "class_counts": {
+        "0": 414,
+        "1": 249
+      },
+      "images_per_class": {
+        "0": 217,
+        "1": 225
+      },
+      "boxes_per_image_mean": 1.4799107142857142,
+      "boxes_per_image_max": 27,
+      "box_size_distribution": {
+        "<1%": 19.607843137254903,
+        "<5%": 36.80241327300151,
+        ">=5%": 63.19758672699849
+      },
+      "classification_overlap": {
+        "overlap": 442,
+        "detection_total": 448,
+        "classification_total": 442
+      }
+    },
+    "test": {
+      "num_images": 224,
+      "num_labels": 224,
+      "num_matched": 224,
+      "images_without_labels": 0,
+      "labels_without_images": 0,
+      "empty_label_files": 9,
+      "malformed_lines": 0,
+      "out_of_range_boxes": 0,
+      "class_counts": {
+        "0": 177,
+        "1": 96
+      },
+      "images_per_class": {
+        "0": 121,
+        "1": 94
+      },
+      "boxes_per_image_mean": 1.21875,
+      "boxes_per_image_max": 10,
+      "box_size_distribution": {
+        "<1%": 9.523809523809524,
+        "<5%": 28.93772893772894,
+        ">=5%": 71.06227106227107
+      },
+      "classification_overlap": {
+        "overlap": 215,
+        "detection_total": 224,
+        "classification_total": 215
+      }
+    }
+  }
+}

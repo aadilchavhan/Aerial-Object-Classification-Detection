@@ -117,3 +117,32 @@ All 9 leaked images are drone class.
   - drone_1.jpg → drone (p=0.99995)
   - drone_2.jpg → drone (p=0.99960)
 - **Grad-CAM verified**: heatmap (224,224) range [0,1], prob matches predict_prob
+
+## STEP 9a: YOLOv8 Data Check, Notebook, and Smoke Test
+
+- **src/yolo_data_check.py**: Comprehensive validation of object_detection_Dataset
+  - Folder layout: train/valid/test with images/ and labels/ ✓
+  - Image-label matching: 2728/448/224 matched, 0 unmatched ✓
+  - Label format: 5 values, class_id in {0,1}, boxes normalized 0-1, w/h > 0 ✓
+  - Class distribution: bird=0, drone=1 confirmed from data.yaml
+  - Box size distribution: <1% small, <5% medium, >=5% large objects
+  - Cross-dataset overlap with classification dataset documented
+  - Visual verification: reports/figures/yolo_label_check.png (6 random labeled images)
+  - Class distribution plots: reports/figures/yolo_class_distribution.png
+  - Full report: reports/yolo_data_report.json
+- **Actual counts**: train=2728, valid=448, test=224, total=3400 (differs from assignment PDF 3319 but matches earlier check)
+- **src/create_yolo_notebook.py**: Generates 07_yolov8_detection.ipynb with 10 validated cells
+  - Cell 1: GPU check, Cell 2: Mount Drive, Cell 3: Clone repo, Cell 4: Install ultralytics 8.4.220
+  - Cell 5: Find/unzip dataset with count verification, Cell 6: Write data.yaml at runtime
+  - Cell 7: Train YOLOv8n (50 epochs, imgsz=640, batch=16, patience=15, seed=42)
+  - Cell 8: Validate on VALID and TEST splits, save metrics JSON
+  - Cell 9: Predict on 8 random TEST images with annotations
+  - Cell 10: Copy outputs to Drive, trigger download
+- **Notebook validation**: nbformat.validate PASSED, all 10 code cells compile() OK
+- **Added YOLO settings to src/config.py**: YOLO_MODEL, YOLO_IMGSZ, YOLO_EPOCHS, YOLO_BATCH, YOLO_PATIENCE, YOLO_SEED
+- **CPU smoke test PASSED**:
+  - Trained 1 epoch on 3% of data (82 train, 448 val images) at imgsz=320
+  - mAP50-95: 0.00397 (random init baseline), best.pt (6.5 MB) and last.pt created
+  - Results CSV and weights saved, pipeline verified end-to-end
+- **Files created**: src/yolo_data_check.py, src/create_yolo_notebook.py, notebooks/07_yolov8_detection.ipynb, reports/yolo_data_report.json, reports/figures/yolo_label_check.png, reports/figures/yolo_class_distribution.png
+- **yolov8n.pt downloaded** (6.2 MB) — ignored by .gitignore
