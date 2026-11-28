@@ -158,3 +158,12 @@ STEP 7c: McNemar tests, clean subset metrics, deployment file size fix completed
 - Printed best_model_info.json contents (verified correct)
 - Updated reports/mcnemar.json, metrics.json, comparison.csv with all new data
 - Fresh process VALID verification had minor tuple unpack issue (get_datasets returns 3 values), but deployment fix succeeded and file size is correct
+
+STEP 8a: Prediction module and Grad-CAM completed
+- src/predict.py: load_best_model() cached, predict_image(source) for file/bytes/PIL, uses tf.io.decode_image + tf.image.resize (bilinear) to 224x224, raw 0-255 float32, NO extra normalization (model has Rescaling). Reads class_names, img_size, threshold from best_model_info.json. CLI: python -m src.predict <image_path>
+- src/gradcam.py: gradcam_heatmap() builds gradient model by re-running layers (Input -> Rescaling -> base_model output 7x7x1280 -> GAP -> Dropout -> Dense), computes drone-class gradient w.r.t feature map, weights channels, ReLU, normalizes 0-1, resizes to 224x224. overlay_heatmap() uses matplotlib jet colormap.
+- Tests PASSED:
+  a. Parity: 20 bird + 20 drone TEST images, predict_image vs tf.data pipeline max diff = 7.15e-7 < 1e-5 ✅
+  b. 4 test images: 2 bird (00188d7f... p=0.00045, 0028adf0... p=0.00017), 2 drone (foto01799... p=0.99995, foto01915... p=0.99960) ✅
+  c. Grad-CAM sanity: heatmap (224,224) range [0, 0.994] not constant, gradcam_prob = predict_prob (diff = 0.0 < 1e-5) ✅
+  d. Saved reports/figures/gradcam_examples.png: 4 correct (2 bird, 2 drone) + 3 MobileNetV2 test misclassifications (1 bird→drone, 2 drone→bird) each as original + overlay with labels/prob in title ✅
