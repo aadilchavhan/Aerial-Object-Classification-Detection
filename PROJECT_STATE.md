@@ -257,3 +257,16 @@ All 9 leaked images are drone class.
 ## YOLO Confidence Selection Rule (for STEP 10a-fix3)
 
 **Selection rule (written BEFORE computation):** "YOLO default confidence = the confidence with the highest overall F1 on the VALID split (all images, IoU>=0.5, greedy matching) among [0.15, 0.25, 0.35, 0.50, 0.65]."
+
+## STEP 10b: Detection mode in Streamlit app
+
+- **src/detect.py**: load_detector() cached with @st.cache_resource, detect_image(path) returns {annotated_image (PIL), detections list (class, confidence, bbox as float [x1,y1,x2,y2]), counts dict}. Uses YOLO_CONF_DEFAULT/MIN/MAX from config. Class names from model.names. Preprocessing: RGB conversion, RGBA compositing to white, grayscale→RGB, huge image resize (max 2048).
+- **app/streamlit_app.py**: Dual-mode app (Classification + Detection). Detection mode has confidence slider (config min/max/default), sample picker (4 images: Several Birds, Drone, Small Bird, Background), annotated image display, detections table (class, conf, bbox), per-class counts, download button. Title: "Aerial Object Classification & Detection". Subtitle: "Bird vs Drone — upload an image or try a sample". Scope note includes detector-specific warning: "Detector is closed-set (bird/drone only) and may produce false positives on background images."
+- **Sample images (app/sample_images/)**: det_birds_multi.jpg (several birds), det_drone.jpg (drone), det_bird_small.jpg (small bird), det_background.jpg (empty labels) — sourced from object_detection_Dataset test split with verified labels.
+- **Parity test**: detect_image vs YOLO direct predict at same conf/imgsz/iou — max box diff 0.0 < 1e-3 ✓
+- **Robustness tests**: 1x1 PNG, RGBA PNG, grayscale JPG, 4000x3000 image all return friendly results; text file as .jpg raises UnidentifiedImageError ✓
+- **Streamlit AppTest**: Both modes load, Detection mode switches, slider changes, sample button clicks ✓
+- **Headless server**: health endpoint returns "ok" ✓
+- **Timing**: ~95 ms/image average on CPU
+- **Files created**: src/detect.py, app/sample_images/det_*.jpg, test_detect_samples.py, test_parity.py, test_parity2.py, test_robustness.py, test_timing.py, test_streamlit_server.py, test_streamlit_app2.py
+- **README.md**: Added Run section with streamlit command

@@ -301,3 +301,15 @@ STEP 10a-fix3: Contradictions fixed and correct reports regenerated
 - (7) Frame-sequence analysis: 5 closest TRAIN stems for 3 specific test/valid images recorded in neighbors_analysis
 - Fixed contradictions in prior reports (TP=0 bug) using authoritative src/yolo_eval.py with IoU-based greedy matching
 - Both reports regenerated: reports/yolo_label_noise.json, reports/yolo_threshold_analysis.json
+
+STEP 10b: Detection mode in Streamlit app completed
+- Created src/detect.py with load_detector() (cached) and detect_image() returning annotated_image, detections list (class, confidence, bbox float), counts dict. Uses YOLO_CONF_DEFAULT/MIN/MAX from config. Class names from model.names. Preprocessing: RGB conversion, RGBA compositing to white, grayscale→RGB, huge image resize (max 2048).
+- Updated app/streamlit_app.py: Added Detection mode with confidence slider (config min/max/default), sample picker (4 images: Several Birds, Drone, Small Bird, Background), annotated image display, detections table (class, conf, bbox), per-class counts, download button for annotated image. Title: "Aerial Object Classification & Detection". Subtitle: "Bird vs Drone — upload an image or try a sample". Scope note includes detector-specific warning: "Detector is closed-set (bird/drone only) and may produce false positives on background images."
+- Added 4 detection sample images from object_detection_Dataset test split with verified labels: det_birds_multi.jpg (several birds), det_drone.jpg (drone), det_bird_small.jpg (small bird), det_background.jpg (empty labels)
+- Parity test PASSED: detect_image vs YOLO direct predict at same conf/imgsz/iou - max box diff 0.0 < 1e-3
+- Robustness tests ALL PASSED: 1x1 PNG, RGBA PNG, grayscale JPG, 4000x3000 image all return friendly results; text file as .jpg raises UnidentifiedImageError
+- Streamlit AppTest PASSED: both modes load, Detection mode switches, slider changes, sample button clicks
+- Headless server test PASSED: health endpoint returns "ok"
+- Timing: ~95 ms/image average on CPU
+- Files created: src/detect.py, app/sample_images/det_*.jpg, test_detect_samples.py, test_parity.py, test_parity2.py, test_robustness.py, test_timing.py, test_streamlit_server.py, test_streamlit_app2.py
+- Updated README.md with Run section

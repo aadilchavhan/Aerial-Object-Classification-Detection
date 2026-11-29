@@ -29,3 +29,13 @@ See `PROGRESS.md` for full training/validation history and `PROJECT_STATE.md` fo
 - Classification dataset: train/valid/test splits with bird/drone labels
 - Object detection dataset: YOLOv8 format with bird (class 0) and drone (class 1)
 - Near-duplicate detection: 65 train-valid pairs, 21 train-test pairs (dhash, Hamming <= 5)
+
+## Run
+
+```bash
+# Activate virtual environment
+venv\Scripts\activate
+
+# Run Streamlit app (Classification + Detection modes)
+streamlit run app/streamlit_app.py
+```

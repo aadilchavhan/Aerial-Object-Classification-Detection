@@ -1,11 +1,9 @@
 """
-STEP 8b: Streamlit Classification App for Bird vs Drone classification.
+STEP 10b: Streamlit App for Aerial Object Classification & Detection.
 Features:
-- Mode selector (Classification active, Detection disabled with hint)
-- Model info from best_model_info.json
-- File uploader with prediction display
-- Grad-CAM checkbox with side-by-side overlay
-- Sample images in app/sample_images/
+- Classification mode: Bird vs Drone classification with Grad-CAM
+- Detection mode: YOLOv8 object detection with boxes
+- Both modes share model info sidebar
 - Robustness: exceptions -> st.error, no hard crash
 """
 
@@ -24,12 +22,20 @@ import io
 # Import prediction and gradcam modules
 from predict import load_best_model, predict_image, load_model_info, preprocess_image
 from gradcam import gradcam_heatmap, overlay_heatmap, get_gradcam_overlay
+from detect import load_detector, detect_image
+from config import YOLO_CONF_DEFAULT, YOLO_CONF_MIN, YOLO_CONF_MAX
 
 
 @st.cache_resource
 def load_model_cached():
-    """Load the model once and cache it."""
+    """Load the classification model once and cache it."""
     return load_best_model()
+
+
+@st.cache_resource
+def load_detector_cached():
+    """Load the detection model once and cache it."""
+    return load_detector()
 
 
 @st.cache_data
@@ -38,75 +44,15 @@ def load_info_cached():
     return load_model_info()
 
 
-def main():
-    st.set_page_config(
-        page_title="Bird vs Drone Classifier",
-        page_icon="🐦",
-        layout="wide"
-    )
-
-    # Load model and info
-    try:
-        model = load_model_cached()
-        info = load_info_cached()
-    except Exception as e:
-        st.error(f"Failed to load model: {e}")
-        st.stop()
-
-    # Title
-    st.title("🐦 Bird vs Drone Classifier")
-    st.caption("MobileNetV2 model trained on aerial imagery")
-
-    # Scope note
-    st.warning(
-        "⚠️ **Scope note:** This model only knows two classes (bird and drone). "
-        "Other flying objects such as aeroplanes, kites or helicopters will still be "
-        "forced into one of the two classes."
-    )
-
-    # Sidebar: Mode selector
-    st.sidebar.header("Mode")
-    mode = st.sidebar.radio(
-        "Select mode",
-        ["Classification", "Detection"],
-        index=0,
-        help="Classification is active. Detection is a future feature."
-    )
-
-    if mode == "Detection":
-        st.warning("⚠️ Detection mode is coming soon (Step 9). Please use Classification mode.")
-        st.stop()
-
-    # Sidebar: Model info
-    st.sidebar.header("Model Info")
-    st.sidebar.write(f"**Model:** {info.get('model_name', 'mobilenetv2').upper()}")
-    st.sidebar.write(f"**Selection Rule:** {info.get('selection_rule', 'Highest drone recall on VALID set')}")
-
-    valid_metrics = info.get('valid_metrics', {})
-    test_metrics = info.get('test_metrics', {})
-
-    st.sidebar.write("**Validation Metrics:**")
-    st.sidebar.write(f"- Accuracy: {valid_metrics.get('accuracy', 0):.4f}")
-    st.sidebar.write(f"- Drone Recall: {valid_metrics.get('drone_recall', 0):.4f}")
-    st.sidebar.write(f"- Drone F1: {valid_metrics.get('drone_f1', 0):.4f}")
-    st.sidebar.write(f"- AUC: {valid_metrics.get('auc', 0):.4f}")
-
-    st.sidebar.write("**Test Metrics:**")
-    st.sidebar.write(f"- Accuracy: {test_metrics.get('accuracy', 0):.4f}")
-    st.sidebar.write(f"- Drone Recall: {test_metrics.get('drone_recall', 0):.4f}")
-    st.sidebar.write(f"- Drone F1: {test_metrics.get('drone_f1', 0):.4f}")
-    st.sidebar.write(f"- AUC: {test_metrics.get('auc', 0):.4f}")
-
-    st.sidebar.write(f"**File Size:** {info.get('file_size_mb', 0):.2f} MB")
-    st.sidebar.write(f"**Params:** {info.get('total_params', 0):,}")
-    st.sidebar.write(f"**Inference Time:** {info.get('inference_time_ms', 0):.1f} ms/image")
-
-    # Main area: File uploader
+def run_classification_mode(model, info):
+    """Run the Classification mode UI."""
+    # File uploader
     st.header("Upload Image")
     uploaded_file = st.file_uploader(
         "Choose an image...",
         type=["jpg", "jpeg", "png", "bmp", "tiff"],
-        help="Upload a bird or drone image (max 10 MB)"
+        help="Upload a bird or drone image (max 10 MB)",
+        key="classification_uploader"
     )
 
     # Sample images section
@@ -127,7 +73,7 @@ def main():
                 try:
                     img = Image.open(path)
                     st.image(img, caption=name, use_container_width=True)
-                    if st.button(f"Use {name}", key=f"btn_{name}"):
+                    if st.button(f"Use {name}", key=f"cls_btn_{name}"):
                         selected_sample = path
                 except Exception as e:
                     st.error(f"Failed to load {name}: {e}")
@@ -156,7 +102,7 @@ def main():
 
         with col2:
             # Predict button
-            if st.button("🔍 Predict", type="primary", use_container_width=True):
+            if st.button("🔍 Predict", type="primary", use_container_width=True, key="cls_predict"):
                 try:
                     with st.spinner("Running prediction..."):
                         result = predict_image(image_source)
@@ -188,7 +134,7 @@ def main():
 
                     # Grad-CAM checkbox
                     st.divider()
-                    show_gradcam = st.checkbox("Show Grad-CAM Heatmap", value=True)
+                    show_gradcam = st.checkbox("Show Grad-CAM Heatmap", value=True, key="cls_gradcam")
 
                     if show_gradcam:
                         try:
@@ -214,9 +160,194 @@ def main():
                 except Exception as e:
                     st.error(f"Prediction failed: {e}")
 
+
+def run_detection_mode(info):
+    """Run the Detection mode UI."""
+    # Confidence slider
+    st.sidebar.header("Detection Settings")
+    conf = st.sidebar.slider(
+        "Confidence Threshold",
+        min_value=YOLO_CONF_MIN,
+        max_value=YOLO_CONF_MAX,
+        value=YOLO_CONF_DEFAULT,
+        step=0.05,
+        help="Lower value finds more objects but also more false alarms. Default from validation set optimization."
+    )
+
+    # Detection sample images
+    st.header("Or Try Detection Sample Images")
+    det_sample_dir = Path(__file__).parent / "sample_images"
+    det_sample_files = {
+        "Several Birds": det_sample_dir / "det_birds_multi.jpg",
+        "Drone": det_sample_dir / "det_drone.jpg",
+        "Small Bird in Sky": det_sample_dir / "det_bird_small.jpg",
+        "Background": det_sample_dir / "det_background.jpg"
+    }
+
+    cols = st.columns(4)
+    selected_det_sample = None
+    for idx, (name, path) in enumerate(det_sample_files.items()):
+        with cols[idx]:
+            if path.exists():
+                try:
+                    img = Image.open(path)
+                    st.image(img, caption=name, use_container_width=True)
+                    if st.button(f"Use {name}", key=f"det_btn_{name}"):
+                        selected_det_sample = path
+                except Exception as e:
+                    st.error(f"Failed to load {name}: {e}")
+            else:
+                st.warning(f"{name} not found")
+
+    # File uploader
+    st.header("Upload Image for Detection")
+    uploaded_file = st.file_uploader(
+        "Choose an image...",
+        type=["jpg", "jpeg", "png"],
+        help="Upload an image for bird/drone detection",
+        key="detection_uploader"
+    )
+
+    # Determine input source
+    image_source = None
+    if uploaded_file is not None:
+        image_source = uploaded_file.getvalue()
+        display_image = Image.open(io.BytesIO(image_source))
+    elif selected_det_sample is not None:
+        image_source = selected_det_sample
+        display_image = Image.open(selected_det_sample)
+    else:
+        display_image = None
+
+    # Process image if available
+    if display_image is not None:
+        st.header("Detection Results")
+
+        try:
+            with st.spinner("Running detection..."):
+                result = detect_image(image_source, conf=conf)
+
+            annotated_img = result['annotated_image']
+            detections = result['detections']
+            counts = result['counts']
+
+            # Show annotated image
+            st.subheader("Annotated Image")
+            st.image(annotated_img, caption=f"Detections at confidence ≥ {conf:.2f}", use_container_width=True)
+
+            # Per-class counts
+            st.subheader("Per-Class Counts")
+            count_cols = st.columns(len(counts) if counts else 2)
+            for idx, (cls_name, count) in enumerate(counts.items()):
+                with count_cols[idx % len(count_cols)]:
+                    st.metric(cls_name, count)
+
+            # Detections table
+            if detections:
+                st.subheader("Detections")
+                import pandas as pd
+                det_df = pd.DataFrame(detections)
+                # Reorder columns
+                det_df = det_df[['class', 'confidence', 'box']]
+                det_df['confidence'] = det_df['confidence'].apply(lambda x: f"{x:.3f}")
+                det_df['box'] = det_df['box'].apply(lambda b: f"[{b[0]}, {b[1]}, {b[2]}, {b[3]}]")
+                st.dataframe(det_df, use_container_width=True, hide_index=True)
+            else:
+                st.info("No detections found at this confidence threshold.")
+
+            # Download button for annotated image
+            buf = io.BytesIO()
+            annotated_img.save(buf, format='PNG')
+            buf.seek(0)
+            st.download_button(
+                label="📥 Download Annotated Image",
+                data=buf,
+                file_name="detection_result.png",
+                mime="image/png"
+            )
+
+        except Exception as e:
+            st.error(f"Detection failed: {e}")
+
+
+def main():
+    st.set_page_config(
+        page_title="Aerial Object Classification & Detection",
+        page_icon="🐦",
+        layout="wide"
+    )
+
+    # Load model info (shared)
+    try:
+        info = load_info_cached()
+    except Exception as e:
+        st.error(f"Failed to load model info: {e}")
+        st.stop()
+
+    # Title
+    st.title("Aerial Object Classification & Detection")
+    st.caption("This app classifies images as Bird or Drone and detects them with bounding boxes.")
+
+    # Scope note (shared)
+    st.warning(
+        "⚠️ **Scope note:** The detector knows only Bird and drone, "
+        "small or distant objects can be missed, "
+        "and the 9 test images without labels in the dataset were found to contain drones."
+    )
+
+    # Sidebar: Mode selector
+    st.sidebar.header("Mode")
+    mode = st.sidebar.radio(
+        "Select mode",
+        ["Classification", "Detection"],
+        index=0,
+        help="Choose between image classification or object detection"
+    )
+
+    # Sidebar: Model info (shared)
+    st.sidebar.header("Model Info")
+    st.sidebar.write(f"**Classification Model:** {info.get('model_name', 'mobilenetv2').upper()}")
+    st.sidebar.write(f"**Selection Rule:** {info.get('selection_rule', 'Highest drone recall on VALID set')}")
+
+    valid_metrics = info.get('valid_metrics', {})
+    test_metrics = info.get('test_metrics', {})
+
+    st.sidebar.write("**Validation Metrics:**")
+    st.sidebar.write(f"- Accuracy: {valid_metrics.get('accuracy', 0):.4f}")
+    st.sidebar.write(f"- Drone Recall: {valid_metrics.get('drone_recall', 0):.4f}")
+    st.sidebar.write(f"- Drone F1: {valid_metrics.get('drone_f1', 0):.4f}")
+    st.sidebar.write(f"- AUC: {valid_metrics.get('auc', 0):.4f}")
+
+    st.sidebar.write("**Test Metrics:**")
+    st.sidebar.write(f"- Accuracy: {test_metrics.get('accuracy', 0):.4f}")
+    st.sidebar.write(f"- Drone Recall: {test_metrics.get('drone_recall', 0):.4f}")
+    st.sidebar.write(f"- Drone F1: {test_metrics.get('drone_f1', 0):.4f}")
+    st.sidebar.write(f"- AUC: {test_metrics.get('auc', 0):.4f}")
+
+    st.sidebar.write(f"**File Size:** {info.get('file_size_mb', 0):.2f} MB")
+    st.sidebar.write(f"**Params:** {info.get('total_params', 0):,}")
+    st.sidebar.write(f"**Inference Time:** {info.get('inference_time_ms', 0):.1f} ms/image")
+
+    if mode == "Classification":
+        # Load classification model
+        try:
+            model = load_model_cached()
+        except Exception as e:
+            st.error(f"Failed to load classification model: {e}")
+            st.stop()
+        run_classification_mode(model, info)
+    else:  # Detection
+        # Load detection model
+        try:
+            load_detector_cached()  # Verify it loads
+        except Exception as e:
+            st.error(f"Failed to load detection model: {e}")
+            st.stop()
+        run_detection_mode(info)
+
     # Footer
     st.divider()
-    st.caption("Aerial Object Classification Project — Bird vs Drone | Step 8b: Streamlit App")
+    st.caption("Aerial Object Classification & Detection — Bird vs Drone")
 
 
 if __name__ == "__main__":
