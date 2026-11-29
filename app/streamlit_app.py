@@ -18,6 +18,11 @@ import json
 import numpy as np
 from PIL import Image, UnidentifiedImageError
 import io
+import logging
+
+# Configure logging for technical errors
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger("streamlit_app")
 
 # Import prediction and gradcam modules
 from predict import load_best_model, predict_image, load_model_info, preprocess_image
@@ -29,6 +34,8 @@ from config import YOLO_CONF_DEFAULT, YOLO_CONF_MIN, YOLO_CONF_MAX
 def load_image_safe(source, source_name="image"):
     """
     Safely load an image from various sources with unified error handling.
+    Catches all decode/file errors, logs technical details to console,
+    and raises a clean user-friendly ValueError.
 
     Args:
         source: file path (str/Path), bytes, or PIL Image
@@ -40,6 +47,7 @@ def load_image_safe(source, source_name="image"):
     Raises:
         ValueError: with user-friendly error message if loading fails
     """
+    user_msg = "This file could not be read as an image. Please upload a JPG or PNG."
     try:
         if isinstance(source, (str, Path)):
             img = Image.open(source)
@@ -48,7 +56,11 @@ def load_image_safe(source, source_name="image"):
         elif isinstance(source, Image.Image):
             img = source
         else:
+            logger.error(f"Unsupported source type: {type(source)}")
             raise TypeError(f"Unsupported source type: {type(source)}")
+
+        # Force load to trigger decode errors (e.g., truncated files)
+        img.load()
 
         # Convert to RGB
         if img.mode == 'RGBA':
@@ -62,14 +74,24 @@ def load_image_safe(source, source_name="image"):
 
         return img
 
-    except UnidentifiedImageError:
-        raise ValueError(f"Could not identify image format for {source_name}. Please ensure it's a valid image file (JPG, PNG, BMP, TIFF).")
-    except FileNotFoundError:
-        raise ValueError(f"Image file not found: {source_name}")
-    except PermissionError:
-        raise ValueError(f"Permission denied reading {source_name}")
+    except UnidentifiedImageError as e:
+        logger.error(f"UnidentifiedImageError for {source_name}: {e}")
+        raise ValueError(user_msg)
+    except FileNotFoundError as e:
+        logger.error(f"FileNotFoundError for {source_name}: {e}")
+        raise ValueError(user_msg)
+    except PermissionError as e:
+        logger.error(f"PermissionError for {source_name}: {e}")
+        raise ValueError(user_msg)
+    except OSError as e:
+        logger.error(f"OSError (truncated/corrupt file) for {source_name}: {e}")
+        raise ValueError(user_msg)
+    except ValueError as e:
+        logger.error(f"ValueError for {source_name}: {e}")
+        raise ValueError(user_msg)
     except Exception as e:
-        raise ValueError(f"Failed to load {source_name}: {str(e)}")
+        logger.error(f"Unexpected exception loading {source_name}: {type(e).__name__}: {e}")
+        raise ValueError(user_msg)
 
 
 @st.cache_resource
@@ -209,10 +231,12 @@ def run_classification_mode(model, info):
                             st.caption(f"Heatmap range: [{heatmap.min():.4f}, {heatmap.max():.4f}], mean: {heatmap.mean():.4f}")
 
                         except Exception as e:
-                            st.error(f"Grad-CAM generation failed: {e}")
+                            logger.error(f"Grad-CAM generation failed: {e}")
+                            st.error(f"Grad-CAM generation failed.")
 
                 except Exception as e:
-                    st.error(f"Prediction failed: {e}")
+                    logger.error(f"Prediction failed: {e}")
+                    st.error(f"Prediction failed.")
 
 
 def run_detection_mode(info):
@@ -331,7 +355,8 @@ def run_detection_mode(info):
             )
 
         except Exception as e:
-            st.error(f"Detection failed: {e}")
+            logger.error(f"Detection failed: {e}")
+            st.error(f"Detection failed.")
 
 
 def main():
@@ -345,7 +370,8 @@ def main():
     try:
         info = load_info_cached()
     except Exception as e:
-        st.error(f"Failed to load model info: {e}")
+        logger.error(f"Failed to load model info: {e}")
+        st.error(f"Failed to load model info.")
         st.stop()
 
     # Title
@@ -397,7 +423,8 @@ def main():
         try:
             model = load_model_cached()
         except Exception as e:
-            st.error(f"Failed to load classification model: {e}")
+            logger.error(f"Failed to load classification model: {e}")
+            st.error(f"Failed to load classification model.")
             st.stop()
         run_classification_mode(model, info)
     else:  # Detection
@@ -405,7 +432,8 @@ def main():
         try:
             load_detector_cached()  # Verify it loads
         except Exception as e:
-            st.error(f"Failed to load detection model: {e}")
+            logger.error(f"Failed to load detection model: {e}")
+            st.error(f"Failed to load detection model.")
             st.stop()
         run_detection_mode(info)
 

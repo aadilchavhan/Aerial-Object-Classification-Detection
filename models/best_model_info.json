@@ -15,7 +15,7 @@
   },
   "file_size_mb": 9.1723,
   "total_params": 2259265,
-  "inference_time_ms": 294.0238359997966,
+  "inference_time_ms": 114.71,
   "deployment_path": "models/best_classifier.keras",
   "source_model": "models/mobilenetv2_best_compat.keras",
   "saved_without_optimizer": true

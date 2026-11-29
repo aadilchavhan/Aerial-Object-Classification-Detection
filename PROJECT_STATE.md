@@ -289,3 +289,14 @@ All 9 leaked images are drone class.
 - **Task 4 (FRIENDLY ERRORS)**: Added unified load_image_safe() helper used in both Classification and Detection modes; catches UnidentifiedImageError, FileNotFoundError, PermissionError with user-friendly messages. Verified with streamlit.testing.v1.AppTest - app loads without exceptions.
 - **Task 5 (CLAUDE.md)**: Added Rule 12: "Script organization: src/ = reusable modules imported by app/tests; tests/ = pytest unit/integration tests; scratch/ = one-off scripts NOT imported elsewhere (deleted after use). Never import from scratch/ in production code."
 - **Task 6 (TESTS)**: All 5 tests in tests/ pass (test_detect_samples.py, test_parity.py, test_robustness.py, test_streamlit_app.py, test_timing.py).
+
+## STEP 10b-polish-2: Restore yolo_eval, robust image errors, measured timings
+
+- **Task 1 (REUSABLE CODE)**: Verified src/yolo_eval.py is tracked in git; self-test PASSES (Bird TP=132/177, Drone TP=90/96 at conf=0.25 on TEST set with IoU>=0.5 greedy matching) — authoritative evaluation module.
+- **Task 2 (FRIENDLY ERRORS)**: Enhanced load_image_safe() to catch ALL decode failures (UnidentifiedImageError, FileNotFoundError, PermissionError, OSError, ValueError, generic Exception) with single user message; logs technical errors to console; tested 5 file types (text .jpg, 0-byte, truncated JPEG, 1x1 PNG, RGBA PNG) + AppTest in both modes — all PASS.
+- **Task 3 (INFERENCE TIME)**: Closed other Python processes; measured classifier (MobileNetV2) and YOLO on CPU (batch 1, 5 warmup, 100 runs on 100 TEST images). Results: Classifier median=114.71 ms/image, YOLO median=112.22 ms/image (imgsz=640). Updated comparison.csv (114.71 ms) and best_model_info.json (114.71 ms).
+- **Task 4 (TESTS)**: All 5 tests in tests/ pass (test_detect_samples.py, test_parity.py, test_robustness.py, test_streamlit_app.py, test_timing.py).
+- **Task 5 (GIT)**: Clean status — only intended changes.
+- **Task 6 (DOCS)**: Updated PROGRESS.md and PROJECT_STATE.md.
+- **Task 7 (COMMIT)**: "Step 10b-polish-2: restore yolo_eval, robust image errors, measured timings"
+- **Task 8 (NO PUSH)**: Not pushed.
