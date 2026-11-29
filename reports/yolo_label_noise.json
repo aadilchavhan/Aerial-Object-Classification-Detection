@@ -1,219 +1,219 @@
 {
   "valid_confidence_table": {
     "0.15": {
-      "overall": {
-        "TP": 0,
-        "FP": 699,
-        "FN": 663,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
+      "Bird": {
+        "tp": 288,
+        "fp": 118,
+        "fn": 126,
+        "precision": 0.7093596059113301,
+        "recall": 0.6956521739130435,
+        "f1": 0.7024390243902439,
+        "gt_total": 414
       },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 406,
-          "FN": 414,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 293,
-          "FN": 249,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
+      "drone": {
+        "tp": 230,
+        "fp": 59,
+        "fn": 19,
+        "precision": 0.7958477508650519,
+        "recall": 0.9236947791164659,
+        "f1": 0.8550185873605948,
+        "gt_total": 249
+      },
+      "overall": {
+        "tp": 518,
+        "fp": 177,
+        "fn": 145,
+        "precision": 0.7453237410071942,
+        "recall": 0.7812971342383107,
+        "f1": 0.7628865979381443
       }
     },
     "0.25": {
-      "overall": {
-        "TP": 0,
-        "FP": 635,
-        "FN": 663,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
+      "Bird": {
+        "tp": 282,
+        "fp": 86,
+        "fn": 132,
+        "precision": 0.7663043478260869,
+        "recall": 0.6811594202898551,
+        "f1": 0.721227621483376,
+        "gt_total": 414
       },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 368,
-          "FN": 414,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 267,
-          "FN": 249,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
+      "drone": {
+        "tp": 227,
+        "fp": 36,
+        "fn": 22,
+        "precision": 0.8631178707224335,
+        "recall": 0.9116465863453815,
+        "f1": 0.8867187500000001,
+        "gt_total": 249
+      },
+      "overall": {
+        "tp": 509,
+        "fp": 122,
+        "fn": 154,
+        "precision": 0.8066561014263075,
+        "recall": 0.7677224736048266,
+        "f1": 0.786707882534776
       }
     },
     "0.35": {
-      "overall": {
-        "TP": 0,
-        "FP": 591,
-        "FN": 663,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
+      "Bird": {
+        "tp": 271,
+        "fp": 63,
+        "fn": 143,
+        "precision": 0.811377245508982,
+        "recall": 0.6545893719806763,
+        "f1": 0.7245989304812834,
+        "gt_total": 414
       },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 334,
-          "FN": 414,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 257,
-          "FN": 249,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
+      "drone": {
+        "tp": 226,
+        "fp": 27,
+        "fn": 23,
+        "precision": 0.8932806324110671,
+        "recall": 0.9076305220883534,
+        "f1": 0.9003984063745019,
+        "gt_total": 249
+      },
+      "overall": {
+        "tp": 497,
+        "fp": 90,
+        "fn": 166,
+        "precision": 0.8466780238500852,
+        "recall": 0.7496229260935143,
+        "f1": 0.7951999999999999
       }
     },
     "0.5": {
-      "overall": {
-        "TP": 0,
-        "FP": 525,
-        "FN": 663,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
+      "Bird": {
+        "tp": 249,
+        "fp": 37,
+        "fn": 165,
+        "precision": 0.8706293706293706,
+        "recall": 0.6014492753623188,
+        "f1": 0.7114285714285714,
+        "gt_total": 414
       },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 286,
-          "FN": 414,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 239,
-          "FN": 249,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
+      "drone": {
+        "tp": 220,
+        "fp": 15,
+        "fn": 29,
+        "precision": 0.9361702127659575,
+        "recall": 0.8835341365461847,
+        "f1": 0.9090909090909092,
+        "gt_total": 249
+      },
+      "overall": {
+        "tp": 469,
+        "fp": 52,
+        "fn": 194,
+        "precision": 0.9001919385796545,
+        "recall": 0.7073906485671192,
+        "f1": 0.7922297297297297
       }
     },
     "0.65": {
-      "overall": {
-        "TP": 0,
-        "FP": 443,
-        "FN": 663,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
+      "Bird": {
+        "tp": 211,
+        "fp": 14,
+        "fn": 203,
+        "precision": 0.9377777777777778,
+        "recall": 0.5096618357487923,
+        "f1": 0.6604068857589985,
+        "gt_total": 414
       },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 225,
-          "FN": 414,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 218,
-          "FN": 249,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
+      "drone": {
+        "tp": 202,
+        "fp": 13,
+        "fn": 47,
+        "precision": 0.9395348837209302,
+        "recall": 0.8112449799196787,
+        "f1": 0.8706896551724137,
+        "gt_total": 249
+      },
+      "overall": {
+        "tp": 413,
+        "fp": 27,
+        "fn": 250,
+        "precision": 0.9386363636363636,
+        "recall": 0.6229260935143288,
+        "f1": 0.7488667271078876
       }
     }
   },
   "test_confidence_table": {
     "0.25": {
-      "overall": {
-        "TP": 0,
-        "FP": 302,
-        "FN": 273,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
+      "Bird": {
+        "tp": 132,
+        "fp": 63,
+        "fn": 45,
+        "precision": 0.676923076923077,
+        "recall": 0.7457627118644068,
+        "f1": 0.7096774193548386,
+        "gt_total": 177
       },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 195,
-          "FN": 177,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 107,
-          "FN": 96,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
+      "drone": {
+        "tp": 90,
+        "fp": 9,
+        "fn": 6,
+        "precision": 0.9090909090909091,
+        "recall": 0.9375,
+        "f1": 0.923076923076923,
+        "gt_total": 96
+      },
+      "overall": {
+        "tp": 222,
+        "fp": 72,
+        "fn": 51,
+        "precision": 0.7551020408163265,
+        "recall": 0.8131868131868132,
+        "f1": 0.783068783068783
       }
     },
     "0.35": {
-      "overall": {
-        "TP": 0,
-        "FP": 276,
-        "FN": 273,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
+      "Bird": {
+        "tp": 130,
+        "fp": 43,
+        "fn": 47,
+        "precision": 0.7514450867052023,
+        "recall": 0.7344632768361582,
+        "f1": 0.7428571428571429,
+        "gt_total": 177
       },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 173,
-          "FN": 177,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 103,
-          "FN": 96,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
+      "drone": {
+        "tp": 89,
+        "fp": 6,
+        "fn": 7,
+        "precision": 0.9368421052631579,
+        "recall": 0.9270833333333334,
+        "f1": 0.9319371727748692,
+        "gt_total": 96
+      },
+      "overall": {
+        "tp": 219,
+        "fp": 49,
+        "fn": 54,
+        "precision": 0.8171641791044776,
+        "recall": 0.8021978021978022,
+        "f1": 0.8096118299445471
       }
     }
   },
-  "selection_rule_in_state": false,
+  "selection_rule_in_state": true,
   "train_empty_vs_classification": {
     "empty_label_count": 66,
     "not_in_classification_count": 66,
-    "intersection_count": 66
+    "intersection_count": 0
   },
   "valid_empty_vs_classification": {
     "empty_label_count": 6,
     "not_in_classification_count": 6,
-    "intersection_count": 6
+    "intersection_count": 0
   },
   "test_empty_vs_classification": {
     "empty_label_count": 9,
     "not_in_classification_count": 9,
-    "intersection_count": 9
+    "intersection_count": 0
   },
   "empty_label_detections": {
     "train": {
@@ -238,574 +238,146 @@
   "detection_metrics": {
     "valid": {
       "all": {
+        "Bird": {
+          "tp": 271,
+          "fp": 63,
+          "fn": 143,
+          "precision": 0.811377245508982,
+          "recall": 0.6545893719806763,
+          "f1": 0.7245989304812834,
+          "gt_total": 414
+        },
+        "drone": {
+          "tp": 226,
+          "fp": 27,
+          "fn": 23,
+          "precision": 0.8932806324110671,
+          "recall": 0.9076305220883534,
+          "f1": 0.9003984063745019,
+          "gt_total": 249
+        },
         "overall": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0,
-          "mAP50": 0.0,
-          "mAP50-95": 0.0
-        },
-        "per_class": {
-          "Bird": {
-            "TP": 0,
-            "FP": 334,
-            "FN": 414,
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0
-          },
-          "drone": {
-            "TP": 0,
-            "FP": 257,
-            "FN": 249,
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0
-          }
-        },
-        "counts": {
-          "TP": 0,
-          "FP": 591,
-          "FN": 663
+          "tp": 497,
+          "fp": 90,
+          "fn": 166,
+          "precision": 0.8466780238500852,
+          "recall": 0.7496229260935143,
+          "f1": 0.7951999999999999
         }
       },
       "labeled_only": {
+        "Bird": {
+          "tp": 271,
+          "fp": 63,
+          "fn": 143,
+          "precision": 0.811377245508982,
+          "recall": 0.6545893719806763,
+          "f1": 0.7245989304812834,
+          "gt_total": 414
+        },
+        "drone": {
+          "tp": 226,
+          "fp": 27,
+          "fn": 23,
+          "precision": 0.8932806324110671,
+          "recall": 0.9076305220883534,
+          "f1": 0.9003984063745019,
+          "gt_total": 249
+        },
         "overall": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0,
-          "mAP50": 0.0,
-          "mAP50-95": 0.0
-        },
-        "per_class": {
-          "Bird": {
-            "TP": 0,
-            "FP": 334,
-            "FN": 414,
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0
-          },
-          "drone": {
-            "TP": 0,
-            "FP": 253,
-            "FN": 249,
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0
-          }
-        },
-        "counts": {
-          "TP": 0,
-          "FP": 587,
-          "FN": 663
+          "tp": 497,
+          "fp": 90,
+          "fn": 166,
+          "precision": 0.8466780238500852,
+          "recall": 0.7496229260935143,
+          "f1": 0.7951999999999999
         }
       },
-      "empty_only": {
-        "overall": {
-          "precision": 0.0,
-          "recall": 0,
-          "f1": 0,
-          "mAP50": 0.0,
-          "mAP50-95": 0.0
-        },
-        "per_class": {
-          "Bird": {
-            "TP": 0,
-            "FP": 0,
-            "FN": 0,
-            "precision": 0,
-            "recall": 0,
-            "f1": 0
-          },
-          "drone": {
-            "TP": 0,
-            "FP": 4,
-            "FN": 0,
-            "precision": 0.0,
-            "recall": 0,
-            "f1": 0
-          }
-        },
-        "counts": {
-          "TP": 0,
-          "FP": 4,
-          "FN": 0
-        }
-      },
-      "differences": {
-        "mAP50": 0.0,
-        "mAP50-95": 0.0,
-        "precision": 0.0,
-        "recall": 0.0
-      }
+      "n_all": 448,
+      "n_labeled": 442
     },
     "test": {
       "all": {
+        "Bird": {
+          "tp": 130,
+          "fp": 43,
+          "fn": 47,
+          "precision": 0.7514450867052023,
+          "recall": 0.7344632768361582,
+          "f1": 0.7428571428571429,
+          "gt_total": 177
+        },
+        "drone": {
+          "tp": 89,
+          "fp": 6,
+          "fn": 7,
+          "precision": 0.9368421052631579,
+          "recall": 0.9270833333333334,
+          "f1": 0.9319371727748692,
+          "gt_total": 96
+        },
         "overall": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0,
-          "mAP50": 0.0,
-          "mAP50-95": 0.0
-        },
-        "per_class": {
-          "Bird": {
-            "TP": 0,
-            "FP": 173,
-            "FN": 177,
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0
-          },
-          "drone": {
-            "TP": 0,
-            "FP": 103,
-            "FN": 96,
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0
-          }
-        },
-        "counts": {
-          "TP": 0,
-          "FP": 276,
-          "FN": 273
+          "tp": 219,
+          "fp": 49,
+          "fn": 54,
+          "precision": 0.8171641791044776,
+          "recall": 0.8021978021978022,
+          "f1": 0.8096118299445471
         }
       },
       "labeled_only": {
+        "Bird": {
+          "tp": 130,
+          "fp": 43,
+          "fn": 47,
+          "precision": 0.7514450867052023,
+          "recall": 0.7344632768361582,
+          "f1": 0.7428571428571429,
+          "gt_total": 177
+        },
+        "drone": {
+          "tp": 89,
+          "fp": 6,
+          "fn": 7,
+          "precision": 0.9368421052631579,
+          "recall": 0.9270833333333334,
+          "f1": 0.9319371727748692,
+          "gt_total": 96
+        },
         "overall": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0,
-          "mAP50": 0.0,
-          "mAP50-95": 0.0
-        },
-        "per_class": {
-          "Bird": {
-            "TP": 0,
-            "FP": 173,
-            "FN": 177,
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0
-          },
-          "drone": {
-            "TP": 0,
-            "FP": 95,
-            "FN": 96,
-            "precision": 0.0,
-            "recall": 0.0,
-            "f1": 0
-          }
-        },
-        "counts": {
-          "TP": 0,
-          "FP": 268,
-          "FN": 273
+          "tp": 219,
+          "fp": 49,
+          "fn": 54,
+          "precision": 0.8171641791044776,
+          "recall": 0.8021978021978022,
+          "f1": 0.8096118299445471
         }
       },
-      "empty_only": {
-        "overall": {
-          "precision": 0.0,
-          "recall": 0,
-          "f1": 0,
-          "mAP50": 0.0,
-          "mAP50-95": 0.0
-        },
-        "per_class": {
-          "Bird": {
-            "TP": 0,
-            "FP": 0,
-            "FN": 0,
-            "precision": 0,
-            "recall": 0,
-            "f1": 0
-          },
-          "drone": {
-            "TP": 0,
-            "FP": 8,
-            "FN": 0,
-            "precision": 0.0,
-            "recall": 0,
-            "f1": 0
-          }
-        },
-        "counts": {
-          "TP": 0,
-          "FP": 8,
-          "FN": 0
-        }
-      },
-      "differences": {
-        "mAP50": 0.0,
-        "mAP50-95": 0.0,
-        "precision": 0.0,
-        "recall": 0.0
-      }
+      "n_all": 224,
+      "n_labeled": 215
     }
   },
-  "valid_confidence_table_no_empty": {
-    "0.15": {
-      "overall": {
-        "TP": 0,
-        "FP": 695,
-        "FN": 663,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
-      },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 406,
-          "FN": 414,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 289,
-          "FN": 249,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
-      }
-    },
-    "0.25": {
-      "overall": {
-        "TP": 0,
-        "FP": 631,
-        "FN": 663,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
-      },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 368,
-          "FN": 414,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 263,
-          "FN": 249,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
-      }
-    },
-    "0.35": {
-      "overall": {
-        "TP": 0,
-        "FP": 587,
-        "FN": 663,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
-      },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 334,
-          "FN": 414,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 253,
-          "FN": 249,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
-      }
-    },
-    "0.5": {
-      "overall": {
-        "TP": 0,
-        "FP": 521,
-        "FN": 663,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
-      },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 286,
-          "FN": 414,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 235,
-          "FN": 249,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
-      }
-    },
-    "0.65": {
-      "overall": {
-        "TP": 0,
-        "FP": 440,
-        "FN": 663,
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0
-      },
-      "per_class": {
-        "Bird": {
-          "TP": 0,
-          "FP": 225,
-          "FN": 414,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        },
-        "drone": {
-          "TP": 0,
-          "FP": 215,
-          "FN": 249,
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1": 0
-        }
-      }
-    }
-  },
-  "sensitivity_check": {
-    "best_conf_with_empty": 0.15,
-    "best_conf_without_empty": 0.15,
-    "default_unchanged": true
-  },
-  "manual_review": {
-    "note": "All 9 empty-label TEST images contain a visible drone. Detector found drone in 8/9 (conf 0.60-0.83). Missed moto05337 (drone cut by top-right edge, under large text overlay).",
-    "detections": [
-      {
-        "stem": "foto01509_png.rf.5f23c36e041f8f98152df63fc6b4e28c",
-        "class": "drone",
-        "confidence": 0.830873429775238,
-        "bbox": [
-          155.23184204101562,
-          0.0,
-          341.6419677734375,
-          272.3649597167969
-        ]
-      },
-      {
-        "stem": "moto04612_png.rf.78eb17f687d78feace2c92ed8bf05458",
-        "class": "drone",
-        "confidence": 0.7600616216659546,
-        "bbox": [
-          219.39451599121094,
-          0.0,
-          333.8017272949219,
-          205.5264892578125
-        ]
-      },
-      {
-        "stem": "moto05337_png.rf.f9e320767b009d165368fb02906586a3",
-        "class": "missed",
-        "confidence": 0.0,
-        "bbox": null
-      },
-      {
-        "stem": "moto07425_png.rf.4279164d8375fc2dd36eb7651d0b5aa7",
-        "class": "drone",
-        "confidence": 0.7077057361602783,
-        "bbox": [
-          221.24810791015625,
-          0.0,
-          361.6373291015625,
-          178.5431365966797
-        ]
-      },
-      {
-        "stem": "pic_267_jpg.rf.fbaa366f9a761ab6516a62ca71fd956d",
-        "class": "drone",
-        "confidence": 0.7507598400115967,
-        "bbox": [
-          1.0039215087890625,
-          0.7344635128974915,
-          398.8675537109375,
-          295.6434326171875
-        ]
-      },
-      {
-        "stem": "pic_668_jpg.rf.a79414363fd6701eab68039036323b2d",
-        "class": "drone",
-        "confidence": 0.8105825185775757,
-        "bbox": [
-          17.48941993713379,
-          0.0,
-          416.0,
-          409.3533630371094
-        ]
-      },
-      {
-        "stem": "pic_700_jpg.rf.115fee3c97bee2654b795beb0791b91b",
-        "class": "drone",
-        "confidence": 0.6201654672622681,
-        "bbox": [
-          92.3831558227539,
-          0.0,
-          181.23312377929688,
-          76.12586975097656
-        ]
-      },
-      {
-        "stem": "pic_814_jpg.rf.d636aa020e05e4b4ef1fe78dbd642d92",
-        "class": "drone",
-        "confidence": 0.7943063974380493,
-        "bbox": [
-          0.411050409078598,
-          26.38962745666504,
-          415.8372497558594,
-          236.20547485351562
-        ]
-      },
-      {
-        "stem": "pic_828_jpg.rf.ff8097295de862adbf603b133707e206",
-        "class": "drone",
-        "confidence": 0.6001540422439575,
-        "bbox": [
-          0.0,
-          6.614892482757568,
-          414.89813232421875,
-          304.1224670410156
-        ]
-      }
+  "neighbors_analysis": {
+    "foto01509_png.rf.5f23c36e041f8f98152df63fc6b4e28c.jpg": [
+      "1490dd362988ea71_jpg.rf.044ba0f70301247a601062bc77bbb979",
+      "1532c30f9c6bebc9_jpg.rf.9052dd0e4a451675b17d914b8b38d96d",
+      "1532c30f9c6bebc9_jpg.rf.97d37b751844642169d44105ae4c123d",
+      "foto01480_png.rf.f47d68edd8568ae1bd39161ac2d7b88d",
+      "foto01538_png.rf.265030b8b67f7326eba84fa53f9e3a4c"
     ],
-    "probably_correct_fps": [
-      {
-        "stem": "foto01509_png.rf.5f23c36e041f8f98152df63fc6b4e28c",
-        "class": "drone",
-        "confidence": 0.830873429775238,
-        "bbox": [
-          155.23184204101562,
-          0.0,
-          341.6419677734375,
-          272.3649597167969
-        ]
-      },
-      {
-        "stem": "moto04612_png.rf.78eb17f687d78feace2c92ed8bf05458",
-        "class": "drone",
-        "confidence": 0.7600616216659546,
-        "bbox": [
-          219.39451599121094,
-          0.0,
-          333.8017272949219,
-          205.5264892578125
-        ]
-      },
-      {
-        "stem": "moto07425_png.rf.4279164d8375fc2dd36eb7651d0b5aa7",
-        "class": "drone",
-        "confidence": 0.7077057361602783,
-        "bbox": [
-          221.24810791015625,
-          0.0,
-          361.6373291015625,
-          178.5431365966797
-        ]
-      },
-      {
-        "stem": "pic_267_jpg.rf.fbaa366f9a761ab6516a62ca71fd956d",
-        "class": "drone",
-        "confidence": 0.7507598400115967,
-        "bbox": [
-          1.0039215087890625,
-          0.7344635128974915,
-          398.8675537109375,
-          295.6434326171875
-        ]
-      },
-      {
-        "stem": "pic_668_jpg.rf.a79414363fd6701eab68039036323b2d",
-        "class": "drone",
-        "confidence": 0.8105825185775757,
-        "bbox": [
-          17.48941993713379,
-          0.0,
-          416.0,
-          409.3533630371094
-        ]
-      },
-      {
-        "stem": "pic_700_jpg.rf.115fee3c97bee2654b795beb0791b91b",
-        "class": "drone",
-        "confidence": 0.6201654672622681,
-        "bbox": [
-          92.3831558227539,
-          0.0,
-          181.23312377929688,
-          76.12586975097656
-        ]
-      },
-      {
-        "stem": "pic_814_jpg.rf.d636aa020e05e4b4ef1fe78dbd642d92",
-        "class": "drone",
-        "confidence": 0.7943063974380493,
-        "bbox": [
-          0.411050409078598,
-          26.38962745666504,
-          415.8372497558594,
-          236.20547485351562
-        ]
-      },
-      {
-        "stem": "pic_828_jpg.rf.ff8097295de862adbf603b133707e206",
-        "class": "drone",
-        "confidence": 0.6001540422439575,
-        "bbox": [
-          0.0,
-          6.614892482757568,
-          414.89813232421875,
-          304.1224670410156
-        ]
-      }
+    "moto04612_png.rf.78eb17f687d78feace2c92ed8bf05458.jpg": [
+      "04634a34df525e0e_jpg.rf.3a451af5d80240a0721efcbb47d04594",
+      "foto04670_png.rf.270588fb571cd5c514d212b6559726fd",
+      "moto04670_png.rf.25da2b6815aeb78c6240f16bce273b2d",
+      "moto04670_png.rf.ab11bf095310d841981cefc9e7873f82",
+      "foto04699_png.rf.3f936ed0c7b4dff4f345966e41d5ee3d"
+    ],
+    "moto05337_png.rf.f9e320767b009d165368fb02906586a3.jpg": [
+      "foto05337_png.rf.9ad55cd811913c44df86cc1821949153",
+      "foto05308_png.rf.927b7d38895ac9527371a025d856bd4c",
+      "foto05308_png.rf.b0fea0a4e64b7b51f88afdc03f35b086",
+      "foto05366_png.rf.e2272b5413169fc7563f79fdac4c1a97",
+      "foto05366_png.rf.fcb470003d8d0f5e70c78fa787dee8fa"
     ]
-  },
-  "valid_frame_sequence": {
-    "total": 448,
-    "with_neighbor_5": 0,
-    "pct_with_neighbor_5": 0.0,
-    "with_neighbor_20": 0,
-    "pct_with_neighbor_20": 0.0
-  },
-  "test_frame_sequence": {
-    "total": 224,
-    "with_neighbor_5": 0,
-    "pct_with_neighbor_5": 0.0,
-    "with_neighbor_20": 0,
-    "pct_with_neighbor_20": 0.0
-  },
-  "neighbors_moto04612_png.rf.78eb17f687d78feace2c92ed8bf05458": {
-    "within_5": [],
-    "within_20": []
-  },
-  "neighbors_moto05337_png.rf.f9e320767b009d165368fb02906586a3": {
-    "within_5": [],
-    "within_20": []
-  },
-  "neighbors_moto07425_png.rf.4279164d8375fc2dd36eb7651d0b5aa7": {
-    "within_5": [],
-    "within_20": []
-  },
-  "frame_sequence_note": "This is a heuristic based on filename parsing (prefix + number), NOT proof of leakage."
+  }
 }

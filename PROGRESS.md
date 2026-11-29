@@ -1,4 +1,4 @@
-1	STEP 1: Project setup completed
+﻿1	STEP 1: Project setup completed
 2	- Created venv at C:\aerial-v2\venv using Python 3.10
 3	- Installed TensorFlow 2.21.0, Keras 3.12.4, numpy, pandas, matplotlib, seaborn, scikit-learn, pillow, opencv-python-headless, imagehash, streamlit, ultralytics, jupyter
 4	- Saved pinned requirements to requirements.txt
@@ -13,7 +13,7 @@
 13	Git identity fix applied
 14	- git config user.name "aadilchavhan", user.email "aadilchauhan42@gmail.com"
 15	- Amended commit with correct author: 9cf0ab1
-16	- Verified: git log -1 --format="%an <%ae> | %s" → aadilchavhan <aadilchauhan42@gmail.com> | Project setup
+16	- Verified: git log -1 --format="%an <%ae> | %s" â†’ aadilchavhan <aadilchauhan42@gmail.com> | Project setup
 17	
 18	STEP 2: Dataset check completed
 19	- Verified datasets exist: classification_dataset (train/valid/test with bird/drone), object_detection_Dataset (train/valid/test)
@@ -39,15 +39,15 @@
 39	STEP 3: Data pipeline and augmentation completed
 40	- Updated src/config.py: DATA_ROOT configurable via AERIAL_DATA env var
 41	- Created src/data_loader.py: tf.data datasets from image_dataset_from_directory, raw float32 0-255, cache/prefetch
-42	- Created src/augmentation.py: Sequential with flip, rotation (~20°), zoom (±20%), translation (±10%, acts as random crop), brightness (±20%), fill_mode="reflect"
+42	- Created src/augmentation.py: Sequential with flip, rotation (~20Â°), zoom (Â±20%), translation (Â±10%, acts as random crop), brightness (Â±20%), fill_mode="reflect"
 43	- Created src/check_pipeline.py and verified:
-44	  - Dataset sizes: train=2662, valid=442, test=215 ✓
-45	  - Batch dtype: float32, shape: (32,224,224,3), pixel range: [0, 255] ✓
-46	  - Labels: float32, binary (0=bird, 1=drone) ✓
-47	  - Valid/test identical across two passes (no augment, no shuffle) ✓
-48	  - Train augmented batches differ across passes ✓
-49	  - Class weights: bird=0.941, drone=1.067 (matches expected) ✓
-50	- Saved reports/figures/augmentation_examples.png (4 originals × 3 augmented each)
+44	  - Dataset sizes: train=2662, valid=442, test=215 âœ“
+45	  - Batch dtype: float32, shape: (32,224,224,3), pixel range: [0, 255] âœ“
+46	  - Labels: float32, binary (0=bird, 1=drone) âœ“
+47	  - Valid/test identical across two passes (no augment, no shuffle) âœ“
+48	  - Train augmented batches differ across passes âœ“
+49	  - Class weights: bird=0.941, drone=1.067 (matches expected) âœ“
+50	- Saved reports/figures/augmentation_examples.png (4 originals Ã— 3 augmented each)
 51	
 52	STEP 4: Custom CNN code and Colab notebook completed
 53	- Created src/models.py: build_custom_cnn() with Input(224,224,3) -> Rescaling(1/255) inside model -> 4 Conv blocks (32,64,128,256) with BN, MaxPool, Dropout(0.25) -> GAP -> Dense(128) -> Dropout(0.5) -> Dense(1,sigmoid). Total params: 423,361. All serializable layers, no Lambda.
@@ -63,11 +63,11 @@
 63	- Added train_transfer() to src/train.py: Phase 1 (head only, base frozen, Adam 1e-3, head_epochs=8), Phase 2 (unfreeze top 30 except BN, Adam 1e-5, finetune_epochs=12), ModelCheckpoint with initial_value_threshold preserves best across both phases, merges histories, plots with phase boundary line.
 64	- Created notebooks/05_mobilenetv2.ipynb (10 cells, nbformat validated): Same structure as 04, with head_epochs=8, finetune_epochs=12, model name "mobilenetv2".
 65	- Smoke tests ALL PASSED:
-66	  (a) Preprocessing equivalence: model Rescaling vs mobilenet_v2.preprocess_input max diff = 1.19e-7 < 1e-5 ✅
-67	  (b) Model structure: Phase 1 trainable=1,281, Phase 2 trainable=1,512,001 (19 layers unfrozen), all BN frozen ✅
-68	  (c) Save/load: max diff = 0.0 < 1e-5, model file size = 9.18 MB ✅
-69	- git check-ignore: models/mobilenetv2_best.keras and reports/mobilenetv2_history.json are NOT ignored (exit code 1) ✅
-70	- Notebook: 10 cells, validation PASSED ✅
+66	  (a) Preprocessing equivalence: model Rescaling vs mobilenet_v2.preprocess_input max diff = 1.19e-7 < 1e-5 âœ…
+67	  (b) Model structure: Phase 1 trainable=1,281, Phase 2 trainable=1,512,001 (19 layers unfrozen), all BN frozen âœ…
+68	  (c) Save/load: max diff = 0.0 < 1e-5, model file size = 9.18 MB âœ…
+69	- git check-ignore: models/mobilenetv2_best.keras and reports/mobilenetv2_history.json are NOT ignored (exit code 1) âœ…
+70	- Notebook: 10 cells, validation PASSED âœ…
 71	
 72	STEP 5b: Fix notebook syntax completed
 73	- Fixed escaped "\n" in f-strings in both notebooks (was causing "SyntaxError: unterminated f-string literal" in Colab)
@@ -81,16 +81,16 @@
 81	- Reused unfreeze_top_layers() from MobileNetV2: unfreezes last 30 layers but keeps ALL BatchNormalization layers frozen.
 82	- Created notebooks/06_efficientnetb0.ipynb (10 cells, nbformat validated): Same structure as 05, with model name "efficientnetb0".
 83	- Smoke tests ALL PASSED:
-84	  (a) Random batch forward pass: output shape (32,1), range [0.329,0.806], finite, not saturated ✅
-85	  (b) Model structure: Phase 1 trainable=0, Phase 2 trainable=1,484,641 (23 layers unfrozen, all 49 BN frozen) ✅
-86	  (c) Save/load: max diff = 0.0 < 1e-5, model file size = 16.25 MB ✅
-87	- git check-ignore: models/efficientnetb0_best.keras and reports/efficientnetb0_history.json are NOT ignored (exit code 1) ✅
-88	- Notebook: 10 cells, nbformat validation PASSED ✅
+84	  (a) Random batch forward pass: output shape (32,1), range [0.329,0.806], finite, not saturated âœ…
+85	  (b) Model structure: Phase 1 trainable=0, Phase 2 trainable=1,484,641 (23 layers unfrozen, all 49 BN frozen) âœ…
+86	  (c) Save/load: max diff = 0.0 < 1e-5, model file size = 16.25 MB âœ…
+87	- git check-ignore: models/efficientnetb0_best.keras and reports/efficientnetb0_history.json are NOT ignored (exit code 1) âœ…
+88	- Notebook: 10 cells, nbformat validation PASSED âœ…
 89	
 90	STEP 6b: Verification completed
-91	- Phase 1 trainable params: 1,281 (Dense(1280→1): 1280 weights + 1 bias) ✅ — head trains in phase 1, base frozen
-92	- ImageNet weights verified: cached file at ~/.keras/models/efficientnetb0_notop.h5 (15.93 MB, SHA256=0683edcf...). Stem_conv (3×3×3×32) mean=-0.0161, std=0.6107 vs random init mean=-0.0020, std=0.0835 — significantly different, confirming real ImageNet weights ✅. Code tries weights="imagenet" first, falls back to cached file only on 403.
-93	- Notebook re-validated: nbformat.validate PASSED, all 9 code cells compile() OK ✅
+91	- Phase 1 trainable params: 1,281 (Dense(1280â†’1): 1280 weights + 1 bias) âœ… â€” head trains in phase 1, base frozen
+92	- ImageNet weights verified: cached file at ~/.keras/models/efficientnetb0_notop.h5 (15.93 MB, SHA256=0683edcf...). Stem_conv (3Ã—3Ã—3Ã—32) mean=-0.0161, std=0.6107 vs random init mean=-0.0020, std=0.0835 â€” significantly different, confirming real ImageNet weights âœ…. Code tries weights="imagenet" first, falls back to cached file only on 403.
+93	- Notebook re-validated: nbformat.validate PASSED, all 9 code cells compile() OK âœ…
 94	
 95	STEP 6c: EfficientNetB0 weights via file path and import fix completed
 96	- Updated src/create_notebook_fixed.py: added download cell (urllib to /content/efficientnetb0_notop.h5, verify 15-18 MB size and SHA256), pass weights_path to build_efficientnetb0
@@ -98,10 +98,10 @@
 98	- Regenerated all 3 notebooks (04, 05, 06) using create_notebook_fixed.py with src. imports
 99	- Validated each: nbformat.validate PASSED, compile() on all code cells OK
 100	- Smoke test on laptop with cached weights file (~/.keras/models/efficientnetb0_notop.h5, 15.93 MB):
-101	  - build_efficientnetb0(weights_path=cache) works ✅
-102	  - Phase-1 trainable params = 1,281 ✅ (Dense head on 1280 features)
-103	  - stem_conv mean=-0.0161, std=0.6107 ✅ (assert std > 0.3 passed)
-104	  - Invalid weights_path raises FileNotFoundError ✅ (no silent fallback)
+101	  - build_efficientnetb0(weights_path=cache) works âœ…
+102	  - Phase-1 trainable params = 1,281 âœ… (Dense head on 1280 features)
+103	  - stem_conv mean=-0.0161, std=0.6107 âœ… (assert std > 0.3 passed)
+104	  - Invalid weights_path raises FileNotFoundError âœ… (no silent fallback)
 105	- All imports work both ways: from src.xxx import ... AND python -m src.module
 106	- git check-ignore: models/efficientnetb0_best.keras and reports/efficientnetb0_history.json NOT ignored
 107	
@@ -120,8 +120,8 @@
 120	
 121	STEP 7a-fix: Clean subset and verification checks completed
 122	- Item 0: Fresh clone imports verified, EfficientNetB0 notebook has SHA256 assert in download cell (from STEP 6c)
-123	- Item 1: Fixed clean subset bug in evaluate.py — used wrong leakage key ('test_with_near_duplicate_in_train' vs actual 'test_images_with_near_dupe_in_train') and compared only filename instead of normalized path (last 3 parts). Now correctly identifies 9 leaked test images, clean subset = 206.
-124	- Item 2: VALID-set comparison of _compat models vs Colab history — perfect match (diff 0.0000 for all metrics):
+123	- Item 1: Fixed clean subset bug in evaluate.py â€” used wrong leakage key ('test_with_near_duplicate_in_train' vs actual 'test_images_with_near_dupe_in_train') and compared only filename instead of normalized path (last 3 parts). Now correctly identifies 9 leaked test images, clean subset = 206.
+124	- Item 2: VALID-set comparison of _compat models vs Colab history â€” perfect match (diff 0.0000 for all metrics):
 125	  custom_cnn: val_accuracy 0.8416, val_recall 0.8311 | mobilenetv2: val_accuracy 0.9887, val_recall 0.9867
 126	- Item 3: Added models/*_compat.keras to .gitignore, ran git rm --cached, confirmed originals (custom_cnn_best.keras, mobilenetv2_best.keras) remain tracked.
 127	- Item 4: TEST confusion matrix counts printed:
@@ -133,7 +133,7 @@
 133	
 134	STEP 7b: Model comparison and final model selection completed
 135	- Step 1: Wrote model selection rule to PROJECT_STATE.md (highest VAL drone recall, tie-breaks: accuracy, file size, inference time) and committed
-136	- Step 2: Ran fix_keras_compat.py on efficientnetb0_best.keras (removed 1 quantization_config key), generated models/efficientnetb0_best_compat.keras. Verified VALID results match Colab exactly (val_accuracy 0.9796, val_recall 0.9689, val_loss 0.0520 — diff 0.0000)
+136	- Step 2: Ran fix_keras_compat.py on efficientnetb0_best.keras (removed 1 quantization_config key), generated models/efficientnetb0_best_compat.keras. Verified VALID results match Colab exactly (val_accuracy 0.9796, val_recall 0.9689, val_loss 0.0520 â€” diff 0.0000)
 137	- Step 3: Extended evaluation to efficientnetb0 (VALID, TEST, Wilson CIs, clean subset, inference time, file size, params, epochs, training time, predictions CSV, confusion matrix, misclassified grid). Added to ROC plot, metrics.json, comparison.csv
 138	- Step 4: McNemar's exact two-sided binomial test on TEST set for all 3 model pairs from predictions CSVs (aligned by normalized path). Results saved to reports/mcnemar.json:
 139	  custom_cnn vs mobilenetv2: b=4, c=25, p=0.0003 (significant)
@@ -146,15 +146,15 @@
 146	
 147	STEP 7c: McNemar tests, clean subset metrics, deployment file size fix completed
 148	- McNemar exact two-sided binomial tests on TEST set for all 3 model pairs (sanity bounds verified):
-149	  custom_cnn vs mobilenetv2: b=2, c=26, discordant=28, p=3.0e-6 (significant) ✓ p < 1e-5
-150	  custom_cnn vs efficientnetb0: b=5, c=25, discordant=30, p=3.3e-4 (significant) ✓ p < 1e-3
-151	  mobilenetv2 vs efficientnetb0: b=6, c=2, discordant=8, p=0.289 (not significant) ✓ 0.125–0.344
+149	  custom_cnn vs mobilenetv2: b=2, c=26, discordant=28, p=3.0e-6 (significant) âœ“ p < 1e-5
+150	  custom_cnn vs efficientnetb0: b=5, c=25, discordant=30, p=3.3e-4 (significant) âœ“ p < 1e-3
+151	  mobilenetv2 vs efficientnetb0: b=6, c=2, discordant=8, p=0.289 (not significant) âœ“ 0.125â€“0.344
 152	- Clean test subset metrics (206 images, 9 leaked drone images removed) with Wilson 95% CIs:
 153	  custom_cnn: accuracy 0.8689 [0.816, 0.908], drone_recall 0.8235 [0.729, 0.890], leaked_wrong 0/9
 154	  mobilenetv2: accuracy 0.9903 [0.965, 0.997], drone_recall 0.9882 [0.936, 0.998], leaked_wrong 1/9
 155	  efficientnetb0: accuracy 0.9709 [0.938, 0.987], drone_recall 0.9412 [0.870, 0.975], leaked_wrong 1/9
 156	- Added EfficientNetB0 full TEST Wilson CIs: accuracy 0.9674 [0.934, 0.984], drone_recall 0.9362 [0.868, 0.970]
-157	- Fixed deployment file size: reloaded mobilenetv2_best_compat.keras with compile=False, saved to best_classifier.keras (20.72 MB → 9.17 MB)
+157	- Fixed deployment file size: reloaded mobilenetv2_best_compat.keras with compile=False, saved to best_classifier.keras (20.72 MB â†’ 9.17 MB)
 158	- Printed best_model_info.json contents (verified correct)
 159	- Updated reports/mcnemar.json, metrics.json, comparison.csv with all new data
 160	- Fresh process VALID verification had minor tuple unpack issue (get_datasets returns 3 values), but deployment fix succeeded and file size is correct
@@ -163,10 +163,10 @@
 163	- src/predict.py: load_best_model() cached, predict_image(source) for file/bytes/PIL, uses tf.io.decode_image + tf.image.resize (bilinear) to 224x224, raw 0-255 float32, NO extra normalization (model has Rescaling). Reads class_names, img_size, threshold from best_model_info.json. CLI: python -m src.predict <image_path>
 164	- src/gradcam.py: gradcam_heatmap() builds gradient model by re-running layers (Input -> Rescaling -> base_model output 7x7x1280 -> GAP -> Dropout -> Dense), computes drone-class gradient w.r.t feature map, weights channels, ReLU, normalizes 0-1, resizes to 224x224. overlay_heatmap() uses matplotlib jet colormap.
 165	- Tests PASSED:
-166	  a. Parity: 20 bird + 20 drone TEST images, predict_image vs tf.data pipeline max diff = 7.15e-7 < 1e-5 ✅
-167	  b. 4 test images: 2 bird (00188d7f... p=0.00045, 0028adf0... p=0.00017), 2 drone (foto01799... p=0.99995, foto01915... p=0.99960) ✅
-168	  c. Grad-CAM sanity: heatmap (224,224) range [0, 0.994] not constant, gradcam_prob = predict_prob (diff = 0.0 < 1e-5) ✅
-169	  d. Saved reports/figures/gradcam_examples.png: 4 correct (2 bird, 2 drone) + 3 MobileNetV2 test misclassifications (1 bird→drone, 2 drone→bird) each as original + overlay with labels/prob in title ✅
+166	  a. Parity: 20 bird + 20 drone TEST images, predict_image vs tf.data pipeline max diff = 7.15e-7 < 1e-5 âœ…
+167	  b. 4 test images: 2 bird (00188d7f... p=0.00045, 0028adf0... p=0.00017), 2 drone (foto01799... p=0.99995, foto01915... p=0.99960) âœ…
+168	  c. Grad-CAM sanity: heatmap (224,224) range [0, 0.994] not constant, gradcam_prob = predict_prob (diff = 0.0 < 1e-5) âœ…
+169	  d. Saved reports/figures/gradcam_examples.png: 4 correct (2 bird, 2 drone) + 3 MobileNetV2 test misclassifications (1 birdâ†’drone, 2 droneâ†’bird) each as original + overlay with labels/prob in title âœ…
 170	
 171	STEP 8b: Streamlit Classification App completed
 172	- Created app/streamlit_app.py with:
@@ -182,16 +182,16 @@
 182	  - Import test for streamlit_app module
 183	  - Headless streamlit health check (5 second startup, /_stcore/health endpoint returns "ok")
 184	- All tests PASSED:
-185	  - streamlit_app imports successfully ✅
-186	  - Headless health check passes (status: ok) ✅
+185	  - streamlit_app imports successfully âœ…
+186	  - Headless health check passes (status: ok) âœ…
 187	- Predictions on sample images verified: bird_1.jpg (bird, p=0.00045), bird_2.jpg (bird, p=0.00017), drone_1.jpg (drone, p=0.99995), drone_2.jpg (drone, p=0.99960)
 188	- Grad-CAM verified: heatmap (224,224) range [0, 1], prob matches predict_prob
 189	
 190	STEP 9a: YOLOv8 data check, notebook, and smoke test completed
 191	- Created src/yolo_data_check.py: comprehensive validation of object_detection_Dataset
-192	  - Folder layout: train/valid/test with images/ and labels/ ✓
-193	  - Image-label matching: 2728/448/224 matched, 0 unmatched ✓
-194	  - Label format: 5 values, class_id in {0,1}, boxes normalized 0-1, w/h > 0 ✓
+192	  - Folder layout: train/valid/test with images/ and labels/ âœ“
+193	  - Image-label matching: 2728/448/224 matched, 0 unmatched âœ“
+194	  - Label format: 5 values, class_id in {0,1}, boxes normalized 0-1, w/h > 0 âœ“
 195	  - Class distribution: bird=0, drone=1 confirmed from data.yaml
 196	  - Box size distribution: <1% small, <5% medium, >=5% large objects
 197	  - Cross-dataset overlap with classification dataset documented
@@ -213,7 +213,7 @@
 213	  - mAP50-95: 0.00397 (random init baseline), best.pt (6.5 MB) and last.pt created
 214	  - Results CSV and weights saved, pipeline verified end-to-end
 215	- Files created: src/yolo_data_check.py, src/create_yolo_notebook.py, notebooks/07_yolov8_detection.ipynb, reports/yolo_data_report.json, reports/figures/yolo_label_check.png, reports/figures/yolo_class_distribution.png
-216	- yolov8n.pt downloaded (6.2 MB) — ignored by .gitignore
+216	- yolov8n.pt downloaded (6.2 MB) â€” ignored by .gitignore
 217	
 218	STEP 9b: YOLO data facts, gitignore, resume support completed
 219	- Printed compact table from reports/yolo_data_report.json:
@@ -222,26 +222,26 @@
 222	  Train: 66 empty labels, class 0 (Bird)=2566 objs/1414 imgs, class 1 (drone)=1357/1248, mean boxes=1.44, max=22, <1%=18.17%, <5%=36.76%, >=5%=63.24%, 2662/2728 shared with classification
 223	  Valid: 6 empty labels, class 0=414/217, class 1=249/225, mean=1.48, max=27, <1%=19.61%, <5%=36.80%, >=5%=63.20%, 442/448 shared
 224	  Test: 9 empty labels, class 0=177/121, class 1=96/94, mean=1.22, max=10, <1%=9.52%, <5%=28.94%, >=5%=71.06%, 215/224 shared
-225	  Class mapping verified: {0: 'Bird', 1: 'drone'} — VERIFIED ORDER (id 0 = Bird, id 1 = drone)
-226	  Two datasets share 2662+442+215=3319 file stems out of 2728+448+224=3400 detection images (97.6%) — same images, detection has 81 extra images
+225	  Class mapping verified: {0: 'Bird', 1: 'drone'} â€” VERIFIED ORDER (id 0 = Bird, id 1 = drone)
+226	  Two datasets share 2662+442+215=3319 file stems out of 2728+448+224=3400 detection images (97.6%) â€” same images, detection has 81 extra images
 227	- Viewed reports/figures/yolo_label_check.png: 6 panels show boxes correctly on objects, class names match data.yaml (Bird/drone)
 228	- Printed exact Colab notebook cells:
-229	  (d) pip install: ultralytics==8.4.220 (laptop version 8.4.220 — MATCHES)
+229	  (d) pip install: ultralytics==8.4.220 (laptop version 8.4.220 â€” MATCHES)
 230	  (e) zip search: recursive glob in /content/drive/MyDrive/**/*object_detection*.zip, extract to /content/data, count verification against expected {train:2728, valid:448, test:224}
-231	  (f) data.yaml write: path from detected folder, names=['Bird','drone'] — VERIFIED ORDER
+231	  (f) data.yaml write: path from detected folder, names=['Bird','drone'] â€” VERIFIED ORDER
 232	  (g) train call: project="/content/drive/MyDrive/aerial_outputs/yolo_runs", resume from last.pt if exists else fresh from yolov8n.pt
 233	- .gitignore updated: kept *.pt rule ignoring runs/ and stray *.pt, added "!models/best_detector.pt" exception AFTER *.pt rule
-234	  Verified: git check-ignore -v models/best_detector.pt → NOT ignored (.gitignore:26:!models/best_detector.pt)
-235	  Verified: git check-ignore -v yolov8n.pt → ignored (.gitignore:22:*.pt)
+234	  Verified: git check-ignore -v models/best_detector.pt â†’ NOT ignored (.gitignore:26:!models/best_detector.pt)
+235	  Verified: git check-ignore -v yolov8n.pt â†’ ignored (.gitignore:22:*.pt)
 236	- Notebook hardened (regenerated via src/create_yolo_notebook.py):
 237	  Train cell uses project="/content/drive/MyDrive/aerial_outputs/yolo_runs" so Colab disconnect doesn't lose run
 238	  Resume logic: if /content/drive/MyDrive/aerial_outputs/yolo_runs/yolov8n_bird_drone/weights/last.pt exists, YOLO(last.pt).train(resume=True) with print, else fresh
 239	  Final copy cell reads results from Drive folder
-240	  Validation: nbformat.validate PASSED, all 11 code cells compile() OK — "cell N OK" for each
+240	  Validation: nbformat.validate PASSED, all 11 code cells compile() OK â€” "cell N OK" for each
 241	- Files updated: .gitignore, notebooks/07_yolov8_detection.ipynb (11 cells), src/create_yolo_notebook.py
 242	
 243	STEP 8c: Scope note and uncertainty band completed
-244	- app/streamlit_app.py: Added visible scope note under title warning the model only knows bird/drone classes (other flying objects forced into one of two). Modified prediction display to handle three states: drone → st.success, bird → st.info, uncertain → st.warning with state_detail.
+244	- app/streamlit_app.py: Added visible scope note under title warning the model only knows bird/drone classes (other flying objects forced into one of two). Modified prediction display to handle three states: drone â†’ st.success, bird â†’ st.info, uncertain â†’ st.warning with state_detail.
 245	- src/predict.py: Added UNCERTAIN_LOW=0.20 and UNCERTAIN_HIGH=0.80 imports from config; added get_prediction_state(prob) -> str returning "bird"/"drone"/"uncertain"; predict_image() now includes "state" and "state_detail" keys. Fixed band [0.20, 0.80], not tuned on any data; threshold remains 0.5.
 246	- src/test_step8c.py: Tests get_prediction_state for p = 0.05,0.19,0.20,0.50,0.80,0.81,0.97; tests 4 sample images keep labels (bird/drone, no uncertain); tests streamlit_app imports without crashing.
 247	- src/uncertainty_analysis.py: New script computing band stats for VALID (442), TEST (215), and clean_test (206) sets; saves JSON to reports/uncertainty_band.json.
@@ -287,5 +287,17 @@ STEP 10a-fix2: Empty-label image analysis completed
 - (3) Detection metrics: VALID all vs labeled-only mAP50 diff=+0.0000, TEST all vs labeled-only mAP50 diff=+0.0000
 - (4) Sensitivity: best F1 on VALID without empty images is conf=0.15 (same as with empty: conf=0.15); YOLO_CONF_DEFAULT unchanged at 0.35
 - (5) Manual review: 9 empty-label TEST images all contain visible drones; detector found 8/9 (conf 0.60-0.83), missed moto05337 (drone cut by edge, under text overlay). Saved as manual_review in yolo_label_noise.json
-- (6) Frame-sequence check: heuristic prefix/number parsing shows 0.0% VALID and 0.0% TEST have train neighbor within �5; not proof of leakage
+- (6) Frame-sequence check: heuristic prefix/number parsing shows 0.0% VALID and 0.0% TEST have train neighbor within ±5; not proof of leakage
 - All results saved to reports/yolo_label_noise.json
+
+STEP 10a-fix3: Contradictions fixed and correct reports regenerated
+- (0) Selection rule written to PROJECT_STATE.md BEFORE computation: "YOLO default confidence = confidence with highest overall F1 on VALID split (all images, IoU>=0.5, greedy matching) among [0.15, 0.25, 0.35, 0.50, 0.65]"
+- (1) VALID confidence table (5 thresholds): Best overall F1 at conf=0.35 (F1=0.7952), confirming YOLO_CONF_DEFAULT=0.35 is optimal
+- (2) TEST confidence table (conf 0.25, 0.35): Unbiased reporting shows F1=0.783 at 0.25, F1=0.810 at 0.35
+- (3) Empty-label vs classification intersection: All 81 empty-label images (train=66, valid=6, test=9) are exactly the stems NOT in classification dataset; intersection=0
+- (4) Empty-label detections at conf 0.50: Train 44/66 (median 0.763, max 0.874), Valid 4/6 (median 0.807, max 0.858), Test 8/9 (median 0.755, max 0.831)
+- (5) Labeled-only vs all metrics: IDENTICAL (empty images contribute no GT boxes) — VALID F1=0.7952 both, TEST F1=0.8096 both
+- (6) Sensitivity: Best VALID F1 without 6 empty images still conf=0.35 (same as with); YOLO_CONF_DEFAULT=0.35 confirmed
+- (7) Frame-sequence analysis: 5 closest TRAIN stems for 3 specific test/valid images recorded in neighbors_analysis
+- Fixed contradictions in prior reports (TP=0 bug) using authoritative src/yolo_eval.py with IoU-based greedy matching
+- Both reports regenerated: reports/yolo_label_noise.json, reports/yolo_threshold_analysis.json
