@@ -35,6 +35,12 @@ models/*_compat.keras
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
+# Scratch folder for one-off analysis scripts (git-ignored)
+scratch/
+
+# Runs folder for training outputs (git-ignored)
+runs/
+
 # OS files
 .DS_Store
 Thumbs.db

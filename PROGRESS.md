@@ -313,3 +313,13 @@ STEP 10b: Detection mode in Streamlit app completed
 - Timing: ~95 ms/image average on CPU
 - Files created: src/detect.py, app/sample_images/det_*.jpg, test_detect_samples.py, test_parity.py, test_parity2.py, test_robustness.py, test_timing.py, test_streamlit_server.py, test_streamlit_app2.py
 - Updated README.md with Run section
+
+STEP 10b-close: Final cleanup and verification completed
+- All tests in tests/ folder pass (test_detect_samples.py, test_parity.py, test_robustness.py, test_streamlit_app.py, test_timing.py) via `python -m tests.<name>`
+- Created scratch/ folder and moved 11 one-off analysis scripts there (check_clean.py, compute_valid.py, compute_valid_table.py, fix_notebooks.py, generate_fix3_reports.py, print_yolo_facts.py, print_yolo_report.py, step10a_fix.py, step10a_fix2.py, step10a_fix2_v2.py, yolo_eval.py)
+- Updated .gitignore with scratch/ and runs/ patterns; verified git check-ignore
+- Verified streamlit app shows friendly st.error (not stack trace) for non-image files in BOTH Classification and Detection modes
+- UI text check PASSED: Title="Aerial Object Classification & Detection", subtitle one line, MobileNetV2 only in sidebar, no "Step " or "coming soon" strings in app/ or src/
+- Git status clean (only .gitignore modified, deleted files check_clean.py and fix_notebooks.py)
+- Updated PROGRESS.md and PROJECT_STATE.md
+- Commit: "STEP 10b-close: Final cleanup and verification"
