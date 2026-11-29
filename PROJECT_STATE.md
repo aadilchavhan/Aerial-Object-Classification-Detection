@@ -300,3 +300,25 @@ All 9 leaked images are drone class.
 - **Task 6 (DOCS)**: Updated PROGRESS.md and PROJECT_STATE.md.
 - **Task 7 (COMMIT)**: "Step 10b-polish-2: restore yolo_eval, robust image errors, measured timings"
 - **Task 8 (NO PUSH)**: Not pushed.
+
+## STEP 12a: Final README.md and reports/PROJECT_REPORT.md completed
+
+- **CPU Inference Timings (batch=1, 5 warmup, 100 runs on 100 TEST images)**:
+  - custom_cnn: 65.98 ms (median)
+  - mobilenetv2: 265.87 ms (median)
+  - efficientnetb0: 461.63 ms (median)
+- **Files updated**:
+  - reports/inference_timings.json (new)
+  - reports/comparison.csv (inference_ms_per_image column updated for all 3 models)
+  - models/best_model_info.json (inference_time_ms updated to 265.87 for MobileNetV2)
+  - README.md (rewritten, 246 lines, 12-section TOC)
+  - reports/PROJECT_REPORT.md (new, 216 lines, 13 sections)
+- **Verification**:
+  - pip check: No broken requirements
+  - 10 largest tracked files: efficientnetb0_best.keras (28.9 MB) top
+  - .git size: 133 MB
+  - README TOC: 12 sections printed
+  - Line counts: README=246, PROJECT_REPORT=216
+  - 30 key numbers table with sources printed
+  - PROGRESS.md and PROJECT_STATE.md updated
+  - Ready for commit (no push)

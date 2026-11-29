@@ -340,3 +340,13 @@ STEP 10b-polish-2: Restore yolo_eval, robust image errors, measured timings
 - Task 6 (DOCS): Updated PROGRESS.md and PROJECT_STATE.md (max 40 lines, added inference time note).
 - Task 7 (COMMIT): "Step 10b-polish-2: restore yolo_eval, robust image errors, measured timings"
 - Task 8 (NO PUSH): Not pushed.
+
+## STEP 12a: Final README.md and reports/PROJECT_REPORT.md completed
+
+- **Step 0 (CPU inference timing)**: Measured all 3 classifiers on CPU (batch 1, 5 warmup, 100 timed runs on 100 TEST images). Results: custom_cnn=65.98 ms, mobilenetv2=265.87 ms, efficientnetb0=461.63 ms (median ms/image). Saved to reports/inference_timings.json.
+- **Step 1 (make_results_table.py)**: Created src/make_results_table.py to load timings and print comparison. Updated reports/comparison.csv with new inference times for all 3 models. Updated models/best_model_info.json with MobileNetV2 inference time (265.87 ms).
+- **Step 2 (README.md)**: Rewrote README.md to ~250 lines with 12-section TOC, full results tables (Val/Test/Clean), uncertainty band, known limitations, dataset, installation, run, project structure, training details, statistical significance, reproducibility, license.
+- **Step 3 (PROJECT_REPORT.md)**: Created reports/PROJECT_REPORT.md (13-point guideline) with problem statement, dataset, models, preprocessing, selection rule, results, uncertainty band, statistical significance, YOLO results, limitations, deployment artifact, reproducibility, conclusion.
+- **Step 4 (pip check)**: No broken requirements found.
+- **Step 5 (file sizes)**: 10 largest tracked files listed (top: efficientnetb0_best.keras 28.9 MB). .git size = 133 MB.
+- **Step 6 (Verification)**: README TOC printed (12 sections), line counts (README=246, PROJECT_REPORT=216), 30 key numbers table with sources. Updated PROGRESS.md and PROJECT_STATE.md. Commit prepared (no push).
