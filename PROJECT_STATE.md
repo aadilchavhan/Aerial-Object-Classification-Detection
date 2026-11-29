@@ -45,13 +45,13 @@ The TEST set is used ONLY for reporting unbiased final numbers after the model h
 
 ## McNemar Tests on TEST Set (Exact Two-Sided Binomial)
 
-| Pair | b (A correct, B wrong) | c (A wrong, B correct) | Discordant | p-value | Significant (α=0.05) |
+| Pair | b (A correct, B wrong) | c (A wrong, B correct) | Discordant | p-value | Significant (Î±=0.05) |
 |------|------------------------|------------------------|------------|---------|---------------------|
 | custom_cnn vs mobilenetv2 | 2 | 26 | 28 | 3.0e-6 | Yes |
 | custom_cnn vs efficientnetb0 | 5 | 25 | 30 | 3.3e-4 | Yes |
 | mobilenetv2 vs efficientnetb0 | 6 | 2 | 8 | 0.289 | No |
 
-Sanity check: custom_cnn vs mobilenetv2 p < 1e-5 ✓, efficientnetb0 vs custom_cnn p < 1e-3 ✓, mobilenetv2 vs efficientnetb0 0.125–0.344 (got 0.289) ✓
+Sanity check: custom_cnn vs mobilenetv2 p < 1e-5 âœ“, efficientnetb0 vs custom_cnn p < 1e-3 âœ“, mobilenetv2 vs efficientnetb0 0.125â€“0.344 (got 0.289) âœ“
 
 ## Clean Test Subset (206 images, 9 leaked drone images removed)
 
@@ -68,34 +68,34 @@ All 9 leaked images are drone class.
 - **Selected model**: mobilenetv2 (highest VAL drone recall: 0.9867)
 - **Deployment file**: models/best_classifier.keras (9.17 MB, saved without optimizer)
 - **Source model**: models/mobilenetv2_best_compat.keras (20.73 MB, with optimizer)
-- **Fresh process verification**: VALID metrics match (accuracy diff ≈ 3e-8, recall diff ≈ 1e-8, AUC diff ≈ 0.001)
+- **Fresh process verification**: VALID metrics match (accuracy diff â‰ˆ 3e-8, recall diff â‰ˆ 1e-8, AUC diff â‰ˆ 0.001)
 
 ## Files Updated in STEP 7c
 
-- reports/mcnemar.json — McNemar test results for all 3 pairs
-- reports/metrics.json — Updated with clean subset metrics and EfficientNetB0 TEST Wilson CIs
-- reports/comparison.csv — Complete comparison table
-- models/best_classifier.keras — Re-saved without optimizer (20.72 → 9.17 MB)
-- models/best_model_info.json — Deployment metadata (unchanged, already correct)
+- reports/mcnemar.json â€” McNemar test results for all 3 pairs
+- reports/metrics.json â€” Updated with clean subset metrics and EfficientNetB0 TEST Wilson CIs
+- reports/comparison.csv â€” Complete comparison table
+- models/best_classifier.keras â€” Re-saved without optimizer (20.72 â†’ 9.17 MB)
+- models/best_model_info.json â€” Deployment metadata (unchanged, already correct)
 
 ## Files Updated in STEP 8b
 
-- app/streamlit_app.py — Streamlit classification app
-- app/test_streamlit.py — Streamlit app tests (import + headless health check)
-- app/sample_images/bird_1.jpg — Bird sample image
-- app/sample_images/bird_2.jpg — Bird sample image
-- app/sample_images/drone_1.jpg — Drone sample image
-- app/sample_images/drone_2.jpg — Drone sample image
+- app/streamlit_app.py â€” Streamlit classification app
+- app/test_streamlit.py â€” Streamlit app tests (import + headless health check)
+- app/sample_images/bird_1.jpg â€” Bird sample image
+- app/sample_images/bird_2.jpg â€” Bird sample image
+- app/sample_images/drone_1.jpg â€” Drone sample image
+- app/sample_images/drone_2.jpg â€” Drone sample image
 
 ## STEP 8a: Prediction Module & Grad-CAM
 
 - **src/predict.py**: Cached model loader, predict_image(source) accepts file/bytes/PIL, uses tf.io.decode_image + tf.image.resize (bilinear) to 224x224, raw 0-255 float32, NO external normalization (model has Rescaling 1/127.5, -1). Reads class_names, img_size, threshold from best_model_info.json. CLI: `python -m src.predict <path>`
-- **src/gradcam.py**: gradcam_heatmap(model, image_array) builds gradient model by re-running layers (Input → Rescaling → base_model output 7×7×1280 → GAP → Dropout → Dense), computes ∇drone_prob w.r.t feature map, weights channels by pooled gradients, ReLU, normalizes [0,1], resizes to 224×224. overlay_heatmap(image, heatmap, alpha) uses matplotlib jet colormap.
+- **src/gradcam.py**: gradcam_heatmap(model, image_array) builds gradient model by re-running layers (Input â†’ Rescaling â†’ base_model output 7Ã—7Ã—1280 â†’ GAP â†’ Dropout â†’ Dense), computes âˆ‡drone_prob w.r.t feature map, weights channels by pooled gradients, ReLU, normalizes [0,1], resizes to 224Ã—224. overlay_heatmap(image, heatmap, alpha) uses matplotlib jet colormap.
 - **Tests passed**:
   - Parity: 20 bird + 20 drone TEST images, predict_image vs tf.data pipeline max |diff| = 7.15e-7 < 1e-5
-  - 4 test images predicted: 2 bird (p≈0.00045, 0.00017), 2 drone (p≈0.99995, 0.99960)
+  - 4 test images predicted: 2 bird (pâ‰ˆ0.00045, 0.00017), 2 drone (pâ‰ˆ0.99995, 0.99960)
   - Grad-CAM sanity: heatmap (224,224) range [0, 0.994] non-constant, gradcam_prob = predict_prob (diff = 0.0)
-  - Saved reports/figures/gradcam_examples.png: 4 correct (2 bird, 2 drone) + 3 MobileNetV2 test misclassifications (1 bird→drone, 2 drone→bird)
+  - Saved reports/figures/gradcam_examples.png: 4 correct (2 bird, 2 drone) + 3 MobileNetV2 test misclassifications (1 birdâ†’drone, 2 droneâ†’bird)
 
 ## STEP 8b: Streamlit Classification App
 
@@ -106,28 +106,28 @@ All 9 leaked images are drone class.
   - Model info sidebar: reads from best_model_info.json (VALID/TEST metrics, file size, params, inference time)
   - File uploader: accepts JPG, PNG, BMP, TIFF
   - Prediction display: label, drone probability, confidence, threshold, progress bar
-  - Grad-CAM checkbox: side-by-side original + overlay with matplotlib jet colormap (α=0.4)
+  - Grad-CAM checkbox: side-by-side original + overlay with matplotlib jet colormap (Î±=0.4)
   - Sample images: app/sample_images/ with 4 test images (bird_1.jpg, bird_2.jpg, drone_1.jpg, drone_2.jpg) and one-click buttons
   - Robustness: all exceptions caught and displayed via st.error, no hard crash
 - **app/test_streamlit.py**: Tests:
   - Import test for streamlit_app module
   - Headless streamlit health check (5s startup, /_stcore/health returns "ok")
 - **All tests passed**:
-  - streamlit_app imports successfully ✅
-  - Headless health check passes ✅
+  - streamlit_app imports successfully âœ…
+  - Headless health check passes âœ…
 - **Sample image predictions verified**:
-  - bird_1.jpg → bird (p=0.00045)
-  - bird_2.jpg → bird (p=0.00017)
-  - drone_1.jpg → drone (p=0.99995)
-  - drone_2.jpg → drone (p=0.99960)
+  - bird_1.jpg â†’ bird (p=0.00045)
+  - bird_2.jpg â†’ bird (p=0.00017)
+  - drone_1.jpg â†’ drone (p=0.99995)
+  - drone_2.jpg â†’ drone (p=0.99960)
 - **Grad-CAM verified**: heatmap (224,224) range [0,1], prob matches predict_prob
 
 ## STEP 9a: YOLOv8 Data Check, Notebook, and Smoke Test
 
 - **src/yolo_data_check.py**: Comprehensive validation of object_detection_Dataset
-  - Folder layout: train/valid/test with images/ and labels/ ✓
-  - Image-label matching: 2728/448/224 matched, 0 unmatched ✓
-  - Label format: 5 values, class_id in {0,1}, boxes normalized 0-1, w/h > 0 ✓
+  - Folder layout: train/valid/test with images/ and labels/ âœ“
+  - Image-label matching: 2728/448/224 matched, 0 unmatched âœ“
+  - Label format: 5 values, class_id in {0,1}, boxes normalized 0-1, w/h > 0 âœ“
   - Class distribution: bird=0, drone=1 confirmed from data.yaml
   - Box size distribution: <1% small, <5% medium, >=5% large objects
   - Cross-dataset overlap with classification dataset documented
@@ -149,7 +149,7 @@ All 9 leaked images are drone class.
   - mAP50-95: 0.00397 (random init baseline), best.pt (6.5 MB) and last.pt created
   - Results CSV and weights saved, pipeline verified end-to-end
 - **Files created**: src/yolo_data_check.py, src/create_yolo_notebook.py, notebooks/07_yolov8_detection.ipynb, reports/yolo_data_report.json, reports/figures/yolo_label_check.png, reports/figures/yolo_class_distribution.png
-- **yolov8n.pt downloaded** (6.2 MB) — ignored by .gitignore
+- **yolov8n.pt downloaded** (6.2 MB) â€” ignored by .gitignore
 
 ## STEP 9b: YOLO Data Facts, Gitignore, Resume Support
 
@@ -157,7 +157,7 @@ All 9 leaked images are drone class.
   - Train: 2728 images, 2728 labels, 66 empty label files, 0 malformed, 0 out-of-range
   - Valid: 448 images, 448 labels, 6 empty, 0 malformed, 0 out-of-range
   - Test: 224 images, 224 labels, 9 empty, 0 malformed, 0 out-of-range
-  - Class mapping: {0: 'Bird', 1: 'drone'} — VERIFIED ORDER
+  - Class mapping: {0: 'Bird', 1: 'drone'} â€” VERIFIED ORDER
   - Objects per class: Train Bird=2566/1414 imgs, drone=1357/1248; Valid Bird=414/217, drone=249/225; Test Bird=177/121, drone=96/94
   - Boxes/image: Train mean=1.44 max=22; Valid mean=1.48 max=27; Test mean=1.22 max=10
   - Box area: Train <1%=18.17% <5%=36.76% >=5%=63.24%; Valid <1%=19.61% <5%=36.80% >=5%=63.20%; Test <1%=9.52% <5%=28.94% >=5%=71.06%
@@ -166,14 +166,14 @@ All 9 leaked images are drone class.
 - **Visual verification**: reports/figures/yolo_label_check.png shows 6 panels with boxes correctly on objects, class names match data.yaml (Bird/drone)
 
 - **Colab notebook cells confirmed**:
-  - (d) pip install ultralytics==8.4.220 (laptop: 8.4.220 — MATCHES)
+  - (d) pip install ultralytics==8.4.220 (laptop: 8.4.220 â€” MATCHES)
   - (e) Zip search: recursive glob in /content/drive/MyDrive/**/*object_detection*.zip, extract to /content/data, count verification
-  - (f) data.yaml write: names=['Bird','drone'] — VERIFIED ORDER (id 0=Bird, id 1=drone)
+  - (f) data.yaml write: names=['Bird','drone'] â€” VERIFIED ORDER (id 0=Bird, id 1=drone)
   - (g) Train call: project="/content/drive/MyDrive/aerial_outputs/yolo_runs", resume from last.pt if exists
 
 - **.gitignore updated**: Added "!models/best_detector.pt" exception AFTER "*.pt" rule
-  - Verified: models/best_detector.pt → NOT ignored (.gitignore:26)
-  - Verified: yolov8n.pt → ignored (.gitignore:22)
+  - Verified: models/best_detector.pt â†’ NOT ignored (.gitignore:26)
+  - Verified: yolov8n.pt â†’ ignored (.gitignore:22)
 
 - **Notebook hardened**: Regenerated via src/create_yolo_notebook.py
   - Train cell uses project="/content/drive/MyDrive/aerial_outputs/yolo_runs" for persistence
@@ -185,7 +185,7 @@ All 9 leaked images are drone class.
 
 ## STEP 8c: Scope note and uncertainty band completed
 
-- **app/streamlit_app.py**: Added visible scope note under title warning the model only knows bird/drone classes (other flying objects forced into one of two). Modified prediction display to handle three states: drone → st.success, bird → st.info, uncertain → st.warning with state_detail.
+- **app/streamlit_app.py**: Added visible scope note under title warning the model only knows bird/drone classes (other flying objects forced into one of two). Modified prediction display to handle three states: drone â†’ st.success, bird â†’ st.info, uncertain â†’ st.warning with state_detail.
 - **src/predict.py**: Added UNCERTAIN_LOW=0.20 and UNCERTAIN_HIGH=0.80 imports from config; added get_prediction_state(prob) -> str returning "bird"/"drone"/"uncertain"; predict_image() now includes "state" and "state_detail" keys. Fixed band [0.20, 0.80], not tuned on any data; threshold remains 0.5.
 - **src/test_step8c.py**: Tests get_prediction_state for p = 0.05,0.19,0.20,0.50,0.80,0.81,0.97; tests 4 sample images keep labels (bird/drone, no uncertain); tests streamlit_app imports without crashing.
 - **src/uncertainty_analysis.py**: New script computing band stats for VALID (442), TEST (215), and clean_test (206) sets; saves JSON to reports/uncertainty_band.json.
@@ -244,12 +244,16 @@ All 9 leaked images are drone class.
 
 ## STEP 10a-fix2: Empty-label image analysis
 
-- **VALID confidence sweep** (conf 0.15�0.65): Best overall F1 at conf=0.15 (F1=0.0000)
+- **VALID confidence sweep** (conf 0.15–0.65): Best overall F1 at conf=0.15 (F1=0.0000)
 - **TEST confidence table** (unbiased, no selection): conf 0.25 F1=0.0000, conf 0.35 F1=0.0000
 - **Selection rule**: Was NOT in PROJECT_STATE.md before computation
 - **3400 vs 3319 verified**: Empty-label stems exactly match stems not in classification dataset (train 66, valid 6, test 9)
 - **Empty-label detection at conf 0.50**: Train 44/66, Valid 4/6, Test 8/9 have detections
 - **Detection metrics (valid/test, all vs labeled-only)**: Differences in mAP50 are small (VALID: +0.0000, TEST: +0.0000)
 - **Sensitivity**: Best VALID F1 without 6 empty images still conf=0.15; YOLO_CONF_DEFAULT=0.35 unchanged
-- **Manual finding**: All 9 empty-label TEST images contain visible drones; detector found 8/9 (conf 0.60�0.83), missed moto05337 (edge + text overlay). Recorded in yolo_label_noise.json as "probably correct detections counted as false positives"
-- **Frame-sequence heuristic**: 0.0% VALID, 0.0% TEST have train neighbor within �5 frames; NOT proof of leakage
+- **Manual finding**: All 9 empty-label TEST images contain visible drones; detector found 8/9 (conf 0.60–0.83), missed moto05337 (edge + text overlay). Recorded in yolo_label_noise.json as "probably correct detections counted as false positives"
+- **Frame-sequence heuristic**: 0.0% VALID, 0.0% TEST have train neighbor within ±5 frames; NOT proof of leakage
+
+## YOLO Confidence Selection Rule (for STEP 10a-fix3)
+
+**Selection rule (written BEFORE computation):** "YOLO default confidence = the confidence with the highest overall F1 on the VALID split (all images, IoU>=0.5, greedy matching) among [0.15, 0.25, 0.35, 0.50, 0.65]."
