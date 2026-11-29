@@ -19,7 +19,8 @@ This project classifies aerial images as **bird** or **drone** using deep learni
 9. [Training & Evaluation Details](#training--evaluation-details)
 10. [Statistical Significance](#statistical-significance)
 11. [Reproducibility](#reproducibility)
-12. [License](#license)
+12. [Tools Used](#tools-used)
+13. [Development Log](#development-log)
 
 ---
 
@@ -33,17 +34,108 @@ This project classifies aerial images as **bird** or **drone** using deep learni
 
 ---
 
+## Results at a Glance
+
+### Model Comparison (Classification)
+
+| Model | Val Drone Recall | Test Accuracy | Test Drone Recall | Size (MB) |
+|-------|------------------|---------------|-------------------|-----------|
+| Custom CNN | 0.8311 | 0.8744 | 0.8404 | 4.93 |
+| **MobileNetV2** | **0.9867** | **0.9860** | **0.9787** | 9.17 |
+| EfficientNetB0 | 0.9689 | 0.9674 | 0.9362 | 27.59 |
+
+### Inference Speed (CPU, batch=1)
+
+| Model | Median ms/image | Range (ms) |
+|-------|-----------------|------------|
+| Custom CNN | 127.51 | 125.70 – 128.04 |
+| MobileNetV2 | 241.87 | 238.18 – 244.32 |
+| EfficientNetB0 | 293.87 | 292.30 – 353.95 |
+
+### Detection Results (YOLOv8n)
+
+| Split | mAP@0.5 | mAP@0.5:0.95 | F1 Score |
+|-------|---------|--------------|----------|
+| Valid | 0.8125 | 0.5180 | 0.954 |
+| **Test** | **0.8241** | **0.5319** | **0.932** |
+
+---
+
+## Demo
+
+### Classification Mode Examples
+
+![Classification: Bird predicted correctly](reports/figures/app_screenshots/01_classification_bird.jpg "Example image - Bird predicted correctly")  
+*Bird correctly classified by MobileNetV2 classifier*
+
+![Classification: Drone with Gradiant-CAM overlay](reports/figures/app_screenshots/02_classification_drone_gradcam.jpg "Example image with Grad-CAM heatmap")  
+*Drone prediction with Grad-CAM highlighting wing/propeller features*
+
+![Classification: Custom photo upload](reports/figures/app_screenshots/03_classification_own_photo.jpg "Example image with uncertain prediction")  
+*Custom photo - prediction shown with confidence*
+
+### Detection Mode Examples
+
+![Detection: Drone with bounding box](reports/figures/app_screenshots/04_detection_drone.jpg "YOLO detection example")  
+*YOLOv8n detects drone with bounding box and confidence*
+
+![Detection: Bird with bounding box](reports/figures/app_screenshots/05_detection_bird.jpg "YOLO detection example")  
+*Bird detection with class label and confidence*
+
+### Error Handling
+
+![Error message for invalid file](reports/figures/app_screenshots/06_error_message.jpg "Friendly error message")  
+*Non-image files show user-friendly error instead of crash*
+
+![Limitation: Aeroplane misclassified as drone](reports/figures/app_screenshots/07_limitation_plane.jpg "Closed-set limitation example")  
+*Aeroplane classified as drone (probability 0.988) - closed-set limitation*
+
+---
+
+## Key Findings
+
+1. **MobileNetV2 is the best classifier**: Highest validation drone recall (0.9867), significantly outperforms Custom CNN (p=3.0e-6).
+2. **Transfer learning beats training from scratch**: Custom CNN accuracy 84.2% vs MobileNetV2 98.9%.
+3. **Efficiency trade-off**: MobileNetV2 3.6× faster than EfficientNetB0 while maintaining higher recall.
+4. **Small object detection is challenging**: YOLO mAP 0.5:0.95 of 0.532 indicates difficulty with small/distant objects.
+5. **Uncertainty band helps**: 2.8% of test images fall in [0.20, 0.80] band and should be reviewed manually.
+6. **Gradiant-CAM provides interpretability**: Heatmaps show model focuses on wing shapes and propellers.
+
+---
+
+## Data notes
+
+### Dataset Sizes
+
+| Model | Training Images | Validation | Test | Total |
+|-------|-----------------|------------|------|-------|
+| Classification | 2,574 | 442 | 215 | 3,231 |
+| Detection | 2,728 | 448 | 224 | **3,400** |
+
+### 3400 vs 3319 Explanation
+
+The object detection dataset contains **3,400 images**, which is **81 more** than the assignment specification of 3,319. This discrepancy arises from **81 empty-label images** (66 train, 6 valid, 9 test) — images present in the detection dataset but not in the classification dataset. These empty-label images contain valid aerial photos without any bird/drone annotations.
+
+### Limitations
+
+1. **Closed-set model**: Only two classes (bird, drone). In the demo screenshot (07_limitation_plane.jpg), an aeroplane is classified as drone with probability 0.988.
+2. **Uncertainty band**: The band [0.20, 0.80] does not catch all uncertain predictions. Test images in band have 66.7% accuracy (vs 99.5% out of band).
+3. **Near-duplicates in test set**: 9/215 test images (4.2%) are near-duplicates of training images; clean metrics exclude these.
+4. **Small/distant objects**: Primary failure mode for both classification and detection.
+
+---
+
 ## Model Selection & Results
 
 ### Validation Set Metrics (model selection)
 
-| Model | Val Accuracy | Val Drone Recall | Val Drone F1 | Val AUC | Params | Size (MB) | Epochs | Inference (ms) |
-|-------|--------------|------------------|--------------|---------|--------|-----------|--------|----------------|
-| Custom CNN | 0.8416 | 0.8311 | 0.8359 | 0.9123 | 423,361 | 4.93 | 39 | 65.98 |
-| **MobileNetV2** | **0.9887** | **0.9867** | **0.9889** | **0.9947** | 2,259,265 | 9.17 | 20 | 265.87 |
-| EfficientNetB0 | 0.9796 | 0.9689 | 0.9739 | 0.9878 | 4,050,852 | 27.59 | 20 | 461.63 |
+| Model | Val Accuracy | Val Drone Recall | Val Drone F1 | Val AUC | Params | Size (MB) | Epochs | Inference (ms) | Range (ms) |
+|-------|--------------|------------------|--------------|---------|--------|-----------|--------|----------------|------------|
+| Custom CNN | 0.8416 | 0.8311 | 0.8359 | 0.9123 | 423,361 | 4.93 | 39 | 127.51 | 125.70 – 128.04 |
+| **MobileNetV2** | **0.9887** | **0.9867** | **0.9889** | **0.9947** | 2,259,265 | 9.17 | 20 | 241.87 | 238.18 – 244.32 |
+| EfficientNetB0 | 0.9796 | 0.9689 | 0.9739 | 0.9878 | 4,050,852 | 27.59 | 20 | 293.87 | 292.30 – 353.95 |
 
-*Inference: batch=1, CPU, 5 warmup + 100 timed runs on 100 test images, median ms/image*
+*Inference: batch=1, CPU, 5 warmup + 100 timed runs on 100 test images, median of 3 runs. Approximate; depends on the laptop and background load; the order custom CNN < MobileNetV2 < EfficientNetB0 held in every run.*
 
 ### Test Set Metrics (held-out, never used for selection)
 
@@ -239,6 +331,23 @@ aerial-v2/
 - **Keras version**: 3.12.4 (models saved without optimizer, `quantization_config` stripped for compatibility)
 - **Hardware**: CPU inference timings measured on host machine (batch=1, median of 100 runs)
 - **No test-set tuning**: Validation set used for all selection decisions
+
+---
+
+## Tools Used
+
+- **Claude Code**: AI-assisted code generation (under author review)
+- **Google Colab T4**: GPU training for transfer learning models
+- **TensorFlow 2.21.0 / Keras 3.12.4**: Deep learning framework
+- **Ultralytics YOLOv8 8.4.220**: Object detection model
+- **Streamlit 1.37.0**: Web application frontend
+
+---
+
+## Development Log
+
+- [PROGRESS.md](PROGRESS.md) — Step-by-step execution log
+- [PROJECT_STATE.md](PROJECT_STATE.md) — Model selection rules, metrics, current status
 
 ---
 

@@ -15,7 +15,10 @@
   },
   "file_size_mb": 9.1723,
   "total_params": 2259265,
-  "inference_time_ms": 265.87,
+  "inference_time_ms": 241.87,
+  "inference_time_ms_min": 238.18,
+  "inference_time_ms_max": 244.32,
+  "inference_note": "approximate; depends on the laptop and background load; the order custom CNN < MobileNetV2 < EfficientNetB0 held in every run",
   "deployment_path": "models/best_classifier.keras",
   "source_model": "models/mobilenetv2_best_compat.keras",
   "saved_without_optimizer": true

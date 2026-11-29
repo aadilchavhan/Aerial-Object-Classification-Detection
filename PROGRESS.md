@@ -345,8 +345,10 @@ STEP 10b-polish-2: Restore yolo_eval, robust image errors, measured timings
 
 - **Step 0 (CPU inference timing)**: Measured all 3 classifiers on CPU (batch 1, 5 warmup, 100 timed runs on 100 TEST images). Results: custom_cnn=65.98 ms, mobilenetv2=265.87 ms, efficientnetb0=461.63 ms (median ms/image). Saved to reports/inference_timings.json.
 - **Step 1 (make_results_table.py)**: Created src/make_results_table.py to load timings and print comparison. Updated reports/comparison.csv with new inference times for all 3 models. Updated models/best_model_info.json with MobileNetV2 inference time (265.87 ms).
-- **Step 2 (README.md)**: Rewrote README.md to ~250 lines with 12-section TOC, full results tables (Val/Test/Clean), uncertainty band, known limitations, dataset, installation, run, project structure, training details, statistical significance, reproducibility, license.
-- **Step 3 (PROJECT_REPORT.md)**: Created reports/PROJECT_REPORT.md (13-point guideline) with problem statement, dataset, models, preprocessing, selection rule, results, uncertainty band, statistical significance, YOLO results, limitations, deployment artifact, reproducibility, conclusion.
+- **Step 2 (README.md)**: Rewrote README.md to ~350 lines with 13-section TOC, Results at a Glance, Demo (7 screenshots), Key Findings, Data notes (3400 vs 3319), Limitations, Tools Used, Development Log sections. Removed License section (no LICENSE file).
+- **Step 3 (PROJECT_REPORT.md)**: Created reports/PROJECT_REPORT.md with exactly 13 numbered headings per Capstone Guideline + Appendix A (YOLOv8) + Appendix B (Limitations/data notes including 3400 vs 3319, 81 empty-label images, 9 TEST images with visible drone).
 - **Step 4 (pip check)**: No broken requirements found.
 - **Step 5 (file sizes)**: 10 largest tracked files listed (top: efficientnetb0_best.keras 28.9 MB). .git size = 133 MB.
-- **Step 6 (Verification)**: README TOC printed (12 sections), line counts (README=246, PROJECT_REPORT=216), 30 key numbers table with sources. Updated PROGRESS.md and PROJECT_STATE.md. Commit prepared (no push).
+- **Step 6 (Verification)**: README TOC printed (13 sections), line counts (README=354, PROJECT_REPORT=112), 30 key numbers table with sources. Grep check: only "labeled-only" found in PROJECT_REPORT.md (line 109). All 7 demo screenshots confirmed in reports/figures/app_screenshots/.
+- **Step 7 (PROGRESS.md + PROJECT_STATE.md)**: Updated both files with STEP 12a-fix completion details.
+- **Step 8 (COMMIT)**: "Step 12a-fix: timing ranges, report in 13 guideline points, README sections" (no push).

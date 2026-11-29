@@ -303,22 +303,22 @@ All 9 leaked images are drone class.
 
 ## STEP 12a: Final README.md and reports/PROJECT_REPORT.md completed
 
-- **CPU Inference Timings (batch=1, 5 warmup, 100 runs on 100 TEST images)**:
-  - custom_cnn: 65.98 ms (median)
-  - mobilenetv2: 265.87 ms (median)
-  - efficientnetb0: 461.63 ms (median)
+- **CPU Inference Timings (batch=1, 5 warmup, 100 runs on 100 TEST images, median of 3 runs)**:
+  - custom_cnn: 127.51 ms (median) [125.70 – 128.04]
+  - mobilenetv2: 241.87 ms (median) [238.18 – 244.32]
+  - efficientnetb0: 293.87 ms (median) [292.30 – 353.95]
+  - Order held: custom CNN < MobileNetV2 < EfficientNetB0 in every run
 - **Files updated**:
-  - reports/inference_timings.json (new)
-  - reports/comparison.csv (inference_ms_per_image column updated for all 3 models)
-  - models/best_model_info.json (inference_time_ms updated to 265.87 for MobileNetV2)
-  - README.md (rewritten, 246 lines, 12-section TOC)
-  - reports/PROJECT_REPORT.md (new, 216 lines, 13 sections)
+  - reports/inference_timings_detailed.json (new, full 3-run data)
+  - reports/comparison.csv (inference_ms_per_image, inference_ms_min, inference_ms_max for all 3)
+  - models/best_model_info.json (inference_time_ms=241.87, min/max, note added)
+  - README.md (354 lines, 13-section TOC, Results at a Glance, Demo 7 screenshots, Key Findings, Data notes 3400 vs 3319, Limitations, Tools Used, Development Log; License removed)
+  - reports/PROJECT_REPORT.md (112 lines, 13 guideline headings + Appendix A YOLO + Appendix B data notes)
 - **Verification**:
   - pip check: No broken requirements
   - 10 largest tracked files: efficientnetb0_best.keras (28.9 MB) top
   - .git size: 133 MB
-  - README TOC: 12 sections printed
-  - Line counts: README=246, PROJECT_REPORT=216
-  - 30 key numbers table with sources printed
-  - PROGRESS.md and PROJECT_STATE.md updated
-  - Ready for commit (no push)
+  - README TOC: 13 sections printed, all 7 screenshots exist
+  - Line counts: README=354, PROJECT_REPORT=112
+  - Grep: only "labeled-only" in PROJECT_REPORT.md (line 109), other terms absent
+  - Commit ready (no push)
