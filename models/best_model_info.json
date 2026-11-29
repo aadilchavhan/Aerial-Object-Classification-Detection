@@ -13,9 +13,9 @@
     "drone_f1": 0.983957219251337,
     "auc": 0.9992087216458589
   },
-  "file_size_mb": 20.725275993347168,
+  "file_size_mb": 9.1723,
   "total_params": 2259265,
-  "inference_time_ms": 155.15677300001698,
+  "inference_time_ms": 294.0238359997966,
   "deployment_path": "models/best_classifier.keras",
   "source_model": "models/mobilenetv2_best_compat.keras",
   "saved_without_optimizer": true

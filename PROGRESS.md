@@ -323,3 +323,10 @@ STEP 10b-close: Final cleanup and verification completed
 - Git status clean (only .gitignore modified, deleted files check_clean.py and fix_notebooks.py)
 - Updated PROGRESS.md and PROJECT_STATE.md
 - Commit: "STEP 10b-close: Final cleanup and verification"
+
+STEP 10b-polish: App polish tasks completed
+- Task 2 (STALE INFO): Regenerated models/best_model_info.json with actual file size (9.17 MB, was 20.73 MB), correct inference_time_ms from comparison.csv (294.0 ms, was 155.16), correct params (2,259,265). Created src/update_model_info.py for regeneration.
+- Task 3 (DETECTION TABLE): Rounded box coordinates to integers and confidence to 2 decimals in app/streamlit_app.py detections table.
+- Task 4 (FRIENDLY ERRORS): Added unified load_image_safe() helper used in both Classification and Detection modes; catches UnidentifiedImageError, FileNotFoundError, PermissionError with user-friendly messages. Verified with streamlit.testing.v1.AppTest - app loads without exceptions.
+- Task 5 (CLAUDE.md): Added Rule 12: "Script organization: src/ = reusable modules imported by app/tests; tests/ = pytest unit/integration tests; scratch/ = one-off scripts NOT imported elsewhere (deleted after use). Never import from scratch/ in production code."
+- Task 6 (TESTS): All 5 tests in tests/ pass (test_detect_samples.py, test_parity.py, test_robustness.py, test_streamlit_app.py, test_timing.py).

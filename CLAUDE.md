@@ -11,3 +11,4 @@
 9. Models must contain their own preprocessing using serializable layers (no Lambda). The app and predict.py feed raw 0-255 RGB resized to 224x224 and nothing else.
 10. Never tune on the test set. Use valid for selection. Never commit venv, datasets or files over 90 MB.
 11. Every generated notebook must pass compile() on all code cells before commit.
+12. Script organization: src/ = reusable modules imported by app/tests; tests/ = pytest unit/integration tests; scratch/ = one-off scripts NOT imported elsewhere (deleted after use). Never import from scratch/ in production code.

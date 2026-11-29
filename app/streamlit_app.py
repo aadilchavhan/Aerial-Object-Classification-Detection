@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 import streamlit as st
 import json
 import numpy as np
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 import io
 
 # Import prediction and gradcam modules
@@ -24,6 +24,52 @@ from predict import load_best_model, predict_image, load_model_info, preprocess_
 from gradcam import gradcam_heatmap, overlay_heatmap, get_gradcam_overlay
 from detect import load_detector, detect_image
 from config import YOLO_CONF_DEFAULT, YOLO_CONF_MIN, YOLO_CONF_MAX
+
+
+def load_image_safe(source, source_name="image"):
+    """
+    Safely load an image from various sources with unified error handling.
+
+    Args:
+        source: file path (str/Path), bytes, or PIL Image
+        source_name: descriptive name for error messages
+
+    Returns:
+        PIL Image in RGB mode
+
+    Raises:
+        ValueError: with user-friendly error message if loading fails
+    """
+    try:
+        if isinstance(source, (str, Path)):
+            img = Image.open(source)
+        elif isinstance(source, bytes):
+            img = Image.open(io.BytesIO(source))
+        elif isinstance(source, Image.Image):
+            img = source
+        else:
+            raise TypeError(f"Unsupported source type: {type(source)}")
+
+        # Convert to RGB
+        if img.mode == 'RGBA':
+            background = Image.new('RGB', img.size, (255, 255, 255))
+            background.paste(img, mask=img.split()[3])
+            img = background
+        elif img.mode in ('L', 'P'):
+            img = img.convert('RGB')
+        elif img.mode != 'RGB':
+            img = img.convert('RGB')
+
+        return img
+
+    except UnidentifiedImageError:
+        raise ValueError(f"Could not identify image format for {source_name}. Please ensure it's a valid image file (JPG, PNG, BMP, TIFF).")
+    except FileNotFoundError:
+        raise ValueError(f"Image file not found: {source_name}")
+    except PermissionError:
+        raise ValueError(f"Permission denied reading {source_name}")
+    except Exception as e:
+        raise ValueError(f"Failed to load {source_name}: {str(e)}")
 
 
 @st.cache_resource
@@ -71,12 +117,12 @@ def run_classification_mode(model, info):
         with cols[idx]:
             if path.exists():
                 try:
-                    img = Image.open(path)
+                    img = load_image_safe(path, name)
                     st.image(img, caption=name, use_container_width=True)
                     if st.button(f"Use {name}", key=f"cls_btn_{name}"):
                         selected_sample = path
-                except Exception as e:
-                    st.error(f"Failed to load {name}: {e}")
+                except ValueError as e:
+                    st.error(str(e))
             else:
                 st.warning(f"{name} not found")
 
@@ -84,10 +130,18 @@ def run_classification_mode(model, info):
     image_source = None
     if uploaded_file is not None:
         image_source = uploaded_file.getvalue()
-        display_image = Image.open(io.BytesIO(image_source))
+        try:
+            display_image = load_image_safe(image_source, "uploaded image")
+        except ValueError as e:
+            st.error(str(e))
+            display_image = None
     elif selected_sample is not None:
         image_source = selected_sample
-        display_image = Image.open(selected_sample)
+        try:
+            display_image = load_image_safe(selected_sample, selected_sample.name)
+        except ValueError as e:
+            st.error(str(e))
+            display_image = None
     else:
         display_image = None
 
@@ -190,12 +244,12 @@ def run_detection_mode(info):
         with cols[idx]:
             if path.exists():
                 try:
-                    img = Image.open(path)
+                    img = load_image_safe(path, name)
                     st.image(img, caption=name, use_container_width=True)
                     if st.button(f"Use {name}", key=f"det_btn_{name}"):
                         selected_det_sample = path
-                except Exception as e:
-                    st.error(f"Failed to load {name}: {e}")
+                except ValueError as e:
+                    st.error(str(e))
             else:
                 st.warning(f"{name} not found")
 
@@ -212,10 +266,18 @@ def run_detection_mode(info):
     image_source = None
     if uploaded_file is not None:
         image_source = uploaded_file.getvalue()
-        display_image = Image.open(io.BytesIO(image_source))
+        try:
+            display_image = load_image_safe(image_source, "uploaded image")
+        except ValueError as e:
+            st.error(str(e))
+            display_image = None
     elif selected_det_sample is not None:
         image_source = selected_det_sample
-        display_image = Image.open(selected_det_sample)
+        try:
+            display_image = load_image_safe(selected_det_sample, selected_det_sample.name)
+        except ValueError as e:
+            st.error(str(e))
+            display_image = None
     else:
         display_image = None
 
@@ -247,10 +309,12 @@ def run_detection_mode(info):
                 st.subheader("Detections")
                 import pandas as pd
                 det_df = pd.DataFrame(detections)
-                # Reorder columns
+                # Reorder columns and format
                 det_df = det_df[['class', 'confidence', 'box']]
-                det_df['confidence'] = det_df['confidence'].apply(lambda x: f"{x:.3f}")
-                det_df['box'] = det_df['box'].apply(lambda b: f"[{b[0]}, {b[1]}, {b[2]}, {b[3]}]")
+                # Round confidence to 2 decimals
+                det_df['confidence'] = det_df['confidence'].apply(lambda x: f"{x:.2f}")
+                # Round box coordinates to integers
+                det_df['box'] = det_df['box'].apply(lambda b: f"[{int(round(b[0]))}, {int(round(b[1]))}, {int(round(b[2]))}, {int(round(b[3]))}]")
                 st.dataframe(det_df, use_container_width=True, hide_index=True)
             else:
                 st.info("No detections found at this confidence threshold.")
